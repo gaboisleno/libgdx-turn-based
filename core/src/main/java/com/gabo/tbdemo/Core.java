@@ -1,6 +1,7 @@
 package com.gabo.tbdemo;
 
 import com.badlogic.gdx.Game;
+import com.gabo.tbdemo.screens.MainMenu;
 
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all
@@ -14,6 +15,6 @@ public class Core extends Game {
 
     @Override
     public void create() {
-        setScreen(new FirstScreen());
+        setScreen(new MainMenu(this));
     }
 }
