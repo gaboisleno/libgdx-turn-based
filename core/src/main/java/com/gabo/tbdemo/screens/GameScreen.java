@@ -5,19 +5,20 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.stages.MenuStage;
+import com.gabo.tbdemo.stages.TestStage;
 
-public class MainMenu implements Screen {
+public class GameScreen implements Screen {
+
     Core core;
     Stage stage;
 
-    public MainMenu(Core core) {
+    public GameScreen(Core core) {
         this.core = core;
     }
 
     @Override
     public void show() {
-        stage = new MenuStage();
+        stage = new TestStage();
         Gdx.input.setInputProcessor(stage);
     }
 

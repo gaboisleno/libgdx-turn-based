@@ -6,16 +6,18 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.screens.GameScreen;
 
 public class MenuStage extends Stage {
-
     Skin skin;
     Core core;
 
-    public MenuStage() {
+    public MenuStage(Core core) {
+        this.core = core;
         setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);
         getCamera().update();
@@ -42,6 +44,13 @@ public class MenuStage extends Stage {
         group.addActor(exit);
 
         addActor(group);
+
+        newgame.addListener(new ClickListener() {
+            @Override
+            public void clicked(com.badlogic.gdx.scenes.scene2d.InputEvent event, float x, float y) {
+                core.setScreen(new GameScreen(core));
+            }
+        });
     }
 
 }
