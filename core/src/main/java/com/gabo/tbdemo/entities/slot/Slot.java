@@ -15,6 +15,7 @@ public class Slot extends Actor {
         setBounds(x, y, 32, 32);
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/slot.png")));
         sprite.setPosition(x, y);
+        setVisible(false);
     }
 
     @Override

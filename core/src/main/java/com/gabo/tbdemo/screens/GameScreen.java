@@ -1,25 +1,35 @@
 package com.gabo.tbdemo.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.stages.TestStage;
+import com.gabo.tbdemo.stages.gui.GUI;
+import com.gabo.tbdemo.stages.worlds.TestStage;
+import com.gabo.tbdemo.utils.GameManager;
 
 public class GameScreen implements Screen {
 
     Core core;
     Stage stage;
+    GUI gui;
 
     public GameScreen(Core core) {
         this.core = core;
+        GameManager.init();
     }
 
     @Override
     public void show() {
         stage = new TestStage();
-        Gdx.input.setInputProcessor(stage);
+        gui = new GUI();
+
+        InputMultiplexer inputMultiplexer = new InputMultiplexer();
+        inputMultiplexer.addProcessor(stage);
+        inputMultiplexer.addProcessor(gui);
+        Gdx.input.setInputProcessor(inputMultiplexer);
     }
 
     @Override
@@ -27,11 +37,15 @@ public class GameScreen implements Screen {
         ScreenUtils.clear(0f, 0f, 0f, 1f);
         stage.act(delta);
         stage.draw();
+
+        gui.act(delta);
+        gui.draw();
     }
 
     @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height);
+        gui.getViewport().update(width, height);
     }
 
     @Override

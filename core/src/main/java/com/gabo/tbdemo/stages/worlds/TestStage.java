@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.stages;
+package com.gabo.tbdemo.stages.worlds;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.MapRenderer;
@@ -8,13 +8,11 @@ import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class TestStage extends Stage {
-
     MapBuilder mapBuilder;
     MapRenderer mapRenderer;
 
     public TestStage() {
         setViewport(new FitViewport(Core.VWIDTH, Core.VHEIGHT));
-
         mapBuilder = new MapBuilder("maps/testmap.tmx", this);
         mapRenderer = mapBuilder.getMapRenderer();
 

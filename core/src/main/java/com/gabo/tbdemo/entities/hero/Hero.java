@@ -10,39 +10,60 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.utils.GameManager;
+import com.gabo.tbdemo.utils.PhaseListener;
 
-public class Hero extends Actor {
+public class Hero extends Actor implements PhaseListener {
     static final float SPEED = 10f;
+
+    enum States {
+        WAITING,
+        IDLE,
+        MOVING,
+        FACE_DIRECTION
+    }
 
     Sprite sprite;
     ShapeRenderer shapeRenderer;
-    Vector2 position;
-    Vector2 targetPosisiton;
+    Vector2 position, targetPosisiton;
     boolean isMoving;
+    States state;
 
     public Hero(float x, float y) {
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
+
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero.png")));
         sprite.setPosition(x, y);
+
         shapeRenderer = new ShapeRenderer();
+
         position = new Vector2(x, y);
         targetPosisiton = new Vector2(x, y);
+
+        state = States.WAITING;
+
+        GameManager.getInstance().addPhaseListener(this);
     }
 
     @Override
     public void act(float delta) {
-        if (!isMoving) {
-            if (Gdx.input.isKeyPressed(Keys.W)) {
-                moveTo(getX(), getY() + 32);
-            }
-            if (Gdx.input.isKeyPressed(Keys.S)) {
-                moveTo(getX(), getY() - 32);
-            }
-            if (Gdx.input.isKeyPressed(Keys.A)) {
-                moveTo(getX() - 32, getY());
-            }
-            if (Gdx.input.isKeyPressed(Keys.D)) {
-                moveTo(getX() + 32, getY());
+
+        if (state == States.IDLE) {
+            drawDistance();
+
+            if (!isMoving) {
+                if (Gdx.input.isKeyPressed(Keys.W)) {
+                    moveTo(getX(), getY() + 32);
+                }
+                if (Gdx.input.isKeyPressed(Keys.S)) {
+                    moveTo(getX(), getY() - 32);
+                }
+                if (Gdx.input.isKeyPressed(Keys.A)) {
+                    moveTo(getX() - 32, getY());
+                }
+                if (Gdx.input.isKeyPressed(Keys.D)) {
+                    moveTo(getX() + 32, getY());
+                }
             }
         }
 
@@ -52,7 +73,6 @@ public class Hero extends Actor {
             isMoving = false;
         }
 
-        drawDistance();
         sprite.setPosition(position.x, position.y);
         super.act(delta);
     }
@@ -83,4 +103,10 @@ public class Hero extends Actor {
         isMoving = true;
     }
 
+    @Override
+    public void onPhaseChange(String phase) {
+        if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
+            state = States.IDLE;
+        }
+    }
 }

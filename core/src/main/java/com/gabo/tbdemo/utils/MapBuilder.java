@@ -13,7 +13,6 @@ import com.gabo.tbdemo.entities.slot.Slot;
 public class MapBuilder {
 
     private static final String HERO = "hero";
-    private static final String WALLS = "walls";
     private static final String SLOTS = "slots";
 
     Stage stage;
