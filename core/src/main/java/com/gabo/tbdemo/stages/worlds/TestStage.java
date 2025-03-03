@@ -2,9 +2,11 @@ package com.gabo.tbdemo.stages.worlds;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.MapRenderer;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.hero.Hero;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class TestStage extends Stage {
@@ -23,8 +25,8 @@ public class TestStage extends Stage {
         getCamera().update();
 
         if (Core.DEBUG) {
-            setDebugAll(true);
         }
+        setDebugAll(true);
     }
 
     @Override
@@ -37,5 +39,15 @@ public class TestStage extends Stage {
         mapRenderer.setView((OrthographicCamera) getCamera());
         mapRenderer.render();
         super.draw();
+    }
+
+    @Override
+    public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        Actor hero = getRoot().findActor("Hero");
+        if (hero != null) {
+            ((Hero) hero).onClick(screenX, screenY);
+        }
+
+        return super.touchDown(screenX, screenY, pointer, button);
     }
 }

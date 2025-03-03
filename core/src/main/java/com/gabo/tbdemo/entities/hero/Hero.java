@@ -1,12 +1,12 @@
 package com.gabo.tbdemo.entities.hero;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.gabo.tbdemo.Core;
@@ -30,6 +30,7 @@ public class Hero extends Actor implements PhaseListener {
     States state;
 
     public Hero(float x, float y) {
+        setName("Hero");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
 
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero.png")));
@@ -50,21 +51,6 @@ public class Hero extends Actor implements PhaseListener {
 
         if (state == States.IDLE) {
             drawDistance();
-
-            if (!isMoving) {
-                if (Gdx.input.isKeyPressed(Keys.W)) {
-                    moveTo(getX(), getY() + 32);
-                }
-                if (Gdx.input.isKeyPressed(Keys.S)) {
-                    moveTo(getX(), getY() - 32);
-                }
-                if (Gdx.input.isKeyPressed(Keys.A)) {
-                    moveTo(getX() - 32, getY());
-                }
-                if (Gdx.input.isKeyPressed(Keys.D)) {
-                    moveTo(getX() + 32, getY());
-                }
-            }
         }
 
         if (!position.epsilonEquals(targetPosisiton, 0.5f)) {
@@ -98,9 +84,23 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private void moveTo(float x, float y) {
-        targetPosisiton = new Vector2(x, y);
-        setPosition(x, y);
+        targetPosisiton = new Vector2(x * 32, y * 32);
+        setPosition(x * 32, y * 32);
         isMoving = true;
+    }
+
+    public void onClick(int x, int y) {
+        if (state == States.IDLE) {
+            if (!isMoving) {
+                Vector3 worldcoords = new Vector3(x, y, 0);
+                getStage().getCamera().unproject(worldcoords);
+                int worldx = (int) worldcoords.x / 32;
+                int worldy = (int) worldcoords.y / 32;
+
+                moveTo(worldx, worldy);
+            }
+        }
+
     }
 
     @Override
