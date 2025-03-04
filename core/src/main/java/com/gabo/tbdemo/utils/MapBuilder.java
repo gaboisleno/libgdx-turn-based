@@ -29,7 +29,7 @@ public class MapBuilder {
     private void addObjectsToStage() {
         MapLayer layer;
 
-        //
+        // Slots
         layer = getLayer(SLOTS);
         Group slots = new Group();
         slots.setName(SLOTS);
@@ -41,7 +41,7 @@ public class MapBuilder {
         });
         stage.addActor(slots);
 
-        //
+        // Hero
         layer = getLayer(HERO);
         layer.getObjects().forEach(object -> {
             float x = object.getProperties().get("x", Float.class);
