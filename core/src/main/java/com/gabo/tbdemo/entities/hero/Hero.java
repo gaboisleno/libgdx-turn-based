@@ -98,11 +98,17 @@ public class Hero extends Actor implements PhaseListener {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
-        batch.end();
+        switch (state) {
+            case IDLE:
+                batch.end();
+                drawDistance();
+                batch.begin();
+                break;
 
-        drawDistance();
+            default:
+                break;
+        }
 
-        batch.begin();
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
     }
@@ -112,7 +118,7 @@ public class Hero extends Actor implements PhaseListener {
         int radius = 32;
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.setColor(Color.YELLOW);
-        shapeRenderer.begin(ShapeType.Line);
+        shapeRenderer.begin(ShapeType.Filled);
 
         float startX = getX() - (gridSize / 2) * 32;
         float startY = getY() - (gridSize / 2) * 32;
@@ -123,9 +129,13 @@ public class Hero extends Actor implements PhaseListener {
                 int y = (int) startY + j * 32;
 
                 float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
-                if (distance <= radius) {
-                    shapeRenderer.rect(x, y, 32, 32);
+                if (x == getX() && y == getY()) {
+                    continue;
                 }
+                if (distance > radius) {
+                    continue;
+                }
+                shapeRenderer.rect(x, y, 32, 32);
             }
 
         }
