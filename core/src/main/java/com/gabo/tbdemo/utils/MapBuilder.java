@@ -5,10 +5,8 @@ import com.badlogic.gdx.maps.MapRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.hero.Hero;
-import com.gabo.tbdemo.entities.slot.Slot;
 
 public class MapBuilder {
 
@@ -28,18 +26,6 @@ public class MapBuilder {
 
     private void addObjectsToStage() {
         MapLayer layer;
-
-        // Slots
-        layer = getLayer(SLOTS);
-        Group slots = new Group();
-        slots.setName(SLOTS);
-        layer.getObjects().forEach(object -> {
-            float x = object.getProperties().get("x", Float.class);
-            float y = object.getProperties().get("y", Float.class);
-            Slot slot = new Slot(x, y);
-            slots.addActor(slot);
-        });
-        stage.addActor(slots);
 
         // Hero
         layer = getLayer(HERO);

@@ -1,14 +1,15 @@
 package com.gabo.tbdemo.entities.hero;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.Group;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.utils.GameManager;
 import com.gabo.tbdemo.utils.GameManager.GameState;
@@ -58,7 +59,6 @@ public class Hero extends Actor implements PhaseListener {
 
     @Override
     public void act(float delta) {
-        drawDistance();
 
         if (!position.epsilonEquals(targetPosisiton, 0.5f)) {
             position.lerp(targetPosisiton, SPEED * delta);
@@ -98,23 +98,40 @@ public class Hero extends Actor implements PhaseListener {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        batch.end();
+
+        drawDistance();
+
+        batch.begin();
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
     }
 
     private void drawDistance() {
-        Group actors = (Group) getStage().getRoot().findActor("slots");
+        int gridSize = 9;
+        int radius = 32;
+        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
+        shapeRenderer.setColor(Color.YELLOW);
+        shapeRenderer.begin(ShapeType.Line);
 
-        for (Actor actor : actors.getChildren()) {
-            Vector2 position = new Vector2(actor.getX(), actor.getY());
-            Vector2 me = new Vector2(getX(), getY());
+        float startX = getX() - (gridSize / 2) * 32;
+        float startY = getY() - (gridSize / 2) * 32;
 
-            if (me.dst(position) <= 64 && state == States.IDLE) {
-                actor.setVisible(true);
-            } else {
-                actor.setVisible(false);
+        for (int i = 0; i < gridSize; i++) {
+            for (int j = 0; j < gridSize; j++) {
+                int x = (int) startX + i * 32;
+                int y = (int) startY + j * 32;
+
+                float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
+                if (distance <= radius) {
+                    shapeRenderer.rect(x, y, 32, 32);
+                }
             }
+
         }
+        // shapeRenderer.circle(getX() + 16, getY() + 16, radius);
+        shapeRenderer.end();
+
     }
 
     public void onClick(float x, float y) {
