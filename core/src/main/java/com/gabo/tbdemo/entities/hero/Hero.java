@@ -1,7 +1,7 @@
 package com.gabo.tbdemo.entities.hero;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -114,33 +114,34 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private void drawDistance() {
-        int gridSize = 9;
         int radius = 32;
+        Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.setColor(Color.YELLOW);
+        shapeRenderer.setColor(0f, 1f, 0f, .3f);
         shapeRenderer.begin(ShapeType.Filled);
 
-        float startX = getX() - (gridSize / 2) * 32;
-        float startY = getY() - (gridSize / 2) * 32;
+        float startX = getX();
+        float startY = getY();
 
-        for (int i = 0; i < gridSize; i++) {
-            for (int j = 0; j < gridSize; j++) {
-                int x = (int) startX + i * 32;
-                int y = (int) startY + j * 32;
+        int range = (int) Math.ceil(radius / Core.CELL_WIDTH);
+
+        for (int i = -range; i <= range; i++) {
+            for (int j = -range; j <= range; j++) {
+
+                int x = (int) startX + i * Core.CELL_WIDTH;
+                int y = (int) startY + j * Core.CELL_WIDTH;
 
                 float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
-                if (x == getX() && y == getY()) {
-                    continue;
-                }
+
                 if (distance > radius) {
                     continue;
                 }
-                shapeRenderer.rect(x, y, 32, 32);
+                shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
             }
 
         }
-        // shapeRenderer.circle(getX() + 16, getY() + 16, radius);
         shapeRenderer.end();
+        Gdx.gl.glDisable(GL20.GL_BLEND);
 
     }
 
@@ -149,11 +150,11 @@ public class Hero extends Actor implements PhaseListener {
             if (!isMoving) {
                 Vector3 worldcoords = new Vector3(x, y, 0);
                 getStage().getCamera().unproject(worldcoords);
-                int worldX = (int) worldcoords.x / 32;
-                int worldY = (int) worldcoords.y / 32;
+                int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
+                int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
-                int myX = (int) getX() / 32;
-                int myY = (int) getY() / 32;
+                int myX = (int) getX() / Core.CELL_WIDTH;
+                int myY = (int) getY() / Core.CELL_WIDTH;
 
                 double distance = Math.sqrt(Math.pow(worldX - myX, 2) + Math.pow(worldY - myY, 2));
 
@@ -164,8 +165,8 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private void moveTo(float x, float y) {
-        targetPosisiton = new Vector2(x * 32, y * 32);
-        setPosition(x * 32, y * 32);
+        targetPosisiton = new Vector2(x * Core.CELL_WIDTH, y * Core.CELL_WIDTH);
+        setPosition(x * Core.CELL_WIDTH, y * Core.CELL_WIDTH);
         isMoving = true;
 
         state = States.WAITING;
