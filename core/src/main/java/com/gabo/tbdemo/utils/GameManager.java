@@ -1,12 +1,17 @@
 package com.gabo.tbdemo.utils;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
+import com.badlogic.gdx.math.Vector2;
 
 public class GameManager {
     private static GameManager instance;
     public GameState gameState;
     public List<PhaseListener> listeners;
+    public Set<Vector2> occupiedCells;
 
     public static enum GameState {
         SELECTING_CARD,
@@ -17,6 +22,7 @@ public class GameManager {
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
+        instance.occupiedCells = new HashSet<>();
         instance.setGameState(GameState.SELECTING_CARD);
     }
 

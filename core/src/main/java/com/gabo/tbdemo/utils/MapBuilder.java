@@ -7,11 +7,12 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.hero.Hero;
+import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {
 
     private static final String HERO = "hero";
-    private static final String SLOTS = "slots";
+    private static final String WALLS = "walls";
 
     Stage stage;
     TmxMapLoader mapLoader;
@@ -26,6 +27,14 @@ public class MapBuilder {
 
     private void addObjectsToStage() {
         MapLayer layer;
+        // Walls
+        layer = getLayer(WALLS);
+        layer.getObjects().forEach(object -> {
+            float x = object.getProperties().get("x", Float.class);
+            float y = object.getProperties().get("y", Float.class);
+            Wall wall = new Wall(x, y);
+            stage.addActor(wall);
+        });
 
         // Hero
         layer = getLayer(HERO);

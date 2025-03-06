@@ -117,7 +117,6 @@ public class Hero extends Actor implements PhaseListener {
         int radius = 32;
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.setColor(0f, 1f, 0f, .3f);
         shapeRenderer.begin(ShapeType.Filled);
 
         float startX = getX();
@@ -133,9 +132,16 @@ public class Hero extends Actor implements PhaseListener {
 
                 float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
 
+                shapeRenderer.setColor(0f, 1f, 0f, .3f);
+
+                if (GameManager.getInstance().occupiedCells.contains(new Vector2(x, y))) {
+                    shapeRenderer.setColor(1f, 0f, 0f, .3f);
+                }
+
                 if (distance > radius) {
                     continue;
                 }
+
                 shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
             }
 
@@ -165,10 +171,18 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private void moveTo(float x, float y) {
-        targetPosisiton = new Vector2(x * Core.CELL_WIDTH, y * Core.CELL_WIDTH);
-        setPosition(x * Core.CELL_WIDTH, y * Core.CELL_WIDTH);
+        float targetX = x * Core.CELL_WIDTH;
+        float targetY = y * Core.CELL_WIDTH;
+
+        // check if the cell is occupied
+        if (GameManager.getInstance().occupiedCells.contains(new Vector2(targetX, targetY))) {
+            return;
+        }
+        targetPosisiton = new Vector2(targetX, targetY);
+        setPosition(targetX, targetY);
         isMoving = true;
 
+        // todo: refactor this
         state = States.WAITING;
         GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
     }
