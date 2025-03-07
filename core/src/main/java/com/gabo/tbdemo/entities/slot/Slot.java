@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.gabo.tbdemo.Core;
 
 public class Slot extends Actor {
 
@@ -12,7 +13,7 @@ public class Slot extends Actor {
 
     public Slot(float x, float y) {
         setName("Slot");
-        setBounds(x, y, 32, 32);
+        setBounds(x, y, Core.CELL_WIDTH, Core.CELL_WIDTH);
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/slot.png")));
         sprite.setPosition(x, y);
         setVisible(false);
