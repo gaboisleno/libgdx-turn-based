@@ -43,6 +43,8 @@ public class Hero extends Actor implements PhaseListener {
     boolean isMoving;
     States state;
 
+    Texture textureDot;
+
     public Hero(float x, float y) {
         setName("Hero");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
@@ -57,6 +59,8 @@ public class Hero extends Actor implements PhaseListener {
 
         state = States.WAITING;
         GameManager.getInstance().addPhaseListener(this);
+
+        textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
     }
 
     @Override
@@ -103,6 +107,12 @@ public class Hero extends Actor implements PhaseListener {
 
             default:
                 break;
+        }
+
+        if (path != null && !path.isEmpty()) {
+            path.forEach((Vector2 v) -> {
+                batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
+            });
         }
 
         sprite.draw(batch);
