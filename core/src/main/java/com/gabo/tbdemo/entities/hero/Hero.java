@@ -1,5 +1,12 @@
 package com.gabo.tbdemo.entities.hero;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -13,9 +20,11 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.utils.GameManager;
 import com.gabo.tbdemo.utils.GameManager.GameState;
+import com.gabo.tbdemo.utils.Node;
 import com.gabo.tbdemo.utils.PhaseListener;
 
 public class Hero extends Actor implements PhaseListener {
+    static final int MOVEMENT_RADIUS = 48;
     static final float SPEED = 10f;
 
     enum States {
@@ -27,7 +36,10 @@ public class Hero extends Actor implements PhaseListener {
 
     Sprite sprite;
     ShapeRenderer shapeRenderer;
-    Vector2 position, targetPosisiton, destinyPosition;
+
+    Vector2 position, targetPosisiton;
+    List<Vector2> path;
+
     boolean isMoving;
     States state;
 
@@ -36,7 +48,6 @@ public class Hero extends Actor implements PhaseListener {
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
 
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero_down.png")));
-
         sprite.setPosition(x, y);
 
         shapeRenderer = new ShapeRenderer();
@@ -45,11 +56,7 @@ public class Hero extends Actor implements PhaseListener {
         targetPosisiton = new Vector2(x, y);
 
         state = States.WAITING;
-
         GameManager.getInstance().addPhaseListener(this);
-
-        destinyPosition = new Vector2(0, 0);
-
     }
 
     @Override
@@ -66,23 +73,7 @@ public class Hero extends Actor implements PhaseListener {
                 break;
 
             case FACE_DIRECTION:
-                /*
-                 * Vector3 mousePosition = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
-                 * getStage().getCamera().unproject(mousePosition);
-                 * direction = new Vector2(mousePosition.x - getX(), mousePosition.y - getY());
-                 * 
-                 * float ang = direction.angleDeg();
-                 * 
-                 * if (ang >= 45 && ang < 135)
-                 * //sprite = up;
-                 * else if (ang >= 135 && ang < 225)
-                 * //sprite = left;
-                 * else if (ang >= 225 && ang < 315)
-                 * //sprite = down;
-                 * else
-                 * //sprite = right;
-                 * break;
-                 */
+                break;
 
             case WALKING:
                 if (!isMoving) { // repeat until arrive to destiny
@@ -119,7 +110,6 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private void drawWalkDistance() {
-        int radius = 32;
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
@@ -127,7 +117,7 @@ public class Hero extends Actor implements PhaseListener {
         float startX = getX();
         float startY = getY();
 
-        int range = (int) Math.ceil(radius / Core.CELL_WIDTH);
+        int range = (int) Math.ceil(MOVEMENT_RADIUS / Core.CELL_WIDTH);
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
@@ -139,11 +129,14 @@ public class Hero extends Actor implements PhaseListener {
 
                 shapeRenderer.setColor(0f, 1f, 0f, .3f);
 
-                if (GameManager.getInstance().occupiedCells.contains(new Vector2(x, y))) {
+                int cellX = (int) x / Core.CELL_WIDTH;
+                int cellY = (int) y / Core.CELL_WIDTH;
+
+                if (GameManager.getInstance().occupiedCells.contains(new Vector2(cellX, cellY))) {
                     shapeRenderer.setColor(1f, 0f, 0f, .3f);
                 }
 
-                if (distance > radius) {
+                if (distance > MOVEMENT_RADIUS) {
                     continue;
                 }
 
@@ -160,6 +153,7 @@ public class Hero extends Actor implements PhaseListener {
         if (state == States.IDLE && !isMoving) {
             Vector3 worldcoords = new Vector3(x, y, 0);
             getStage().getCamera().unproject(worldcoords);
+
             int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
             int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
@@ -168,21 +162,22 @@ public class Hero extends Actor implements PhaseListener {
 
             double distance = Math.sqrt(Math.pow(worldX - myX, 2) + Math.pow(worldY - myY, 2));
 
-            if (distance <= 2) {
-                destinyPosition = new Vector2(worldX, worldY);
+            if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
+                path = findPath(myX, myY, (int) worldX, (int) worldY);
                 state = States.WALKING;
             }
         }
     }
 
     private void moveTo() {
-        int targetX = (int) destinyPosition.x;
-        int targetY = (int) destinyPosition.y;
-
-        // check if the target is occupied
-        if (GameManager.getInstance().occupiedCells.contains(new Vector2(targetX, targetY))) {
+        if (path.isEmpty()) {
+            state = States.WAITING;
+            GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
             return;
         }
+
+        int targetX = (int) path.get(0).x;
+        int targetY = (int) path.get(0).y;
 
         int myX = (int) getX() / Core.CELL_WIDTH;
         int myY = (int) getY() / Core.CELL_WIDTH;
@@ -190,28 +185,26 @@ public class Hero extends Actor implements PhaseListener {
         if (!isMoving) {
             // check if arrived to destiny
             if (myX == targetX && myY == targetY) {
-                state = States.WAITING;
-                GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
+                path.remove(0);
+                if (path.isEmpty()) {
+                    isMoving = false;
+                    state = States.WAITING;
+                    GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
+                }
                 return;
             }
-            // move to destiny step by step, first alined on X then on Y
-            if (myX < targetX) {
-                targetPosisiton = new Vector2(getX() + Core.CELL_WIDTH, getY());
-                setPosition(getX() + Core.CELL_WIDTH, getY());
 
-            } else if (myX > targetX) {
-                targetPosisiton = new Vector2(getX() - Core.CELL_WIDTH, getY());
-                setPosition(getX() - Core.CELL_WIDTH, getY());
+            Vector2 currentPos = new Vector2(myX, myY);
 
-            } else if (myY > targetY) {
-                targetPosisiton = new Vector2(getX(), getY() - Core.CELL_WIDTH);
-                setPosition(getX(), getY() - Core.CELL_WIDTH);
+            Vector2 target = new Vector2(targetX, targetY);
 
-            } else if (myY < targetY) {
-                targetPosisiton = new Vector2(getX(), getY() + Core.CELL_WIDTH);
-                setPosition(getX(), getY() + Core.CELL_WIDTH);
+            Vector2 direction = new Vector2(target).sub(currentPos).nor();
 
-            }
+            setPosition(getX() + direction.x * Core.CELL_WIDTH, getY() + direction.y * Core.CELL_WIDTH);
+
+            position.set(myX * Core.CELL_WIDTH, myY * Core.CELL_WIDTH);
+            targetPosisiton.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
+
             isMoving = true;
         }
     }
@@ -221,5 +214,57 @@ public class Hero extends Actor implements PhaseListener {
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
             state = States.IDLE;
         }
+    }
+
+    private List<Vector2> findPath(int startX, int startY, int endX, int endY) {
+        PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(n -> n.cost));
+        Map<Vector2, Vector2> cameFrom = new HashMap<>();
+        Map<Vector2, Integer> costSoFar = new HashMap<>();
+
+        Vector2 start = new Vector2(startX, startY);
+        Vector2 end = new Vector2(endX, endY);
+
+        queue.add(new Node(start, 0));
+        cameFrom.put(start, null);
+        costSoFar.put(start, 0);
+
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+            if (current.position.epsilonEquals(end, 0.f)) {
+                break; // Reached the end
+            }
+            for (Vector2 neighbor : getNeighbors(current.position)) {
+                int newCost = costSoFar.get(current.position) + 1;
+                if (!costSoFar.containsKey(neighbor) || newCost < costSoFar.get(neighbor)) {
+                    costSoFar.put(neighbor, newCost);
+                    queue.add(new Node(neighbor, newCost));
+                    cameFrom.put(neighbor, current.position);
+                }
+            }
+        }
+        List<Vector2> path = new ArrayList<>();
+        Vector2 step = end;
+        while (cameFrom.containsKey(step) && cameFrom.get(step) != null) {
+            path.add(0, step); // Se inserta al inicio para formar el camino correcto
+            step = cameFrom.get(step);
+        }
+
+        return path;
+    }
+
+    private List<Vector2> getNeighbors(Vector2 position) {
+        List<Vector2> neighbors = new ArrayList<>();
+        int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
+        for (int[] dir : directions) {
+            Vector2 neighbor = new Vector2(position.x + dir[0], position.y + dir[1]);
+            if (isValidPosition(neighbor) && !GameManager.getInstance().occupiedCells.contains(neighbor)) {
+                neighbors.add(neighbor);
+            }
+        }
+        return neighbors;
+    }
+
+    private boolean isValidPosition(Vector2 pos) {
+        return pos.x >= 0 && pos.y >= 0 && pos.x < 128 && pos.y < 128;
     }
 }
