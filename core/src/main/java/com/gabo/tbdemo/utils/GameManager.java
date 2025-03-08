@@ -6,11 +6,12 @@ import java.util.List;
 import java.util.Set;
 
 import com.badlogic.gdx.math.Vector2;
+import com.gabo.tbdemo.entities.Unit;
 
 public class GameManager {
     private static GameManager instance;
     public GameState gameState;
-    public List<PhaseListener> listeners;
+    public List<Unit> listeners;
     public Set<Vector2> occupiedCells;
 
     public static enum GameState {
@@ -37,16 +38,16 @@ public class GameManager {
         notifyPhaseListeners();
     }
 
-    public void addPhaseListener(PhaseListener listener) {
+    public void addPhaseListener(Unit listener) {
         listeners.add(listener);
     }
 
-    public void removePhaseListener(PhaseListener listener) {
+    public void removePhaseListener(Unit listener) {
         listeners.remove(listener);
     }
 
     public void notifyPhaseListeners() {
-        for (PhaseListener listener : listeners) {
+        for (Unit listener : listeners) {
             listener.onPhaseChange(gameState.toString());
         }
     }

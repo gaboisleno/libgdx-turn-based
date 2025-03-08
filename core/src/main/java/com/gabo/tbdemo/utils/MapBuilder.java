@@ -27,6 +27,7 @@ public class MapBuilder {
 
     private void addObjectsToStage() {
         MapLayer layer;
+
         // Walls
         layer = getLayer(WALLS);
         layer.getObjects().forEach(object -> {

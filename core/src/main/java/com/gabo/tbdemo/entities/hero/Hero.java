@@ -16,14 +16,13 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.utils.GameManager;
 import com.gabo.tbdemo.utils.GameManager.GameState;
 import com.gabo.tbdemo.utils.Node;
-import com.gabo.tbdemo.utils.PhaseListener;
 
-public class Hero extends Actor implements PhaseListener {
+public class Hero extends Unit {
     static final int MOVEMENT_RADIUS = 32;
     static final float SPEED = 10f;
 
@@ -45,6 +44,8 @@ public class Hero extends Actor implements PhaseListener {
 
     Texture textureDot;
 
+    GameManager gameManager;
+
     public Hero(float x, float y) {
         setName("Hero");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
@@ -58,7 +59,9 @@ public class Hero extends Actor implements PhaseListener {
         targetPosisiton = new Vector2(x, y);
 
         state = States.WAITING;
-        GameManager.getInstance().addPhaseListener(this);
+
+        gameManager = GameManager.getInstance();
+        gameManager.addPhaseListener(this);
 
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
     }
@@ -147,7 +150,7 @@ public class Hero extends Actor implements PhaseListener {
                 int cellX = (int) x / Core.CELL_WIDTH;
                 int cellY = (int) y / Core.CELL_WIDTH;
 
-                if (GameManager.getInstance().occupiedCells.contains(new Vector2(cellX, cellY))) {
+                if (gameManager.occupiedCells.contains(new Vector2(cellX, cellY))) {
                     shapeRenderer.setColor(1f, 0f, 0f, .3f);
                 }
 
@@ -187,7 +190,7 @@ public class Hero extends Actor implements PhaseListener {
     private void moveTo() {
         if (path.isEmpty()) {
             state = States.WAITING;
-            GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
+            gameManager.setGameState(GameState.SELECTING_CARD);
             return;
         }
 
@@ -204,7 +207,7 @@ public class Hero extends Actor implements PhaseListener {
                 if (path.isEmpty()) {
                     isMoving = false;
                     state = States.WAITING;
-                    GameManager.getInstance().setGameState(GameState.SELECTING_CARD);
+                    gameManager.setGameState(GameState.SELECTING_CARD);
                 }
                 return;
             }
@@ -272,7 +275,7 @@ public class Hero extends Actor implements PhaseListener {
         int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
         for (int[] dir : directions) {
             Vector2 neighbor = new Vector2(position.x + dir[0], position.y + dir[1]);
-            if (isValidPosition(neighbor) && !GameManager.getInstance().occupiedCells.contains(neighbor)) {
+            if (isValidPosition(neighbor) && !gameManager.occupiedCells.contains(neighbor)) {
                 neighbors.add(neighbor);
             }
         }
