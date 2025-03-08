@@ -24,7 +24,7 @@ import com.gabo.tbdemo.utils.Node;
 import com.gabo.tbdemo.utils.PhaseListener;
 
 public class Hero extends Actor implements PhaseListener {
-    static final int MOVEMENT_RADIUS = 48;
+    static final int MOVEMENT_RADIUS = 32;
     static final float SPEED = 10f;
 
     enum States {
@@ -73,6 +73,9 @@ public class Hero extends Actor implements PhaseListener {
         }
 
         switch (state) {
+            case WAITING:
+                break;
+
             case IDLE:
                 break;
 
@@ -83,9 +86,6 @@ public class Hero extends Actor implements PhaseListener {
                 if (!isMoving) { // repeat until arrive to destiny
                     moveTo();
                 }
-                break;
-
-            case WAITING:
                 break;
 
             default:
@@ -99,20 +99,25 @@ public class Hero extends Actor implements PhaseListener {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         switch (state) {
+            case WAITING:
+                break;
+
             case IDLE:
                 batch.end();
                 drawWalkDistance();
                 batch.begin();
                 break;
 
+            case WALKING:
+                if (path != null && !path.isEmpty()) {
+                    path.forEach((Vector2 v) -> {
+                        batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
+                    });
+                }
+                break;
+
             default:
                 break;
-        }
-
-        if (path != null && !path.isEmpty()) {
-            path.forEach((Vector2 v) -> {
-                batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
-            });
         }
 
         sprite.draw(batch);
@@ -275,6 +280,6 @@ public class Hero extends Actor implements PhaseListener {
     }
 
     private boolean isValidPosition(Vector2 pos) {
-        return pos.x >= 0 && pos.y >= 0 && pos.x < 128 && pos.y < 128;
+        return pos.x >= 0 && pos.y >= 0 && pos.x < MOVEMENT_RADIUS && pos.y < MOVEMENT_RADIUS;
     }
 }
