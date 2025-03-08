@@ -6,6 +6,7 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.hero.Hero;
 import com.gabo.tbdemo.entities.wall.Wall;
 
@@ -45,6 +46,9 @@ public class MapBuilder {
             Hero hero = new Hero(x, y);
             stage.addActor(hero);
         });
+
+        Cursor cursor = new Cursor();
+        stage.addActor(cursor);
     }
 
     public MapLayer getLayer(String layerName) {
