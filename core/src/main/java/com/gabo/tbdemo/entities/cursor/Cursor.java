@@ -1,26 +1,28 @@
 package com.gabo.tbdemo.entities.cursor;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Cursor extends Actor {
+    static final String ATLAS = "sprites/cursor/atlas/cursor.atlas";
 
-    Sprite sprite;
     Vector3 worldPos;
+    AnimatedSprite animatedSprite;
 
     public Cursor() {
         setName("Cursor");
         setSize(Core.CELL_WIDTH, Core.CELL_HEIGHT);
 
-        Texture texture = new Texture(Gdx.files.internal("sprites/cursor.png"));
-        sprite = new Sprite(texture);
-
         worldPos = new Vector3();
+
+        TextureAtlas altas = new TextureAtlas(ATLAS);
+        animatedSprite = new AnimatedSprite(altas);
+        animatedSprite.setAnimation("cursor", false);
     }
 
     @Override
@@ -37,12 +39,13 @@ public class Cursor extends Actor {
         int posY = (int) (worldPos.y / Core.CELL_HEIGHT) * Core.CELL_HEIGHT;
 
         setPosition(posX, posY);
-        sprite.setPosition(posX, posY);
+
+        animatedSprite.update(delta, posX, posY);
     }
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
         super.draw(batch, parentAlpha);
-        sprite.draw(batch);
+        animatedSprite.draw(batch);
     }
 }

@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.utils;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
@@ -35,6 +36,10 @@ public class AnimatedSprite {
         }
 
         sprite.setPosition(x, y);
+    }
+
+    public void draw(Batch batch) {
+        sprite.draw(batch);
     }
 
     public void setAnimation(String animationName, boolean flipH) {
