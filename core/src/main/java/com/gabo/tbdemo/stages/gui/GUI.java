@@ -30,9 +30,11 @@ public class GUI extends Stage {
 
     @Override
     public void draw() {
-        if (GameManager.getInstance().gameState == GameState.SELECTING_CARD) {
-            super.draw();
-        }
+        /*
+         * if (GameManager.getInstance().gameState == GameState.SELECTING_CARD) {
+         * super.draw();
+         * }
+         */
     }
 
     private void addTable() {
@@ -45,8 +47,8 @@ public class GUI extends Stage {
         menu.setFillParent(true);
         menu.left();
 
-        addMovementCard(table, menu);
-        addMovementCard(table, menu);
+        // addMovementCard(table, menu);
+        // addMovementCard(table, menu);
 
         addActor(table);
         addActor(menu);

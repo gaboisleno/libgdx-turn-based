@@ -15,16 +15,18 @@ public class GameManager {
     public Set<Vector2> occupiedCells;
 
     public static enum GameState {
-        SELECTING_CARD,
         PLAYER_TURN,
-        END_TURN,
+        ENEMY_TURN,
+        GAME_WIN,
+        GAME_LOSE
     }
 
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
         instance.occupiedCells = new HashSet<>();
-        instance.setGameState(GameState.SELECTING_CARD);
+
+        instance.setGameState(GameState.PLAYER_TURN);
     }
 
     public static GameManager getInstance() {
@@ -49,6 +51,19 @@ public class GameManager {
     public void notifyPhaseListeners() {
         for (Unit listener : listeners) {
             listener.onPhaseChange(gameState.toString());
+        }
+    }
+
+    public void unitTurnEnd() {
+        if (gameState == GameState.PLAYER_TURN) {
+            // Revisar si todas las unidades amigas finalizaron su turno
+            // Revisar si aun existen enemigos
+            // Cambiar estado a Enemy Turn o Game Win
+
+        } else if (gameState == GameState.ENEMY_TURN) {
+            // Revisar si todas las unidades enemigas finalizaron su turno
+            // Revisar si aun existen amigos
+            // Cambiar estado a Player Turn o Game Lose
         }
     }
 }

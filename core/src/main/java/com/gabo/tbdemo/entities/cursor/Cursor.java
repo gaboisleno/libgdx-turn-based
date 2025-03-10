@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
@@ -17,6 +18,7 @@ public class Cursor extends Actor {
     public Cursor() {
         setName("Cursor");
         setSize(Core.CELL_WIDTH, Core.CELL_HEIGHT);
+        setTouchable(Touchable.disabled);
 
         worldPos = new Vector3();
 

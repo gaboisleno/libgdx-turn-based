@@ -16,6 +16,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.utils.GameManager;
@@ -64,6 +66,17 @@ public class Hero extends Unit {
         gameManager.addPhaseListener(this);
 
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
+
+        addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (active && GameManager.getInstance().gameState == GameState.PLAYER_TURN) {
+                    state = States.IDLE;
+                    return true;
+                }
+                return false;
+            }
+        });
     }
 
     @Override
@@ -190,7 +203,7 @@ public class Hero extends Unit {
     private void moveTo() {
         if (path.isEmpty()) {
             state = States.WAITING;
-            gameManager.setGameState(GameState.SELECTING_CARD);
+            // gameManager.setGameState(GameState.SELECTING_CARD);
             return;
         }
 
@@ -207,7 +220,7 @@ public class Hero extends Unit {
                 if (path.isEmpty()) {
                     isMoving = false;
                     state = States.WAITING;
-                    gameManager.setGameState(GameState.SELECTING_CARD);
+                    // gameManager.setGameState(GameState.SELECTING_CARD);
                 }
                 return;
             }

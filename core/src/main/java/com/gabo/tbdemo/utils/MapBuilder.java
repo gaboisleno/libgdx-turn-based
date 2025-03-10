@@ -5,8 +5,9 @@ import com.badlogic.gdx.maps.MapRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.gabo.tbdemo.entities.cursor.Cursor;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.entities.hero.Hero;
 import com.gabo.tbdemo.entities.wall.Wall;
 
@@ -29,6 +30,13 @@ public class MapBuilder {
     private void addObjectsToStage() {
         MapLayer layer;
 
+        Group friends = new Group();
+        friends.setName("Friends");
+        friends.setTouchable(Touchable.enabled);
+
+        Group foes = new Group();
+        foes.setName("Foes");
+
         // Walls
         layer = getLayer(WALLS);
         layer.getObjects().forEach(object -> {
@@ -44,11 +52,17 @@ public class MapBuilder {
             float x = object.getProperties().get("x", Float.class);
             float y = object.getProperties().get("y", Float.class);
             Hero hero = new Hero(x, y);
-            stage.addActor(hero);
+
+            friends.addActor(hero);
         });
 
-        Cursor cursor = new Cursor();
-        stage.addActor(cursor);
+        // Add units groups
+        stage.addActor(friends);
+        stage.addActor(foes);
+
+        // Cursor always on top
+        // Cursor cursor = new Cursor();
+        // stage.addActor(cursor);
     }
 
     public MapLayer getLayer(String layerName) {

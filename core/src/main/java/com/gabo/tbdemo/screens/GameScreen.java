@@ -27,8 +27,8 @@ public class GameScreen implements Screen {
         gui = new GUI();
 
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
-        inputMultiplexer.addProcessor(stage);
         inputMultiplexer.addProcessor(gui);
+        inputMultiplexer.addProcessor(stage);
         Gdx.input.setInputProcessor(inputMultiplexer);
     }
 
