@@ -21,9 +21,9 @@ import com.gabo.tbdemo.utils.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public class Hero extends Unit {
+    static final int ATTACK_RADIUS = 16;
     static final int MOVEMENT_RADIUS = 32;
     static final float SPEED = 10f;
-    boolean isMoving;
 
     Sprite sprite;
     Texture textureDot;
@@ -39,22 +39,18 @@ public class Hero extends Unit {
     public Hero(float x, float y) {
         setName("Hero");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
-
-        sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero_down.png")));
-        sprite.setPosition(x, y);
-
-        shapeRenderer = new ShapeRenderer();
-
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
 
         state = UnitStates.WAITING;
 
+        sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero_down.png")));
+        shapeRenderer = new ShapeRenderer();
+
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
 
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
-
         pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
 
         addListener(new InputListener() {
@@ -189,14 +185,10 @@ public class Hero extends Unit {
             state = UnitStates.WAITING;
             return;
         }
-
-        int targetX = (int) path.get(0).x;
-        int targetY = (int) path.get(0).y;
-
+        Vector2 targetCell = path.get(0);
         Vector2 myCell = getGridPosition();
 
-        // check if arrived to destiny
-        if (myCell.x == targetX && myCell.y == targetY) {
+        if (myCell.epsilonEquals(targetCell, 0.1f)) {
             path.remove(0);
             if (path.isEmpty()) {
                 state = UnitStates.WAITING;
@@ -206,16 +198,16 @@ public class Hero extends Unit {
             return;
         }
 
-        Vector2 currentPos = new Vector2(myCell.x, myCell.y);
-        Vector2 target = new Vector2(targetX, targetY);
-        Vector2 direction = new Vector2(target).sub(currentPos).nor();
+        Vector2 direction = new Vector2(targetCell).sub(myCell).nor();
+        float newX = (myCell.x + direction.x) * Core.CELL_WIDTH;
+        float newY = (myCell.y + direction.y) * Core.CELL_HEIGHT;
+        setPosition(newX, newY);
 
-        setPosition(getX() + direction.x * Core.CELL_WIDTH, getY() + direction.y * Core.CELL_WIDTH);
+        gameManager.occupiedCells.remove(new Vector2(myCell));
+        gameManager.occupiedCells.add(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)));
 
-        position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH);
-        targetPosition.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
-        isMoving = true;
-
+        position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
+        targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
     }
 
     @Override
