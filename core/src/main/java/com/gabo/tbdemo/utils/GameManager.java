@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.UnitStates;
 
 public class GameManager {
 
@@ -77,10 +78,14 @@ public class GameManager {
     public void unitTurnEnd() {
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
+                makeAllUnitsWait(MapBuilder.ALLY_GROUP);
+                makeAllUnitsIdle(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
             }
         } else if (gameState == GameState.ENEMY_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ENEMY_GROUP)) {
+                makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
+                makeAllUnitsIdle(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
             }
         }
@@ -101,5 +106,29 @@ public class GameManager {
             }
         }
         return allMoved;
+    }
+
+    private void makeAllUnitsWait(String groupName) {
+        Group units = stage.getRoot().findActor(groupName);
+        if (units != null) {
+            for (Actor actor : units.getChildren()) {
+                if (actor instanceof Unit) {
+                    ((Unit) actor).state = UnitStates.WAITING;
+                    break;
+                }
+            }
+        }
+    }
+
+    private void makeAllUnitsIdle(String groupName) {
+        Group units = stage.getRoot().findActor(groupName);
+        if (units != null) {
+            for (Actor actor : units.getChildren()) {
+                if (actor instanceof Unit) {
+                    ((Unit) actor).state = UnitStates.IDLE;
+                    break;
+                }
+            }
+        }
     }
 }

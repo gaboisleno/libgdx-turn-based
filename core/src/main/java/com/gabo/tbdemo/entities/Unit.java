@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 
 public abstract class Unit extends Actor {
+    public UnitStates state;
     public boolean active = true;
 
     // This method is a callback fired when the game phase change

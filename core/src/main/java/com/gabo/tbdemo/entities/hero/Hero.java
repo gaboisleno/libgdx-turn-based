@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.utils.GameManager;
 import com.gabo.tbdemo.utils.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -23,15 +24,6 @@ public class Hero extends Unit {
     static final int MOVEMENT_RADIUS = 32;
     static final float SPEED = 10f;
     boolean isMoving;
-
-    enum States {
-        WAITING,
-        IDLE,
-        WALKING,
-        ATTACK,
-    }
-
-    States state;
 
     Sprite sprite;
     Texture textureDot;
@@ -56,7 +48,7 @@ public class Hero extends Unit {
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
 
-        state = States.WAITING;
+        state = UnitStates.WAITING;
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
@@ -79,13 +71,6 @@ public class Hero extends Unit {
 
     @Override
     public void act(float delta) {
-
-        if (!position.epsilonEquals(targetPosition, 0.5f)) {
-            position.lerp(targetPosition, SPEED * delta);
-        } else {
-            isMoving = false;
-        }
-
         switch (state) {
             case WAITING:
                 break;
@@ -94,11 +79,12 @@ public class Hero extends Unit {
                 break;
 
             case WALKING:
-                if (!isMoving) { // repeat until arrive to destiny
+                if (!position.epsilonEquals(targetPosition, 0.5f)) {
+                    position.lerp(targetPosition, SPEED * delta);
+                } else {
                     moveTo();
                 }
                 break;
-
             default:
                 break;
         }
@@ -180,8 +166,7 @@ public class Hero extends Unit {
     }
 
     public void onClick(float x, float y) {
-
-        if (state == States.IDLE && !isMoving) {
+        if (state == UnitStates.IDLE) {
             Vector3 worldcoords = new Vector3(x, y, 0);
             getStage().getCamera().unproject(worldcoords);
 
@@ -194,14 +179,14 @@ public class Hero extends Unit {
 
             if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
                 path = pathfinder.getPath(myCell.x, myCell.y, (int) worldX, (int) worldY);
-                state = States.WALKING;
+                state = UnitStates.WALKING;
             }
         }
     }
 
     private void moveTo() {
         if (path.isEmpty()) {
-            state = States.WAITING;
+            state = UnitStates.WAITING;
             return;
         }
 
@@ -210,50 +195,47 @@ public class Hero extends Unit {
 
         Vector2 myCell = getGridPosition();
 
-        if (!isMoving) {
-            // check if arrived to destiny
-            if (myCell.x == targetX && myCell.y == targetY) {
-                path.remove(0);
-                if (path.isEmpty()) {
-                    isMoving = false;
-                    state = States.WAITING;
-                    //
-                    active = false;
-                    gameManager.unitTurnEnd();
-                }
-                return;
+        // check if arrived to destiny
+        if (myCell.x == targetX && myCell.y == targetY) {
+            path.remove(0);
+            if (path.isEmpty()) {
+                state = UnitStates.WAITING;
+                active = false;
+                gameManager.unitTurnEnd();
             }
-
-            Vector2 currentPos = new Vector2(myCell.x, myCell.y);
-            Vector2 target = new Vector2(targetX, targetY);
-            Vector2 direction = new Vector2(target).sub(currentPos).nor();
-
-            setPosition(getX() + direction.x * Core.CELL_WIDTH, getY() + direction.y * Core.CELL_WIDTH);
-
-            position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH);
-            targetPosition.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
-            isMoving = true;
+            return;
         }
+
+        Vector2 currentPos = new Vector2(myCell.x, myCell.y);
+        Vector2 target = new Vector2(targetX, targetY);
+        Vector2 direction = new Vector2(target).sub(currentPos).nor();
+
+        setPosition(getX() + direction.x * Core.CELL_WIDTH, getY() + direction.y * Core.CELL_WIDTH);
+
+        position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH);
+        targetPosition.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
+        isMoving = true;
+
     }
 
     @Override
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
             active = true;
-            state = States.IDLE;
+            state = UnitStates.IDLE;
         }
     }
 
     @Override
     public void onFocus() {
         gameManager.setFocusedUnit(this);
-        state = States.IDLE;
+        state = UnitStates.IDLE;
     }
 
     @Override
     public void onBlur() {
-        if (state == States.IDLE) {
-            state = States.WAITING;
+        if (state == UnitStates.IDLE) {
+            state = UnitStates.WAITING;
         }
     }
 }
