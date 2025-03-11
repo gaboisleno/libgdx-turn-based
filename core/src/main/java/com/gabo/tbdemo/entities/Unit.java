@@ -1,6 +1,8 @@
 package com.gabo.tbdemo.entities;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.gabo.tbdemo.Core;
 
 public abstract class Unit extends Actor {
     public boolean active = true;
@@ -11,4 +13,10 @@ public abstract class Unit extends Actor {
     public abstract void onFocus();
 
     public abstract void onBlur();
+
+    public Vector2 getGridPosition() {
+        int myX = (int) getX() / Core.CELL_WIDTH;
+        int myY = (int) getY() / Core.CELL_WIDTH;
+        return new Vector2(myX, myY);
+    }
 }
