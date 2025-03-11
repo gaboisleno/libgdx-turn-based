@@ -49,6 +49,7 @@ public class Hero extends Unit {
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
+        gameManager.occupiedCells.add(new Vector2(getGridPosition()));
 
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
         pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);

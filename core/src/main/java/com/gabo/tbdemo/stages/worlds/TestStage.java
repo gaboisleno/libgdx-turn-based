@@ -23,7 +23,6 @@ public class TestStage extends Stage {
                 mapBuilder.getMapHeight() / 2,
                 0);
         getCamera().update();
-        setDebugAll(true);
     }
 
     @Override
