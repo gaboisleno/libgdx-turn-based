@@ -27,12 +27,12 @@ public class Pathfinder {
         return this;
     }
 
-    public List<Vector2> getPath(int startX, int startY, int endX, int endY) {
+    public List<Vector2> getPath(float x, float y, int endX, int endY) {
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(n -> n.cost));
         Map<Vector2, Vector2> cameFrom = new HashMap<>();
         Map<Vector2, Integer> costSoFar = new HashMap<>();
 
-        Vector2 start = new Vector2(startX, startY);
+        Vector2 start = new Vector2(x, y);
         Vector2 end = new Vector2(endX, endY);
 
         queue.add(new Node(start, 0));
