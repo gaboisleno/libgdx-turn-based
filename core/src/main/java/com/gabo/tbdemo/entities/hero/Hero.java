@@ -70,9 +70,8 @@ public class Hero extends Unit {
         addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                if (active && GameManager.getInstance().gameState == GameState.PLAYER_TURN) {
-                    GameManager.getInstance().setActiveUnit((Unit) event.getListenerActor());
-                    state = States.IDLE;
+                if (active && gameManager.gameState == GameState.PLAYER_TURN) {
+                    onFocus();
                     return true;
                 }
                 return false;
@@ -133,7 +132,11 @@ public class Hero extends Unit {
             default:
                 break;
         }
-
+        if (!active) {
+            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+        } else {
+            sprite.setColor(1f, 1f, 1f, 1f);
+        }
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
     }
@@ -249,7 +252,13 @@ public class Hero extends Unit {
     }
 
     @Override
-    public void blur() {
+    public void onFocus() {
+        gameManager.setFocusedUnit(this);
+        state = States.IDLE;
+    }
+
+    @Override
+    public void onBlur() {
         if (state == States.IDLE) {
             state = States.WAITING;
         }

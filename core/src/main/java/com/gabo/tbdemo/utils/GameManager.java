@@ -66,9 +66,9 @@ public class GameManager {
         }
     }
 
-    public void setActiveUnit(Unit unit) {
+    public void setFocusedUnit(Unit unit) {
         if (currentUnit != null) {
-            currentUnit.blur();
+            currentUnit.onBlur();
         }
         currentUnit = unit;
         currentUnit.toBack();
