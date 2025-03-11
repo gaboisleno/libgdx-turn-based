@@ -1,11 +1,6 @@
 package com.gabo.tbdemo.entities.hero;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -22,11 +17,12 @@ import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.utils.GameManager;
 import com.gabo.tbdemo.utils.GameManager.GameState;
-import com.gabo.tbdemo.utils.Node;
+import com.gabo.tbdemo.utils.Pathfinder;
 
 public class Hero extends Unit {
     static final int MOVEMENT_RADIUS = 32;
     static final float SPEED = 10f;
+    boolean isMoving;
 
     enum States {
         WAITING,
@@ -35,16 +31,16 @@ public class Hero extends Unit {
         ATTACK,
     }
 
+    States state;
+
     Sprite sprite;
+    Texture textureDot;
     ShapeRenderer shapeRenderer;
 
     Vector2 position, targetPosisiton;
+
     List<Vector2> path;
-
-    boolean isMoving;
-    States state;
-
-    Texture textureDot;
+    Pathfinder pathfinder;
 
     GameManager gameManager;
 
@@ -66,6 +62,8 @@ public class Hero extends Unit {
         gameManager.addPhaseListener(this);
 
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
+
+        pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
 
         addListener(new InputListener() {
             @Override
@@ -196,7 +194,7 @@ public class Hero extends Unit {
             double distance = Math.sqrt(Math.pow(worldX - myX, 2) + Math.pow(worldY - myY, 2));
 
             if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
-                path = findPath(myX, myY, (int) worldX, (int) worldY);
+                path = pathfinder.getPath(myX, myY, (int) worldX, (int) worldY);
                 state = States.WALKING;
             }
         }
@@ -262,57 +260,5 @@ public class Hero extends Unit {
         if (state == States.IDLE) {
             state = States.WAITING;
         }
-    }
-
-    private List<Vector2> findPath(int startX, int startY, int endX, int endY) {
-        PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(n -> n.cost));
-        Map<Vector2, Vector2> cameFrom = new HashMap<>();
-        Map<Vector2, Integer> costSoFar = new HashMap<>();
-
-        Vector2 start = new Vector2(startX, startY);
-        Vector2 end = new Vector2(endX, endY);
-
-        queue.add(new Node(start, 0));
-        cameFrom.put(start, null);
-        costSoFar.put(start, 0);
-
-        while (!queue.isEmpty()) {
-            Node current = queue.poll();
-            if (current.position.epsilonEquals(end, 0.f)) {
-                break; // Reached the end
-            }
-            for (Vector2 neighbor : getNeighbors(current.position)) {
-                int newCost = costSoFar.get(current.position) + 1;
-                if (!costSoFar.containsKey(neighbor) || newCost < costSoFar.get(neighbor)) {
-                    costSoFar.put(neighbor, newCost);
-                    queue.add(new Node(neighbor, newCost));
-                    cameFrom.put(neighbor, current.position);
-                }
-            }
-        }
-        List<Vector2> path = new ArrayList<>();
-        Vector2 step = end;
-        while (cameFrom.containsKey(step) && cameFrom.get(step) != null) {
-            path.add(0, step); // Se inserta al inicio para formar el camino correcto
-            step = cameFrom.get(step);
-        }
-
-        return path;
-    }
-
-    private List<Vector2> getNeighbors(Vector2 position) {
-        List<Vector2> neighbors = new ArrayList<>();
-        int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
-        for (int[] dir : directions) {
-            Vector2 neighbor = new Vector2(position.x + dir[0], position.y + dir[1]);
-            if (isValidPosition(neighbor) && !gameManager.occupiedCells.contains(neighbor)) {
-                neighbors.add(neighbor);
-            }
-        }
-        return neighbors;
-    }
-
-    private boolean isValidPosition(Vector2 pos) {
-        return pos.x >= 0 && pos.y >= 0 && pos.x < MOVEMENT_RADIUS && pos.y < MOVEMENT_RADIUS;
     }
 }
