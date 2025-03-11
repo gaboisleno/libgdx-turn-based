@@ -15,6 +15,7 @@ public class MapBuilder {
 
     private static final String HERO = "hero";
     private static final String WALLS = "walls";
+    public static final String ALLY_GROUP = "friends";
 
     Stage stage;
     TmxMapLoader mapLoader;
@@ -31,7 +32,7 @@ public class MapBuilder {
         MapLayer layer;
 
         Group friends = new Group();
-        friends.setName("Friends");
+        friends.setName(ALLY_GROUP);
         friends.setTouchable(Touchable.enabled);
 
         Group foes = new Group();

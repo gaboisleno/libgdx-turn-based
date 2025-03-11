@@ -18,11 +18,11 @@ public class GameScreen implements Screen {
 
     public GameScreen(Core core) {
         this.core = core;
-        GameManager.init();
     }
 
     @Override
     public void show() {
+        GameManager.init();
         stage = new TestStage();
         gui = new GUI();
 
@@ -30,6 +30,8 @@ public class GameScreen implements Screen {
         inputMultiplexer.addProcessor(gui);
         inputMultiplexer.addProcessor(stage);
         Gdx.input.setInputProcessor(inputMultiplexer);
+
+        GameManager.getInstance().setStage(stage);
     }
 
     @Override

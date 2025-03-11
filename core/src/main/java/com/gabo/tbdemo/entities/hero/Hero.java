@@ -32,6 +32,7 @@ public class Hero extends Unit {
         WAITING,
         IDLE,
         WALKING,
+        ATTACK,
         FACE_DIRECTION
     }
 
@@ -203,7 +204,6 @@ public class Hero extends Unit {
     private void moveTo() {
         if (path.isEmpty()) {
             state = States.WAITING;
-            // gameManager.setGameState(GameState.SELECTING_CARD);
             return;
         }
 
@@ -220,7 +220,9 @@ public class Hero extends Unit {
                 if (path.isEmpty()) {
                     isMoving = false;
                     state = States.WAITING;
-                    // gameManager.setGameState(GameState.SELECTING_CARD);
+                    //
+                    active = false;
+                    gameManager.unitTurnEnd();
                 }
                 return;
             }
