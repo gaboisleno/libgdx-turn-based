@@ -37,7 +37,7 @@ public class Hero extends Unit {
     Texture textureDot;
     ShapeRenderer shapeRenderer;
 
-    Vector2 position, targetPosisiton;
+    Vector2 position, targetPosition;
 
     List<Vector2> path;
     Pathfinder pathfinder;
@@ -54,7 +54,7 @@ public class Hero extends Unit {
         shapeRenderer = new ShapeRenderer();
 
         position = new Vector2(x, y);
-        targetPosisiton = new Vector2(x, y);
+        targetPosition = new Vector2(x, y);
 
         state = States.WAITING;
 
@@ -80,8 +80,8 @@ public class Hero extends Unit {
     @Override
     public void act(float delta) {
 
-        if (!position.epsilonEquals(targetPosisiton, 0.5f)) {
-            position.lerp(targetPosisiton, SPEED * delta);
+        if (!position.epsilonEquals(targetPosition, 0.5f)) {
+            position.lerp(targetPosition, SPEED * delta);
         } else {
             isMoving = false;
         }
@@ -188,13 +188,12 @@ public class Hero extends Unit {
             int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
             int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
-            int myX = (int) getX() / Core.CELL_WIDTH;
-            int myY = (int) getY() / Core.CELL_WIDTH;
+            Vector2 myCell = getGridPosition();
 
-            double distance = Math.sqrt(Math.pow(worldX - myX, 2) + Math.pow(worldY - myY, 2));
+            double distance = Math.sqrt(Math.pow(worldX - myCell.x, 2) + Math.pow(worldY - myCell.y, 2));
 
             if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
-                path = pathfinder.getPath(myX, myY, (int) worldX, (int) worldY);
+                path = pathfinder.getPath(myCell.x, myCell.y, (int) worldX, (int) worldY);
                 state = States.WALKING;
             }
         }
@@ -209,12 +208,11 @@ public class Hero extends Unit {
         int targetX = (int) path.get(0).x;
         int targetY = (int) path.get(0).y;
 
-        int myX = (int) getX() / Core.CELL_WIDTH;
-        int myY = (int) getY() / Core.CELL_WIDTH;
+        Vector2 myCell = getGridPosition();
 
         if (!isMoving) {
             // check if arrived to destiny
-            if (myX == targetX && myY == targetY) {
+            if (myCell.x == targetX && myCell.y == targetY) {
                 path.remove(0);
                 if (path.isEmpty()) {
                     isMoving = false;
@@ -226,17 +224,14 @@ public class Hero extends Unit {
                 return;
             }
 
-            Vector2 currentPos = new Vector2(myX, myY);
-
+            Vector2 currentPos = new Vector2(myCell.x, myCell.y);
             Vector2 target = new Vector2(targetX, targetY);
-
             Vector2 direction = new Vector2(target).sub(currentPos).nor();
 
             setPosition(getX() + direction.x * Core.CELL_WIDTH, getY() + direction.y * Core.CELL_WIDTH);
 
-            position.set(myX * Core.CELL_WIDTH, myY * Core.CELL_WIDTH);
-            targetPosisiton.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
-
+            position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH);
+            targetPosition.set(targetX * Core.CELL_WIDTH, targetY * Core.CELL_WIDTH);
             isMoving = true;
         }
     }
