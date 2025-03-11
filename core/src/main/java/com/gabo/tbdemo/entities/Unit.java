@@ -7,4 +7,6 @@ public abstract class Unit extends Actor {
 
     // This method is a callback fired when the game phase change
     public abstract void onPhaseChange(String phase);
+
+    public abstract void blur();
 }

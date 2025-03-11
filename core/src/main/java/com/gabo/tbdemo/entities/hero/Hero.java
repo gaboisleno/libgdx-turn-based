@@ -33,7 +33,6 @@ public class Hero extends Unit {
         IDLE,
         WALKING,
         ATTACK,
-        FACE_DIRECTION
     }
 
     Sprite sprite;
@@ -72,6 +71,7 @@ public class Hero extends Unit {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (active && GameManager.getInstance().gameState == GameState.PLAYER_TURN) {
+                    GameManager.getInstance().setActiveUnit((Unit) event.getListenerActor());
                     state = States.IDLE;
                     return true;
                 }
@@ -94,9 +94,6 @@ public class Hero extends Unit {
                 break;
 
             case IDLE:
-                break;
-
-            case FACE_DIRECTION:
                 break;
 
             case WALKING:
@@ -182,6 +179,7 @@ public class Hero extends Unit {
     }
 
     public void onClick(float x, float y) {
+
         if (state == States.IDLE && !isMoving) {
             Vector3 worldcoords = new Vector3(x, y, 0);
             getStage().getCamera().unproject(worldcoords);
@@ -245,7 +243,15 @@ public class Hero extends Unit {
     @Override
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
+            active = true;
             state = States.IDLE;
+        }
+    }
+
+    @Override
+    public void blur() {
+        if (state == States.IDLE) {
+            state = States.WAITING;
         }
     }
 

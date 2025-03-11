@@ -18,6 +18,8 @@ public class GameManager {
     public List<Unit> listeners;
     public Set<Vector2> occupiedCells;
 
+    public Unit currentUnit;
+
     private static GameManager instance;
     private Stage stage;
 
@@ -64,32 +66,40 @@ public class GameManager {
         }
     }
 
-    // Revisar si todas las unidades amigas finalizaron su turno
-    // Revisar si aun existen enemigos
-    // Cambiar estado a Enemy Turn o Game Win
-    public void unitTurnEnd() {
-        boolean allMoved = true;
+    public void setActiveUnit(Unit unit) {
+        if (currentUnit != null) {
+            currentUnit.blur();
+        }
+        currentUnit = unit;
+        currentUnit.toBack();
+    }
 
+    public void unitTurnEnd() {
         if (gameState == GameState.PLAYER_TURN) {
-            Group units = stage.getRoot().findActor(MapBuilder.ALLY_GROUP);
-            if (units != null) {
-                for (Actor actor : units.getChildren()) {
-                    // if (actor instanceof Unit && ((Unit) actor).active) {
-                    // allMoved = false;
-                    // break;
-                    // }
-                }
-                if (allMoved) {
-                    Gdx.app.log("GameManager", "All player units done");
-                    setGameState(GameState.ENEMY_TURN);
-                }
+            if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
+                setGameState(GameState.ENEMY_TURN);
+            }
+        } else if (gameState == GameState.ENEMY_TURN) {
+            if (allUnitsInGroupFinihed(MapBuilder.ENEMY_GROUP)) {
+                setGameState(GameState.PLAYER_TURN);
             }
         }
+    }
 
-        else if (gameState == GameState.ENEMY_TURN) {
-            // Revisar si todas las unidades enemigas finalizaron su turno
-            // Revisar si aun existen amigos
-            // Cambiar estado a Player Turn o Game Lose
+    private boolean allUnitsInGroupFinihed(String groupName) {
+        boolean allMoved = true;
+        Group units = stage.getRoot().findActor(groupName);
+        if (units != null) {
+            for (Actor actor : units.getChildren()) {
+                if (actor instanceof Unit && ((Unit) actor).active) {
+                    allMoved = false;
+                    break;
+                }
+            }
+            if (allMoved) {
+                Gdx.app.log("GameManager", "All units done");
+            }
         }
+        return allMoved;
     }
 }
