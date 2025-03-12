@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.utils;
+package com.gabo.tbdemo.stages.core;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -10,13 +10,15 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.gabo.tbdemo.entities.PhaseListener;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
 
     public GameState gameState;
-    public List<Unit> listeners;
+    public List<PhaseListener> listeners;
     public Set<Vector2> occupiedCells;
 
     public Unit currentUnit;
@@ -59,16 +61,16 @@ public class GameManager {
         notifyPhaseListeners();
     }
 
-    public void addPhaseListener(Unit listener) {
+    public void addPhaseListener(PhaseListener listener) {
         listeners.add(listener);
     }
 
-    public void removePhaseListener(Unit listener) {
+    public void removePhaseListener(PhaseListener listener) {
         listeners.remove(listener);
     }
 
     public void notifyPhaseListeners() {
-        for (Unit listener : listeners) {
+        for (PhaseListener listener : listeners) {
             listener.onPhaseChange(gameState.toString());
         }
     }

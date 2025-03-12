@@ -6,9 +6,9 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.gui.GUI;
 import com.gabo.tbdemo.stages.worlds.TestStage;
-import com.gabo.tbdemo.utils.GameManager;
 
 public class GameScreen implements Screen {
 

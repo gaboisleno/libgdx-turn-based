@@ -16,8 +16,8 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
-import com.gabo.tbdemo.utils.GameManager;
-import com.gabo.tbdemo.utils.GameManager.GameState;
+import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public class Hero extends Unit {

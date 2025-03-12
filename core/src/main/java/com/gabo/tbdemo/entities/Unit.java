@@ -4,7 +4,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 
-public abstract class Unit extends Actor {
+public abstract class Unit extends Actor implements PhaseListener {
     public UnitStates state;
     public boolean active = true;
 

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.PriorityQueue;
 
 import com.badlogic.gdx.math.Vector2;
+import com.gabo.tbdemo.stages.core.GameManager;
 
 public class Pathfinder {
     GameManager gameManager;

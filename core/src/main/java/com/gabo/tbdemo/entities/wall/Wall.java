@@ -3,7 +3,7 @@ package com.gabo.tbdemo.entities.wall;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.utils.GameManager;
+import com.gabo.tbdemo.stages.core.GameManager;
 
 public class Wall extends Actor {
     public Wall(float x, float y) {
