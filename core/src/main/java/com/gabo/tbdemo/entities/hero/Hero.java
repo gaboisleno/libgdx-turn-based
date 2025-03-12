@@ -159,7 +159,6 @@ public class Hero extends Unit {
         }
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
-
     }
 
     public void onClick(float x, float y) {
@@ -214,8 +213,7 @@ public class Hero extends Unit {
     @Override
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
-            active = true;
-            state = UnitStates.IDLE;
+            active = true; // Refresh the unit to act again
         }
     }
 

@@ -50,6 +50,12 @@ public class GameManager {
         if (this.gameState != newState) {
             this.gameState = newState;
         }
+
+        if (newState == GameState.ENEMY_TURN && emptyUnits(MapBuilder.ENEMY_GROUP)) {
+            Gdx.app.log("", "Enemy group is empty");
+            unitTurnEnd();
+        }
+
         notifyPhaseListeners();
     }
 
@@ -79,13 +85,13 @@ public class GameManager {
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
-                makeAllUnitsIdle(MapBuilder.ENEMY_GROUP);
+                // makeAllUnitsIdle(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
             }
         } else if (gameState == GameState.ENEMY_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ENEMY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
-                makeAllUnitsIdle(MapBuilder.ALLY_GROUP);
+                // makeAllUnitsIdle(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
             }
         }
@@ -94,7 +100,11 @@ public class GameManager {
     private boolean allUnitsInGroupFinihed(String groupName) {
         boolean allMoved = true;
         Group units = stage.getRoot().findActor(groupName);
+
         if (units != null) {
+            if (units.getChildren().size == 0)
+                return allMoved;
+
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit && ((Unit) actor).active) {
                     allMoved = false;
@@ -130,5 +140,10 @@ public class GameManager {
                 }
             }
         }
+    }
+
+    private boolean emptyUnits(String groupName) {
+        Group units = stage.getRoot().findActor(groupName);
+        return units.getChildren().size == 0;
     }
 }
