@@ -52,4 +52,9 @@ public class EnemyUnit extends Unit {
         super.draw(batch, parentAlpha);
     }
 
+    @Override
+    public void receiveDamage(float damage) {
+        // TODO Auto-generated method stub
+    }
+
 }

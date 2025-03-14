@@ -7,13 +7,17 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.EnemyUnit;
 import com.gabo.tbdemo.entities.PlayerUnit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
+import com.gabo.tbdemo.utils.MapBuilder;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public class Hero extends PlayerUnit {
@@ -139,7 +143,19 @@ public class Hero extends PlayerUnit {
 
             case AIMING:
                 if (myCell.dst2(new Vector2(worldX, worldY)) <= Core.CELL_WIDTH / ATTACK_RADIUS) {
-                    // Todo: check if exists an enemy in this position then attack
+                    // Check if exists an enemy in this position then attack
+                    Group foes = getStage().getRoot().findActor(MapBuilder.ENEMY_GROUP);
+                    if (foes != null) {
+                        for (Actor actor : foes.getChildren()) {
+                            if (actor instanceof EnemyUnit) {
+                                int foeX = (int) actor.getX() / Core.CELL_WIDTH;
+                                int foeY = (int) actor.getY() / Core.CELL_WIDTH;
+                                if (foeX == worldX && foeY == worldY) {
+                                    ((EnemyUnit) actor).receiveDamage(10);
+                                }
+                            }
+                        }
+                    }
                     state = UnitStates.ATTACK;
                 }
                 break;
@@ -161,9 +177,6 @@ public class Hero extends PlayerUnit {
         if (myCell.epsilonEquals(targetCell, 0.1f)) {
             path.remove(0);
             if (path.isEmpty()) {
-                // state = UnitStates.WAITING;
-                // active = false;
-                // gameManager.unitTurnEnd();
                 state = UnitStates.AIMING;
             }
             return;
@@ -198,5 +211,10 @@ public class Hero extends PlayerUnit {
         if (state == UnitStates.IDLE) {
             state = UnitStates.WAITING;
         }
+    }
+
+    @Override
+    public void receiveDamage(float damage) {
+        // TODO Auto-generated method stub
     }
 }

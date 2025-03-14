@@ -98,13 +98,13 @@ public class GameManager {
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
-                // makeAllUnitsIdle(MapBuilder.ENEMY_GROUP);
+                makeAllUnitsActive(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
             }
         } else if (gameState == GameState.ENEMY_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ENEMY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
-                // makeAllUnitsIdle(MapBuilder.ALLY_GROUP);
+                makeAllUnitsActive(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
             }
         }
@@ -140,12 +140,12 @@ public class GameManager {
         }
     }
 
-    private void makeAllUnitsIdle(String groupName) {
+    private void makeAllUnitsActive(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         if (units != null) {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof PlayerUnit) {
-                    ((PlayerUnit) actor).state = UnitStates.IDLE;
+                    ((PlayerUnit) actor).active = true;
                     break;
                 }
             }
