@@ -1,10 +1,12 @@
 package com.gabo.tbdemo.utils;
 
 import com.badlogic.gdx.maps.MapLayer;
+import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -39,34 +41,38 @@ public class MapBuilder {
 
         Group foes = new Group();
         foes.setName(ENEMY_GROUP);
+        foes.setTouchable(Touchable.disabled);
 
         // Foes
         layer = getLayer(ENEMY_GROUP);
-        layer.getObjects().forEach(object -> {
-            float x = object.getProperties().get("x", Float.class);
-            float y = object.getProperties().get("y", Float.class);
-            EnemyUnit enemy = new EnemyUnit(x, y);
-            foes.addActor(enemy);
-        });
+        if (layer != null) {
+            layer.getObjects().forEach(object -> {
+                Vector2 pos = getObjectPosition(object);
+                EnemyUnit enemy = new EnemyUnit(pos.x, pos.y);
+                foes.addActor(enemy);
+            });
+        }
 
         // Walls
         layer = getLayer(WALLS);
-        layer.getObjects().forEach(object -> {
-            float x = object.getProperties().get("x", Float.class);
-            float y = object.getProperties().get("y", Float.class);
-            Wall wall = new Wall(x, y);
-            stage.addActor(wall);
-        });
+        if (layer != null) {
+            layer.getObjects().forEach(object -> {
+                Vector2 pos = getObjectPosition(object);
+                Wall wall = new Wall(pos.x, pos.y);
+                stage.addActor(wall);
+            });
+        }
 
         // Hero
         layer = getLayer(HERO);
-        layer.getObjects().forEach(object -> {
-            float x = object.getProperties().get("x", Float.class);
-            float y = object.getProperties().get("y", Float.class);
-            Hero hero = new Hero(x, y);
+        if (layer != null) {
+            layer.getObjects().forEach(object -> {
+                Vector2 pos = getObjectPosition(object);
+                Hero hero = new Hero(pos.x, pos.y);
 
-            friends.addActor(hero);
-        });
+                friends.addActor(hero);
+            });
+        }
 
         // Add units groups
         stage.addActor(friends);
@@ -93,5 +99,11 @@ public class MapBuilder {
     public int getMapHeight() {
         return this.map.getProperties().get("height", Integer.class)
                 * map.getProperties().get("tileheight", Integer.class);
+    }
+
+    private Vector2 getObjectPosition(MapObject object) {
+        float x = object.getProperties().get("x", Float.class);
+        float y = object.getProperties().get("y", Float.class);
+        return new Vector2(x, y);
     }
 }
