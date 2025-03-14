@@ -10,13 +10,13 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.PlayerUnit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
 
-public class Hero extends Unit {
+public class Hero extends PlayerUnit {
     private Sprite sprite;
     private Texture textureDot;
 
@@ -28,8 +28,6 @@ public class Hero extends Unit {
 
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
-
-        state = UnitStates.WAITING;
 
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/hero/hero_down.png")));
         shapeRenderer = new ShapeRenderer();
@@ -45,7 +43,7 @@ public class Hero extends Unit {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (active && gameManager.gameState == GameState.PLAYER_TURN) {
-                    gameManager.setFocusedUnit((Unit) event.getListenerActor());
+                    gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
                     return true;
                 }
                 return false;

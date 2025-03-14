@@ -8,6 +8,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.gabo.tbdemo.entities.EnemyUnit;
 import com.gabo.tbdemo.entities.hero.Hero;
 import com.gabo.tbdemo.entities.wall.Wall;
 
@@ -38,6 +39,15 @@ public class MapBuilder {
 
         Group foes = new Group();
         foes.setName(ENEMY_GROUP);
+
+        // Foes
+        layer = getLayer(ENEMY_GROUP);
+        layer.getObjects().forEach(object -> {
+            float x = object.getProperties().get("x", Float.class);
+            float y = object.getProperties().get("y", Float.class);
+            EnemyUnit enemy = new EnemyUnit(x, y);
+            foes.addActor(enemy);
+        });
 
         // Walls
         layer = getLayer(WALLS);

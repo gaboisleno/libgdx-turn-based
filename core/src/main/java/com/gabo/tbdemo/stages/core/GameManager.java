@@ -10,7 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.gabo.tbdemo.entities.EnemyUnit;
+import com.gabo.tbdemo.entities.PlayerUnit;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.interfaces.PhaseListener;
@@ -22,7 +22,7 @@ public class GameManager {
     public List<PhaseListener> listeners;
     public Set<Vector2> occupiedCells;
 
-    public Unit currentUnit;
+    public PlayerUnit currentUnit;
 
     private static GameManager instance;
     private Stage stage;
@@ -82,7 +82,7 @@ public class GameManager {
         }
     }
 
-    public void setFocusedUnit(Unit unit) {
+    public void setFocusedUnit(PlayerUnit unit) {
         if (currentUnit != null && currentUnit.state == UnitStates.AIMING) {
             return;
         }
@@ -122,13 +122,7 @@ public class GameManager {
                 if (actor instanceof Unit && ((Unit) actor).active) {
                     allMoved = false;
                     break;
-                } else if (actor instanceof EnemyUnit && ((EnemyUnit) actor).active) {
-                    allMoved = false;
-                    break;
                 }
-            }
-            if (allMoved) {
-                Gdx.app.log("GameManager", "All units done");
             }
         }
         return allMoved;
@@ -141,9 +135,6 @@ public class GameManager {
                 if (actor instanceof Unit) {
                     ((Unit) actor).state = UnitStates.WAITING;
                     break;
-                } else if (actor instanceof EnemyUnit) {
-                    ((EnemyUnit) actor).state = UnitStates.WAITING;
-                    break;
                 }
             }
         }
@@ -153,8 +144,8 @@ public class GameManager {
         Group units = stage.getRoot().findActor(groupName);
         if (units != null) {
             for (Actor actor : units.getChildren()) {
-                if (actor instanceof Unit) {
-                    ((Unit) actor).state = UnitStates.IDLE;
+                if (actor instanceof PlayerUnit) {
+                    ((PlayerUnit) actor).state = UnitStates.IDLE;
                     break;
                 }
             }

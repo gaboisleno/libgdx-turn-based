@@ -4,27 +4,36 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.stages.core.GameManager;
 
-public class EnemyUnit extends Actor implements PhaseListener {
-    public boolean active;
-    public UnitStates state;
+public class EnemyUnit extends Unit {
     Sprite sprite;
 
     public EnemyUnit(float x, float y) {
+        setName("Enemy");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
         Texture texture = new Texture(Gdx.files.internal("sprites/thief/thief.png"));
         sprite = new Sprite(texture);
-        active = false;
-        state = UnitStates.WAITING;
+        sprite.setPosition(getX(), getY());
+
+        GameManager.getInstance().addPhaseListener(this);
     }
 
     @Override
     public void onPhaseChange(String phase) {
-        GameManager.getInstance().unitTurnEnd();
+        // Test pourposes
+        if (phase.equals(GameManager.GameState.ENEMY_TURN.toString())) {
+            active = true; // Refresh the unit to act again
+        }
+        Timer.schedule(new Timer.Task() {
+            @Override
+            public void run() {
+                active = false;
+                GameManager.getInstance().unitTurnEnd();
+            }
+        }, 3);
     }
 
     @Override
@@ -34,6 +43,11 @@ public class EnemyUnit extends Actor implements PhaseListener {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        if (!active) {
+            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+        } else {
+            sprite.setColor(1f, 1f, 1f, 1f);
+        }
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
     }
