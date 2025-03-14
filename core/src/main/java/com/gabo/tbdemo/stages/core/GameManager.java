@@ -75,12 +75,22 @@ public class GameManager {
         }
     }
 
+    public void notifyUnitClick(float x, float y) {
+        if (currentUnit != null) {
+            currentUnit.onClick(x, y);
+        }
+    }
+
     public void setFocusedUnit(Unit unit) {
+        if (currentUnit != null && currentUnit.state == UnitStates.AIMING) {
+            return;
+        }
         if (currentUnit != null) {
             currentUnit.onBlur();
         }
         currentUnit = unit;
-        currentUnit.toBack();
+        currentUnit.onFocus();
+        currentUnit.toFront();
     }
 
     public void unitTurnEnd() {

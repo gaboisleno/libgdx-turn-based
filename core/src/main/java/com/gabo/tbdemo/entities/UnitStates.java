@@ -4,5 +4,6 @@ public enum UnitStates {
     WAITING,
     IDLE,
     WALKING,
+    AIMING,
     ATTACK,
 }

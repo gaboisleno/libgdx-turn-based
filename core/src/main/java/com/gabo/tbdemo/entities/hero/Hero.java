@@ -1,14 +1,10 @@
 package com.gabo.tbdemo.entities.hero;
 
-import java.util.List;
-
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -21,24 +17,15 @@ import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public class Hero extends Unit {
-    static final int ATTACK_RADIUS = 16;
-    static final int MOVEMENT_RADIUS = 32;
-    static final float SPEED = 10f;
-
-    Sprite sprite;
-    Texture textureDot;
-    ShapeRenderer shapeRenderer;
+    private Sprite sprite;
+    private Texture textureDot;
 
     Vector2 position, targetPosition;
-
-    List<Vector2> path;
-    Pathfinder pathfinder;
-
-    GameManager gameManager;
 
     public Hero(float x, float y) {
         setName("Hero");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
+
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
 
@@ -58,7 +45,7 @@ public class Hero extends Unit {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (active && gameManager.gameState == GameState.PLAYER_TURN) {
-                    onFocus();
+                    gameManager.setFocusedUnit((Unit) event.getListenerActor());
                     return true;
                 }
                 return false;
@@ -82,6 +69,13 @@ public class Hero extends Unit {
                     moveTo();
                 }
                 break;
+
+            case ATTACK:
+                state = UnitStates.WAITING;
+                active = false;
+                gameManager.unitTurnEnd();
+                break;
+
             default:
                 break;
         }
@@ -110,6 +104,12 @@ public class Hero extends Unit {
                 }
                 break;
 
+            case AIMING:
+                batch.end();
+                drawAttackDistance();
+                batch.begin();
+                break;
+
             default:
                 break;
         }
@@ -122,62 +122,34 @@ public class Hero extends Unit {
         super.draw(batch, parentAlpha);
     }
 
-    private void drawWalkDistance() {
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.begin(ShapeType.Filled);
-
-        float startX = getX();
-        float startY = getY();
-
-        int range = (int) Math.ceil(MOVEMENT_RADIUS / Core.CELL_WIDTH);
-
-        for (int i = -range; i <= range; i++) {
-            for (int j = -range; j <= range; j++) {
-
-                int x = (int) startX + i * Core.CELL_WIDTH;
-                int y = (int) startY + j * Core.CELL_WIDTH;
-
-                float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
-
-                shapeRenderer.setColor(0f, 1f, 0f, .3f);
-
-                int cellX = (int) x / Core.CELL_WIDTH;
-                int cellY = (int) y / Core.CELL_WIDTH;
-
-                if (gameManager.occupiedCells.contains(new Vector2(cellX, cellY))) {
-                    shapeRenderer.setColor(1f, 0f, 0f, .3f);
-                }
-
-                if (distance > MOVEMENT_RADIUS) {
-                    continue;
-                }
-
-                shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-            }
-
-        }
-        shapeRenderer.end();
-        Gdx.gl.glDisable(GL20.GL_BLEND);
-    }
-
+    @Override
     public void onClick(float x, float y) {
-        if (state == UnitStates.IDLE) {
-            Vector3 worldcoords = new Vector3(x, y, 0);
-            getStage().getCamera().unproject(worldcoords);
+        Vector2 myCell = getGridPosition();
+        Vector3 worldcoords = new Vector3(x, y, 0);
+        getStage().getCamera().unproject(worldcoords);
+        int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
+        int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
-            int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
-            int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
+        switch (state) {
+            case IDLE:
+                double distance = Math.sqrt(Math.pow(worldX - myCell.x, 2) + Math.pow(worldY - myCell.y, 2));
+                if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
+                    path = pathfinder.getPath(myCell.x, myCell.y, (int) worldX, (int) worldY);
+                    state = UnitStates.WALKING;
+                }
+                break;
 
-            Vector2 myCell = getGridPosition();
+            case AIMING:
+                if (myCell.dst2(new Vector2(worldX, worldY)) <= Core.CELL_WIDTH / ATTACK_RADIUS) {
+                    // Todo: check if exists an enemy in this position then attack
+                    state = UnitStates.ATTACK;
+                }
+                break;
 
-            double distance = Math.sqrt(Math.pow(worldX - myCell.x, 2) + Math.pow(worldY - myCell.y, 2));
-
-            if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
-                path = pathfinder.getPath(myCell.x, myCell.y, (int) worldX, (int) worldY);
-                state = UnitStates.WALKING;
-            }
+            default:
+                break;
         }
+
     }
 
     private void moveTo() {
@@ -191,9 +163,10 @@ public class Hero extends Unit {
         if (myCell.epsilonEquals(targetCell, 0.1f)) {
             path.remove(0);
             if (path.isEmpty()) {
-                state = UnitStates.WAITING;
-                active = false;
-                gameManager.unitTurnEnd();
+                // state = UnitStates.WAITING;
+                // active = false;
+                // gameManager.unitTurnEnd();
+                state = UnitStates.AIMING;
             }
             return;
         }
@@ -219,7 +192,6 @@ public class Hero extends Unit {
 
     @Override
     public void onFocus() {
-        gameManager.setFocusedUnit(this);
         state = UnitStates.IDLE;
     }
 
