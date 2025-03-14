@@ -8,7 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.PhaseListener;
+import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public class GUI extends Stage implements PhaseListener {

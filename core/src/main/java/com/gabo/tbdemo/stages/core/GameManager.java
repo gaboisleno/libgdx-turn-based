@@ -10,9 +10,10 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.gabo.tbdemo.entities.PhaseListener;
+import com.gabo.tbdemo.entities.EnemyUnit;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
@@ -121,6 +122,9 @@ public class GameManager {
                 if (actor instanceof Unit && ((Unit) actor).active) {
                     allMoved = false;
                     break;
+                } else if (actor instanceof EnemyUnit && ((EnemyUnit) actor).active) {
+                    allMoved = false;
+                    break;
                 }
             }
             if (allMoved) {
@@ -136,6 +140,9 @@ public class GameManager {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit) {
                     ((Unit) actor).state = UnitStates.WAITING;
+                    break;
+                } else if (actor instanceof EnemyUnit) {
+                    ((EnemyUnit) actor).state = UnitStates.WAITING;
                     break;
                 }
             }
