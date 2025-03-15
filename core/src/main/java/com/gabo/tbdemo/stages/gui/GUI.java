@@ -1,11 +1,14 @@
 package com.gabo.tbdemo.stages.gui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.interfaces.PhaseListener;
@@ -18,6 +21,8 @@ public class GUI extends Stage implements PhaseListener {
     Table banner;
     Label textBanner;
 
+    Table options;
+
     public GUI() {
         setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);
@@ -27,19 +32,8 @@ public class GUI extends Stage implements PhaseListener {
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
 
-        banner = new Table();
-        banner.setFillParent(true);
-        banner.center();
-
-        textBanner = new Label("Game Start", skin);
-        banner.add(textBanner).expandX().pad(10);
-
-        addActor(banner);
-        banner.addAction(Actions.sequence(
-                Actions.fadeIn(0.5f),
-                Actions.delay(1.f),
-                Actions.fadeOut(0.5f)));
-
+        addBanner();
+        addMenu();
     }
 
     @Override
@@ -59,6 +53,43 @@ public class GUI extends Stage implements PhaseListener {
                 Actions.fadeIn(0.5f),
                 Actions.delay(1.f),
                 Actions.fadeOut(0.5f)));
+    }
+
+    private void addBanner() {
+        banner = new Table();
+        banner.setFillParent(true);
+        banner.center();
+
+        textBanner = new Label("Game Start", skin);
+        banner.add(textBanner).expandX().pad(10);
+
+        addActor(banner);
+        banner.addAction(Actions.sequence(
+                Actions.fadeIn(0.5f),
+                Actions.delay(1.f),
+                Actions.fadeOut(0.5f)));
+
+    }
+
+    private void addMenu() {
+        Table options = new Table();
+        options.setFillParent(true);
+        options.left().bottom().pad(20);
+
+        TextButton end = new TextButton("End Turn", skin);
+        options.add(end).width(64).row();
+
+        end.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (gameManager != null && gameManager.currentUnit != null) {
+                    gameManager.currentUnit.endTurn();
+                }
+                return true;
+            }
+        });
+
+        addActor(options);
     }
     /*
      * private void addTable() {

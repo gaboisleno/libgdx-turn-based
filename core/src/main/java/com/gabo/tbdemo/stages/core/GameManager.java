@@ -82,6 +82,7 @@ public class GameManager {
         }
     }
 
+    // Focus a unit
     public void setFocusedUnit(PlayerUnit unit) {
         if (currentUnit != null && currentUnit.state == UnitStates.AIMING) {
             return;

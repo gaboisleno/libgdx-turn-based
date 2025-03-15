@@ -10,4 +10,6 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public abstract void receiveDamage(float damage);
 
+    public abstract void endTurn();
+
 }

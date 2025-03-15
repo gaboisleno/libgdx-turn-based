@@ -57,4 +57,10 @@ public class EnemyUnit extends Unit {
         // TODO Auto-generated method stub
     }
 
+    @Override
+    public void endTurn() {
+        // TODO Auto-generated method stub
+
+    }
+
 }

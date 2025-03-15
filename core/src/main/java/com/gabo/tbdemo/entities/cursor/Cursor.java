@@ -1,6 +1,5 @@
 package com.gabo.tbdemo.entities.cursor;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector3;
@@ -32,17 +31,18 @@ public class Cursor extends Actor {
         super.act(delta);
         if (getStage() == null)
             return;
+        /*
+         * worldPos.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+         * 
+         * getStage().getCamera().unproject(worldPos);
+         * 
+         * int posX = (int) (worldPos.x / Core.CELL_WIDTH) * Core.CELL_WIDTH;
+         * int posY = (int) (worldPos.y / Core.CELL_HEIGHT) * Core.CELL_HEIGHT;
+         * 
+         * setPosition(posX, posY);
+         */
+        animatedSprite.update(delta, getX(), getY());
 
-        worldPos.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-
-        getStage().getCamera().unproject(worldPos);
-
-        int posX = (int) (worldPos.x / Core.CELL_WIDTH) * Core.CELL_WIDTH;
-        int posY = (int) (worldPos.y / Core.CELL_HEIGHT) * Core.CELL_HEIGHT;
-
-        setPosition(posX, posY);
-
-        animatedSprite.update(delta, posX, posY);
     }
 
     @Override

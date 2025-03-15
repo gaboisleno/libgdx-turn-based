@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.entities.EnemyUnit;
+import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.hero.Hero;
 import com.gabo.tbdemo.entities.wall.Wall;
 
@@ -79,8 +80,8 @@ public class MapBuilder {
         stage.addActor(foes);
 
         // Cursor always on top
-        // Cursor cursor = new Cursor();
-        // stage.addActor(cursor);
+        Cursor cursor = new Cursor();
+        stage.addActor(cursor);
     }
 
     public MapLayer getLayer(String layerName) {

@@ -73,9 +73,7 @@ public class Hero extends PlayerUnit {
                 break;
 
             case ATTACK:
-                state = UnitStates.WAITING;
-                active = false;
-                gameManager.unitTurnEnd();
+                endTurn();
                 break;
 
             default:
@@ -151,12 +149,12 @@ public class Hero extends PlayerUnit {
                                 int foeX = (int) actor.getX() / Core.CELL_WIDTH;
                                 int foeY = (int) actor.getY() / Core.CELL_WIDTH;
                                 if (foeX == worldX && foeY == worldY) {
+                                    state = UnitStates.ATTACK;
                                     ((EnemyUnit) actor).receiveDamage(10);
                                 }
                             }
                         }
                     }
-                    state = UnitStates.ATTACK;
                 }
                 break;
 
@@ -216,5 +214,12 @@ public class Hero extends PlayerUnit {
     @Override
     public void receiveDamage(float damage) {
         // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void endTurn() {
+        state = UnitStates.WAITING;
+        active = false;
+        gameManager.unitTurnEnd();
     }
 }
