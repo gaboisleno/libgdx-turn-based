@@ -11,10 +11,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
+import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.stages.core.GameManager;
 
-public class GUI extends Stage implements PhaseListener {
+public class GUI extends Stage implements PhaseListener, UnitListener {
     Skin skin;
     GameManager gameManager;
 
@@ -31,6 +33,7 @@ public class GUI extends Stage implements PhaseListener {
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
+        gameManager.addUnitListener(this);
 
         addBanner();
         addMenu();
@@ -72,86 +75,38 @@ public class GUI extends Stage implements PhaseListener {
     }
 
     private void addMenu() {
-        Table options = new Table();
+        options = new Table();
         options.setFillParent(true);
         options.left().bottom().pad(20);
 
-        TextButton end = new TextButton("End Turn", skin);
-        options.add(end).width(64).row();
-
-        end.addListener(new InputListener() {
-            @Override
-            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                if (gameManager != null && gameManager.currentUnit != null) {
-                    gameManager.currentUnit.endTurn();
-                }
-                return true;
-            }
-        });
-
         addActor(options);
     }
-    /*
-     * private void addTable() {
-     * Table table = new Table();
-     * table.setFillParent(true);
-     * table.bottom();
-     * 
-     * Table menu = new Table();
-     * // menu.setVisible(false);
-     * menu.setFillParent(true);
-     * menu.left();
-     * 
-     * addMovementCard(table, menu);
-     * addMovementCard(table, menu);
-     * 
-     * addActor(table);
-     * addActor(menu);
-     * }
-     * 
-     * private void addMovementCard(Table table, Table menu) {
-     * TextButton cardButton = new TextButton("Card Move", skin);
-     * table.add(cardButton).pad(10).width(64);
-     * 
-     * cardButton.addListener(new ClickListener() {
-     * 
-     * @Override
-     * public void clicked(InputEvent event, float x, float y) {
-     * menu.setVisible(!menu.isVisible());
-     * 
-     * if (menu.isVisible()) {
-     * menu.clear();
-     * 
-     * // Card options
-     * TextButton move = new TextButton("Move", skin);
-     * TextButton discard = new TextButton("Discard", skin);
-     * 
-     * // Add card options to menu
-     * menu.add(move).pad(10).width(64).row();
-     * menu.add(discard).pad(10).width(64).row();
-     * 
-     * // Listener for move button
-     * move.addListener(new ClickListener() {
-     * 
-     * @Override
-     * public void clicked(InputEvent event, float x, float y) {
-     * GameManager.getInstance().setGameState(GameState.PLAYER_TURN);
-     * menu.setVisible(false);
-     * }
-     * });
-     * 
-     * // Listener for discard button
-     * discard.addListener(new ClickListener() {
-     * 
-     * @Override
-     * public void clicked(InputEvent event, float x, float y) {
-     * menu.setVisible(false);
-     * }
-     * });
-     * }
-     * }
-     * });
-     * }
-     */
 
+    private void updateMenu(Unit unit) {
+        options.clear();
+
+        if (unit == null)
+            return;
+
+        for (String action : unit.actionList) {
+
+            TextButton btn = new TextButton(action, skin);
+            options.add(btn).width(64).row();
+
+            btn.addListener(new InputListener() {
+                @Override
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    if (gameManager != null && unit != null) {
+                        unit.executeAction(action);
+                    }
+                    return true;
+                }
+            });
+        }
+    }
+
+    @Override
+    public void onUnitChange(Unit unit) {
+        updateMenu(unit);
+    }
 }

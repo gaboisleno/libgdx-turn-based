@@ -43,6 +43,10 @@ public class Hero extends PlayerUnit {
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png"));
         pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
 
+        actionList.add("Movement");
+        actionList.add("Attack");
+        actionList.add("End Turn");
+
         addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -185,7 +189,9 @@ public class Hero extends PlayerUnit {
         float newY = (myCell.y + direction.y) * Core.CELL_HEIGHT;
         setPosition(newX, newY);
 
+        // remove previous occupied position
         gameManager.occupiedCells.remove(new Vector2(myCell));
+        // now the actor is occuping this new position
         gameManager.occupiedCells.add(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)));
 
         position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
@@ -221,5 +227,23 @@ public class Hero extends PlayerUnit {
         state = UnitStates.WAITING;
         active = false;
         gameManager.unitTurnEnd();
+    }
+
+    @Override
+    public void executeAction(String actionName) {
+        Gdx.app.log(getName(), actionName);
+        if (actionName.equals("End Turn")) {
+            endTurn();
+            return;
+        }
+        if (actionName.equals("Attack")) {
+            state = UnitStates.AIMING;
+            return;
+        }
+        if (actionName.equals("Movement")) {
+            state = UnitStates.IDLE;
+            return;
+        }
+
     }
 }

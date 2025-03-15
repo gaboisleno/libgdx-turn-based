@@ -30,12 +30,6 @@ public abstract class PlayerUnit extends Unit {
 
     public abstract void onClick(float x, float y);
 
-    public Vector2 getGridPosition() {
-        int myX = (int) getX() / Core.CELL_WIDTH;
-        int myY = (int) getY() / Core.CELL_WIDTH;
-        return new Vector2(myX, myY);
-    }
-
     protected void drawWalkDistance() {
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);

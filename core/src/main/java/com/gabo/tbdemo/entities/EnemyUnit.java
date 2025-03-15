@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
@@ -19,6 +20,10 @@ public class EnemyUnit extends Unit {
         sprite.setPosition(getX(), getY());
 
         GameManager.getInstance().addPhaseListener(this);
+
+        Vector2 myCell = getGridPosition();
+        GameManager.getInstance().occupiedCells.add(new Vector2((myCell.x), (myCell.y)));
+
     }
 
     @Override
@@ -59,6 +64,12 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void endTurn() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void executeAction(String actionName) {
         // TODO Auto-generated method stub
 
     }

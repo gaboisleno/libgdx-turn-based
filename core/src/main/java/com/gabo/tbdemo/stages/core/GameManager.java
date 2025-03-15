@@ -14,12 +14,14 @@ import com.gabo.tbdemo.entities.PlayerUnit;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.interfaces.PhaseListener;
+import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
 
     public GameState gameState;
     public List<PhaseListener> listeners;
+    public List<UnitListener> unitChangelisteners;
     public Set<Vector2> occupiedCells;
 
     public PlayerUnit currentUnit;
@@ -37,6 +39,7 @@ public class GameManager {
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
+        instance.unitChangelisteners = new ArrayList<>();
         instance.occupiedCells = new HashSet<>();
         instance.setGameState(GameState.PLAYER_TURN);
     }
@@ -59,6 +62,9 @@ public class GameManager {
             unitTurnEnd();
         }
 
+        currentUnit = null;
+
+        notifyUnitListeners();
         notifyPhaseListeners();
     }
 
@@ -68,6 +74,16 @@ public class GameManager {
 
     public void removePhaseListener(PhaseListener listener) {
         listeners.remove(listener);
+    }
+
+    public void addUnitListener(UnitListener listener) {
+        unitChangelisteners.add(listener);
+    }
+
+    public void notifyUnitListeners() {
+        for (UnitListener listener : unitChangelisteners) {
+            listener.onUnitChange(currentUnit);
+        }
     }
 
     public void notifyPhaseListeners() {
@@ -93,6 +109,7 @@ public class GameManager {
         currentUnit = unit;
         currentUnit.onFocus();
         currentUnit.toFront();
+        notifyUnitListeners();
     }
 
     public void unitTurnEnd() {
