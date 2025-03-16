@@ -7,17 +7,18 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.player.archer.Archer;
+import com.gabo.tbdemo.entities.player.knight.Knight;
 import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {
 
-    private static final String HERO = "hero";
     private static final String WALLS = "walls";
     public static final String ALLY_GROUP = "friends";
     public static final String ENEMY_GROUP = "foes";
@@ -65,13 +66,31 @@ public class MapBuilder {
         }
 
         // Friends
-        layer = getLayer(HERO);
+        layer = getLayer(ALLY_GROUP);
         if (layer != null) {
             layer.getObjects().forEach(object -> {
                 Vector2 pos = getObjectPosition(object);
-                Archer hero = new Archer(pos.x, pos.y);
+                String type = object.getProperties().get("type", String.class);
 
-                friends.addActor(hero);
+                if (type != null) {
+                    Actor hero = null;
+                    switch (type) {
+
+                        case "Archer":
+                            hero = new Archer(pos.x, pos.y);
+                            break;
+
+                        case "Knight":
+                            hero = new Knight(pos.x, pos.y);
+                            break;
+
+                        default:
+                            break;
+                    }
+                    if (hero != null) {
+                        friends.addActor(hero);
+                    }
+                }
             });
         }
 
