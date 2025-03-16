@@ -10,9 +10,9 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.gabo.tbdemo.entities.EnemyUnit;
+import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.cursor.Cursor;
-import com.gabo.tbdemo.entities.hero.Hero;
+import com.gabo.tbdemo.entities.player.archer.Archer;
 import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {
@@ -64,12 +64,12 @@ public class MapBuilder {
             });
         }
 
-        // Hero
+        // Friends
         layer = getLayer(HERO);
         if (layer != null) {
             layer.getObjects().forEach(object -> {
                 Vector2 pos = getObjectPosition(object);
-                Hero hero = new Hero(pos.x, pos.y);
+                Archer hero = new Archer(pos.x, pos.y);
 
                 friends.addActor(hero);
             });

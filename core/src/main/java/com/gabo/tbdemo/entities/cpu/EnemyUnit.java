@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities;
+package com.gabo.tbdemo.entities.cpu;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public class EnemyUnit extends Unit {
