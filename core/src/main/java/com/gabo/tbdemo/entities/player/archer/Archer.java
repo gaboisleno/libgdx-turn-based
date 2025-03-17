@@ -22,7 +22,7 @@ public class Archer extends PlayerUnit {
         // Replace Base Stats
         ATTACK_RADIUS = 32;
         MOVEMENT_RADIUS = 32;
-
+        MAX_HP = 8;
     }
 
     @Override

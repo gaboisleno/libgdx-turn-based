@@ -20,10 +20,11 @@ public class EnemyUnit extends Unit {
         sprite = new Sprite(texture);
         sprite.setPosition(getX(), getY());
 
-        GameManager.getInstance().addPhaseListener(this);
+        gameManager = GameManager.getInstance();
+        gameManager.addPhaseListener(this);
 
         Vector2 myCell = getGridPosition();
-        GameManager.getInstance().occupiedCells.add(new Vector2((myCell.x), (myCell.y)));
+        gameManager.occupiedCells.add(new Vector2((myCell.x), (myCell.y)));
 
     }
 
@@ -36,8 +37,7 @@ public class EnemyUnit extends Unit {
         Timer.schedule(new Timer.Task() {
             @Override
             public void run() {
-                active = false;
-                GameManager.getInstance().unitTurnEnd();
+                endTurn();
             }
         }, 3);
     }
@@ -59,14 +59,9 @@ public class EnemyUnit extends Unit {
     }
 
     @Override
-    public void receiveDamage(float damage) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
     public void endTurn() {
-        // TODO Auto-generated method stub
-
+        active = false;
+        gameManager.unitTurnEnd();
     }
 
     @Override
