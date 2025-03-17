@@ -100,19 +100,26 @@ public class GameManager {
 
     // Focus a unit
     public void setFocusedUnit(PlayerUnit unit) {
-        if (currentUnit != null && currentUnit.state == UnitStates.AIMING) {
+        if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
             return;
         }
+
         if (currentUnit != null) {
             currentUnit.onBlur();
         }
+
         currentUnit = unit;
-        currentUnit.onFocus();
-        currentUnit.toFront();
+
+        if (currentUnit != null) {
+            currentUnit.onFocus();
+            currentUnit.toFront();
+        }
+
         notifyUnitListeners();
     }
 
     public void unitTurnEnd() {
+        setFocusedUnit(null);
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);

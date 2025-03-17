@@ -4,8 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.math.Vector2;
-import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 
@@ -57,11 +55,14 @@ public class Knight extends PlayerUnit {
                 break;
 
             case WALKING:
-                if (path != null && !path.isEmpty()) {
-                    path.forEach((Vector2 v) -> {
-                        batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
-                    });
-                }
+                /*
+                 * 
+                 * if (path != null && !path.isEmpty()) {
+                 * path.forEach((Vector2 v) -> {
+                 * batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
+                 * });
+                 * }
+                 */
                 break;
 
             case AIMING:
