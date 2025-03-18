@@ -15,6 +15,7 @@ import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.player.archer.Archer;
 import com.gabo.tbdemo.entities.player.knight.Knight;
+import com.gabo.tbdemo.entities.player.wizard.Wizard;
 import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {
@@ -82,6 +83,10 @@ public class MapBuilder {
 
                         case "Knight":
                             hero = new Knight(pos.x, pos.y);
+                            break;
+
+                        case "Wizard":
+                            hero = new Wizard(pos.x, pos.y);
                             break;
 
                         default:
