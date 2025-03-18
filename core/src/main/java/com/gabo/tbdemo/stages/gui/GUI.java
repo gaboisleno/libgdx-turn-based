@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.skills.Skill;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.stages.core.GameManager;
@@ -88,9 +89,9 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         if (unit == null)
             return;
 
-        for (String action : unit.actionList) {
+        for (Skill action : unit.actionList) {
 
-            TextButton btn = new TextButton(action, skin);
+            TextButton btn = new TextButton(action.getName(), skin);
             options.add(btn).width(64).row();
 
             btn.addListener(new InputListener() {

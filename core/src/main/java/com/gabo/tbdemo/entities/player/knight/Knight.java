@@ -4,8 +4,10 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.entities.skills.EndTurn;
+import com.gabo.tbdemo.entities.skills.Melee;
+import com.gabo.tbdemo.entities.skills.Movement;
 
 public class Knight extends PlayerUnit {
     private Texture textureDot;
@@ -14,9 +16,9 @@ public class Knight extends PlayerUnit {
         super(x, y);
         setName("Knight");
 
-        actionList.add("Movement");
-        actionList.add("Attack");
-        actionList.add("End Turn");
+        actionList.add(new Movement(this));
+        actionList.add(new Melee(this));
+        actionList.add(new EndTurn(this));
 
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/knight/knight.png")));
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png")); // should remove this
@@ -81,21 +83,5 @@ public class Knight extends PlayerUnit {
         }
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
-    }
-
-    @Override
-    public void executeAction(String actionName) {
-        if (actionName.equals("End Turn")) {
-            endTurn();
-            return;
-        }
-        if (actionName.equals("Attack")) {
-            state = UnitStates.AIMING;
-            return;
-        }
-        if (actionName.equals("Movement")) {
-            state = UnitStates.IDLE;
-            return;
-        }
     }
 }

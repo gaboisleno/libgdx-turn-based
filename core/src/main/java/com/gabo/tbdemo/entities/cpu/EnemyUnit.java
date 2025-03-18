@@ -63,11 +63,4 @@ public class EnemyUnit extends Unit {
         active = false;
         gameManager.unitTurnEnd();
     }
-
-    @Override
-    public void executeAction(String actionName) {
-        // TODO Auto-generated method stub
-
-    }
-
 }
