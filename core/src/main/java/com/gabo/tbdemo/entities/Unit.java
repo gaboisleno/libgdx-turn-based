@@ -34,6 +34,8 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected Pathfinder pathfinder;
     protected ShapeRenderer shapeRenderer;
 
+    protected SkillAreaType skillAreaType = SkillAreaType.CROSSLINE;
+
     public void receiveDamage(float damage) {
         hp -= damage;
     }

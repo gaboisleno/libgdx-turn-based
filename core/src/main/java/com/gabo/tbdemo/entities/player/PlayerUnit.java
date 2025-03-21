@@ -111,30 +111,59 @@ public abstract class PlayerUnit extends Unit {
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(1f, 1f, 0f, .3f);
 
         float startX = getX();
         float startY = getY();
 
         int range = (int) Math.ceil(ATTACK_RADIUS / Core.CELL_WIDTH);
 
-        for (int i = -range; i <= range; i++) {
-            for (int j = -range; j <= range; j++) {
+        switch (skillAreaType) {
+            case RADIUS:
+                for (int i = -range; i <= range; i++) {
+                    for (int j = -range; j <= range; j++) {
 
-                int x = (int) startX + i * Core.CELL_WIDTH;
-                int y = (int) startY + j * Core.CELL_WIDTH;
+                        int x = (int) startX + i * Core.CELL_WIDTH;
+                        int y = (int) startY + j * Core.CELL_WIDTH;
+                        float distance = Vector2.dst(startX, startY, x, y);
 
-                float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
+                        if (distance > ATTACK_RADIUS) {
+                            continue;
+                        }
+                        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+                    }
 
-                shapeRenderer.setColor(1f, 1f, 0f, .3f);
+                }
+                break;
 
-                if (distance > ATTACK_RADIUS) {
-                    continue;
+            case CROSSLINE:
+                for (int i = -range; i <= range; i++) {
+                    int x = (int) startX + i * Core.CELL_WIDTH;
+                    int y = (int) startY;
+                    float distance = Math.abs(x - getX()); // Distancia horizontal
+
+                    if (distance > ATTACK_RADIUS) {
+                        continue;
+                    }
+                    shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
                 }
 
-                shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-            }
+                for (int i = -range; i <= range; i++) {
+                    int x = (int) startX;
+                    int y = (int) startY + i * Core.CELL_WIDTH;
+                    float distance = Math.abs(y - getY()); // Distancia vertical
 
+                    if (distance > ATTACK_RADIUS) {
+                        continue;
+                    }
+                    shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+                }
+                break;
+
+            default:
+                break;
         }
+
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
     }
@@ -173,34 +202,54 @@ public abstract class PlayerUnit extends Unit {
         Vector2 myCell = getGridPosition();
         Vector3 worldcoords = new Vector3(x, y, 0);
         getStage().getCamera().unproject(worldcoords);
+
         int worldX = (int) worldcoords.x / Core.CELL_WIDTH;
         int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
         switch (state) {
             case IDLE:
-                double distance = Math.sqrt(Math.pow(worldX - myCell.x, 2) + Math.pow(worldY - myCell.y, 2));
+                float distance = myCell.dst(worldX, worldY);
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
-                    path = pathfinder.getPath(myCell.x, myCell.y, (int) worldX, (int) worldY);
+                    path = pathfinder.getPath(myCell.x, myCell.y, worldX, worldY);
                     state = UnitStates.WALKING;
                 }
                 break;
 
             case AIMING:
-                int distanceTo = Math.round(myCell.dst2(new Vector2(worldX, worldY)));
-                int attackDistance = (ATTACK_RADIUS * ATTACK_RADIUS) / (Core.CELL_WIDTH * Core.CELL_WIDTH);
+                float distanceTo = myCell.dst2(worldX, worldY);
+                float attackDistance = ATTACK_RADIUS * ATTACK_RADIUS;
+
+                Group foes = getStage().getRoot().findActor(MapBuilder.ENEMY_GROUP);
+                if (foes == null)
+                    return;
 
                 if (distanceTo <= attackDistance) {
-                    Group foes = getStage().getRoot().findActor(MapBuilder.ENEMY_GROUP);
-                    if (foes != null) {
-                        for (Actor actor : foes.getChildren()) {
-                            if (actor instanceof EnemyUnit) {
-                                int foeX = Math.round(actor.getX() / Core.CELL_WIDTH);
-                                int foeY = Math.round(actor.getY() / Core.CELL_WIDTH);
+                    for (Actor actor : foes.getChildren()) {
+                        if (!(actor instanceof EnemyUnit))
+                            continue;
+
+                        int foeX = Math.round(actor.getX() / Core.CELL_WIDTH);
+                        int foeY = Math.round(actor.getY() / Core.CELL_WIDTH);
+
+                        switch (skillAreaType) {
+                            case RADIUS:
+                                // Check if the enemy unit is within the unit's attack radius
                                 if (foeX == worldX && foeY == worldY) {
                                     state = UnitStates.ATTACK;
                                     ((Unit) actor).receiveDamage(10);
                                 }
-                            }
+                                break;
+
+                            case CROSSLINE:
+                                // Check if the unit is aligned vertically or horizontally with the enemy unit
+                                if ((foeX == myCell.x || foeY == myCell.y) && distanceTo <= attackDistance) {
+                                    state = UnitStates.ATTACK;
+                                    ((Unit) actor).receiveDamage(10);
+                                }
+                                break;
+
+                            default:
+                                break;
                         }
                     }
                 }
