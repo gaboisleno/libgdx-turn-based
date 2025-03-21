@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.1-99-gec89c545" orientation="orthogonal" renderorder="right-down" width="20" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="10" nextobjectid="217">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="20" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="10" nextobjectid="218">
  <tileset firstgid="1" source="tileset.tsx"/>
  <layer id="1" name="ground" width="20" height="20">
   <data encoding="csv">
@@ -26,7 +26,8 @@
 </data>
  </layer>
  <objectgroup color="#ff0000" id="9" name="foes">
-  <object id="215" x="144" y="112" width="16" height="16"/>
+  <object id="215" x="176" y="128" width="16" height="16"/>
+  <object id="217" x="128" y="128" width="16" height="16"/>
  </objectgroup>
  <objectgroup color="#ffff00" id="5" name="walls">
   <object id="118" x="112" y="224" width="16" height="16"/>

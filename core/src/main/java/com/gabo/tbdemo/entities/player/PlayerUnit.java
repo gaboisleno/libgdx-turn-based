@@ -76,7 +76,7 @@ public abstract class PlayerUnit extends Unit {
         float startX = getX();
         float startY = getY();
 
-        int range = (int) Math.ceil(MOVEMENT_RADIUS / Core.CELL_WIDTH);
+        int range = (int) (MOVEMENT_RADIUS / Core.CELL_WIDTH);
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
@@ -199,7 +199,7 @@ public abstract class PlayerUnit extends Unit {
     }
 
     public void onClick(float x, float y) {
-        Vector2 myCell = getGridPosition();
+        Vector2 unitCell = getGridPosition();
         Vector3 worldcoords = new Vector3(x, y, 0);
         getStage().getCamera().unproject(worldcoords);
 
@@ -208,32 +208,37 @@ public abstract class PlayerUnit extends Unit {
 
         switch (state) {
             case IDLE:
-                float distance = myCell.dst(worldX, worldY);
+                float distance = unitCell.dst(worldX, worldY);
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
-                    path = pathfinder.getPath(myCell.x, myCell.y, worldX, worldY);
+                    path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
                     state = UnitStates.WALKING;
                 }
                 break;
 
             case AIMING:
-                float distanceTo = myCell.dst2(worldX, worldY);
-                float attackDistance = ATTACK_RADIUS * ATTACK_RADIUS;
+                float unitToClickDistance = unitCell.dst(worldX, worldY);
+                int unitCellsRange = (int) Math.ceil(ATTACK_RADIUS / Core.CELL_WIDTH);
 
                 Group foes = getStage().getRoot().findActor(MapBuilder.ENEMY_GROUP);
                 if (foes == null)
                     return;
 
-                if (distanceTo <= attackDistance) {
+                if (unitToClickDistance <= unitCellsRange) {
                     for (Actor actor : foes.getChildren()) {
+
                         if (!(actor instanceof EnemyUnit))
                             continue;
 
                         int foeX = Math.round(actor.getX() / Core.CELL_WIDTH);
                         int foeY = Math.round(actor.getY() / Core.CELL_WIDTH);
 
+                        // Check if the enemy unit is within the unit's attack radius
+                        if (unitCell.dst(foeX, foeY) > unitCellsRange)
+                            continue;
+
                         switch (skillAreaType) {
                             case RADIUS:
-                                // Check if the enemy unit is within the unit's attack radius
+                                // Check if the enemy unit is in the same cell I clicked
                                 if (foeX == worldX && foeY == worldY) {
                                     state = UnitStates.ATTACK;
                                     ((Unit) actor).receiveDamage(10);
@@ -241,10 +246,13 @@ public abstract class PlayerUnit extends Unit {
                                 break;
 
                             case CROSSLINE:
-                                // Check if the unit is aligned vertically or horizontally with the enemy unit
-                                if ((foeX == myCell.x || foeY == myCell.y) && distanceTo <= attackDistance) {
-                                    state = UnitStates.ATTACK;
-                                    ((Unit) actor).receiveDamage(10);
+                                // Check if the enemy unit is in the same cell I clicked
+                                if (foeX == worldX && foeY == worldY) {
+                                    // Check if the unit is aligned vertically or horizontally with the enemy unit
+                                    if ((foeX == unitCell.x || foeY == unitCell.y)) {
+                                        state = UnitStates.ATTACK;
+                                        ((Unit) actor).receiveDamage(10);
+                                    }
                                 }
                                 break;
 

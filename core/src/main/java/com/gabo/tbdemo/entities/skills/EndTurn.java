@@ -3,7 +3,7 @@ package com.gabo.tbdemo.entities.skills;
 import com.gabo.tbdemo.entities.Unit;
 
 public class EndTurn implements Skill {
-
+    public boolean isActive;
     public String name;
     private final Unit unit;
 
@@ -20,6 +20,15 @@ public class EndTurn implements Skill {
     @Override
     public String getName() {
         return name;
+    }
+
+    @Override
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }
