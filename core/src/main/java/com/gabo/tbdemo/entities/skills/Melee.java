@@ -11,6 +11,7 @@ public class Melee implements Skill {
     public Melee(Unit unit) {
         name = "Melee";
         this.unit = unit;
+        isActive = true;
     }
 
     @Override

@@ -11,6 +11,7 @@ public class Fireball implements Skill {
     public Fireball(Unit unit) {
         name = "Fireball";
         this.unit = unit;
+        isActive = true;
     }
 
     @Override

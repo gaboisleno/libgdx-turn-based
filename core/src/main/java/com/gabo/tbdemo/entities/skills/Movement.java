@@ -11,6 +11,7 @@ public class Movement implements Skill {
     public Movement(Unit unit) {
         name = "Movement";
         this.unit = unit;
+        isActive = true;
     }
 
     @Override

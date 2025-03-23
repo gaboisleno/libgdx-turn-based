@@ -83,7 +83,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addActor(options);
     }
 
-    private void updateMenu(Unit unit) {
+    public void updateMenu(Unit unit) {
         options.clear();
 
         if (unit == null)
@@ -98,11 +98,15 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     if (gameManager != null && unit != null) {
-                        unit.executeAction(action);
+                        action.execute();
                     }
                     return true;
                 }
             });
+            if (!action.isActive()) {
+                btn.setDisabled(!action.isActive());
+                btn.clearListeners();
+            }
         }
     }
 
@@ -110,4 +114,5 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     public void onUnitChange(Unit unit) {
         updateMenu(unit);
     }
+
 }

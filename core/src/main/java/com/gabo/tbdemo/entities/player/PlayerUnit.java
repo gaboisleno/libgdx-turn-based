@@ -14,6 +14,8 @@ import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
+import com.gabo.tbdemo.entities.skills.Movement;
+import com.gabo.tbdemo.entities.skills.Skill;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.MapBuilder;
@@ -47,8 +49,14 @@ public abstract class PlayerUnit extends Unit {
     }
 
     public void onPhaseChange(String phase) {
+        // Refresh the unit to act again
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
-            active = true; // Refresh the unit to act again
+            active = true;
+            for (Skill action : actionList) {
+                action.setActive(true);
+                gameManager.setFocusedUnit(this);
+
+            }
         }
     }
 
@@ -212,6 +220,12 @@ public abstract class PlayerUnit extends Unit {
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
                     state = UnitStates.WALKING;
+                    for (Skill action : actionList) {
+                        if (action instanceof Movement) {
+                            action.setActive(false);
+                            gameManager.setFocusedUnit(this);
+                        }
+                    }
                 }
                 break;
 

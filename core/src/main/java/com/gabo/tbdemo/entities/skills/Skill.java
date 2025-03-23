@@ -6,4 +6,6 @@ public interface Skill {
     public String getName();
 
     public void execute();
+
+    public void setActive(boolean isActive);
 }

@@ -10,6 +10,7 @@ public class EndTurn implements Skill {
     public EndTurn(Unit unit) {
         name = "End turn";
         this.unit = unit;
+        isActive = true;
     }
 
     @Override
