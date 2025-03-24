@@ -101,8 +101,8 @@ public class GameManager {
     // Focus a unit
     public void setFocusedUnit(PlayerUnit unit) {
         if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
-            notifyUnitListeners(); // notify anyways to update the UI menu options, maybe some skills are disabled
-                                   // now
+            // notify anyways to update the UI menu options
+            notifyUnitListeners();
             return;
         }
 

@@ -111,6 +111,12 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
                 return true;
             }
         });
+
+        if (unit.alreadyMoved) {
+            btn.clearListeners();
+            btn.setDisabled(true);
+        }
+
         btn = new TextButton("End Turn", skin);
         options.add(btn).width(64).row();
         btn.addListener(new InputListener() {

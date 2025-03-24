@@ -50,6 +50,7 @@ public abstract class PlayerUnit extends Unit {
         // Refresh the unit to act again
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
             active = true;
+            alreadyMoved = false;
         }
     }
 
@@ -195,7 +196,9 @@ public abstract class PlayerUnit extends Unit {
 
         if (myCell.epsilonEquals(targetCell, 0.1f)) {
             path.remove(0);
-            if (path.isEmpty()) {
+            if (path.isEmpty()) { // If the path is empty, we have reached the target cell
+                alreadyMoved = true;
+                gameManager.setFocusedUnit(this);
                 state = UnitStates.AIMING;
             }
             return;

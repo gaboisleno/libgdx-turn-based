@@ -20,6 +20,7 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public int hp;
     public boolean active = true;
+    public boolean alreadyMoved = false;
 
     public UnitStates state = UnitStates.WAITING;
     public Vector2 position, targetPosition;
