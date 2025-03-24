@@ -5,20 +5,12 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
-import com.gabo.tbdemo.entities.skills.EndTurn;
-import com.gabo.tbdemo.entities.skills.Fireball;
-import com.gabo.tbdemo.entities.skills.Movement;
 
 public class Wizard extends PlayerUnit {
 
     public Wizard(float x, float y) {
         super(x, y);
         setName("Wizard");
-
-        actionList.add(new Movement(this));
-        actionList.add(new Fireball(this));
-        actionList.add(new EndTurn(this));
-
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/wizard/wizard.png")));
     }
 

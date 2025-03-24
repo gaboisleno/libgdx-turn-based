@@ -63,4 +63,21 @@ public class EnemyUnit extends Unit {
         active = false;
         gameManager.unitTurnEnd();
     }
+
+    @Override
+    public void attack(Unit target) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'attack'");
+    }
+
+    @Override
+    public void aim() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void move() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'move'");
+    }
 }

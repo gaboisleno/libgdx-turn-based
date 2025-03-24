@@ -6,9 +6,6 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
-import com.gabo.tbdemo.entities.skills.EndTurn;
-import com.gabo.tbdemo.entities.skills.Melee;
-import com.gabo.tbdemo.entities.skills.Movement;
 
 public class Knight extends PlayerUnit {
     private Texture textureDot;
@@ -16,13 +13,7 @@ public class Knight extends PlayerUnit {
     public Knight(float x, float y) {
         super(x, y);
         setName("Knight");
-
-        actionList.add(new Movement(this));
-        actionList.add(new Melee(this));
-        actionList.add(new EndTurn(this));
-
         skillAreaType = SkillAreaType.RADIUS;
-
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/knight/knight.png")));
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png")); // should remove this
     }

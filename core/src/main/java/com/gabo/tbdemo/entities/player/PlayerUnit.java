@@ -14,8 +14,6 @@ import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
-import com.gabo.tbdemo.entities.skills.Movement;
-import com.gabo.tbdemo.entities.skills.Skill;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.MapBuilder;
@@ -52,11 +50,6 @@ public abstract class PlayerUnit extends Unit {
         // Refresh the unit to act again
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
             active = true;
-            for (Skill action : actionList) {
-                action.setActive(true);
-                gameManager.setFocusedUnit(this);
-
-            }
         }
     }
 
@@ -74,6 +67,22 @@ public abstract class PlayerUnit extends Unit {
         state = UnitStates.WAITING;
         active = false;
         gameManager.unitTurnEnd();
+    }
+
+    @Override
+    public void move() {
+        state = UnitStates.IDLE;
+    }
+
+    @Override
+    public void aim() {
+        state = UnitStates.AIMING;
+    }
+
+    @Override
+    public void attack(Unit target) {
+        state = UnitStates.ATTACK;
+        target.receiveDamage(10);
     }
 
     protected void drawWalkDistance() {
@@ -220,12 +229,6 @@ public abstract class PlayerUnit extends Unit {
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
                     state = UnitStates.WALKING;
-                    for (Skill action : actionList) {
-                        if (action instanceof Movement) {
-                            action.setActive(false);
-                            gameManager.setFocusedUnit(this);
-                        }
-                    }
                 }
                 break;
 
@@ -254,8 +257,7 @@ public abstract class PlayerUnit extends Unit {
                             case RADIUS:
                                 // Check if the enemy unit is in the same cell I clicked
                                 if (foeX == worldX && foeY == worldY) {
-                                    state = UnitStates.ATTACK;
-                                    ((Unit) actor).receiveDamage(10);
+                                    attack((Unit) actor);
                                 }
                                 break;
 
@@ -264,8 +266,7 @@ public abstract class PlayerUnit extends Unit {
                                 if (foeX == worldX && foeY == worldY) {
                                     // Check if the unit is aligned vertically or horizontally with the enemy unit
                                     if ((foeX == unitCell.x || foeY == unitCell.y)) {
-                                        state = UnitStates.ATTACK;
-                                        ((Unit) actor).receiveDamage(10);
+                                        attack((Unit) actor);
                                     }
                                 }
                                 break;

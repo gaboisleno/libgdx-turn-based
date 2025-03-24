@@ -6,20 +6,12 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
-import com.gabo.tbdemo.entities.skills.EndTurn;
-import com.gabo.tbdemo.entities.skills.Melee;
-import com.gabo.tbdemo.entities.skills.Movement;
 
 public class Archer extends PlayerUnit {
 
     public Archer(float x, float y) {
         super(x, y);
         setName("Archer");
-
-        actionList.add(new Movement(this));
-        actionList.add(new Melee(this));
-        actionList.add(new EndTurn(this));
-
         skillAreaType = SkillAreaType.CROSSLINE;
 
         sprite = new Sprite(new Texture(Gdx.files.internal("sprites/archer/archer.png")));

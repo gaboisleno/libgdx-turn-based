@@ -1,6 +1,5 @@
 package com.gabo.tbdemo.entities;
 
-import java.util.HashSet;
 import java.util.List;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -8,7 +7,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.skills.Skill;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -24,8 +22,6 @@ public abstract class Unit extends Actor implements PhaseListener {
     public boolean active = true;
 
     public UnitStates state = UnitStates.WAITING;
-
-    public HashSet<Skill> actionList = new HashSet<>();
     public Vector2 position, targetPosition;
 
     protected Sprite sprite;
@@ -42,9 +38,11 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public abstract void endTurn();
 
-    public void executeAction(Skill skill) {
-        skill.execute();
-    }
+    public abstract void aim();
+
+    public abstract void attack(Unit target);
+
+    public abstract void move();
 
     public Vector2 getGridPosition() {
         int myX = (int) getX() / Core.CELL_WIDTH;
