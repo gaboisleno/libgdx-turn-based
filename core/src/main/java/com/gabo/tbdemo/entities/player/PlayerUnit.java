@@ -83,7 +83,7 @@ public abstract class PlayerUnit extends Unit {
     @Override
     public void attack(Unit target) {
         state = UnitStates.ATTACK;
-        target.receiveDamage(10);
+        target.receiveDamage(1);
     }
 
     protected void drawWalkDistance() {
@@ -284,5 +284,11 @@ public abstract class PlayerUnit extends Unit {
             default:
                 break;
         }
+    }
+
+    @Override
+    public void dispose() {
+        super.dispose();
+        gameManager.removePhaseListener(this);
     }
 }

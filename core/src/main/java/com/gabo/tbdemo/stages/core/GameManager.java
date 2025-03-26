@@ -18,16 +18,16 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-
-    public GameState gameState;
-    public List<PhaseListener> listeners;
-    public List<UnitListener> unitChangelisteners;
     public Set<Vector2> occupiedCells;
 
     public PlayerUnit currentUnit;
+    public List<UnitListener> unitChangelisteners;
 
     private static GameManager instance;
     private Stage stage;
+
+    public GameState gameState;
+    public List<PhaseListener> listeners;
 
     public static enum GameState {
         PLAYER_TURN,
@@ -36,6 +36,9 @@ public class GameManager {
         GAME_LOSE
     }
 
+    /**
+     * Initializes the GameManager singleton.
+     */
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
@@ -98,11 +101,19 @@ public class GameManager {
         }
     }
 
-    // Focus a unit
+    /**
+     * Sets the currently focused unit.
+     * If the previously focused unit exists, it triggers its blur event.
+     * If the new unit is valid, it triggers its focus event and moves it to the
+     * front.
+     * Also notifies unit listeners to update the UI.
+     *
+     * @param unit The unit to set as the currently focused unit. Can be
+     *             {@code null}.
+     */
     public void setFocusedUnit(PlayerUnit unit) {
         if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
-            // notify anyways to update the UI menu options
-            notifyUnitListeners();
+            notifyUnitListeners(); // Notify anyway to update the UI menu options
             return;
         }
 
@@ -120,16 +131,23 @@ public class GameManager {
         notifyUnitListeners();
     }
 
+    /**
+     * Ends the current unit's turn and checks if all units in the current team have
+     * finished.
+     * If all units have completed their actions, it transitions to the opponent's
+     * turn.
+     */
     public void unitTurnEnd() {
         setFocusedUnit(null);
+
         if (gameState == GameState.PLAYER_TURN) {
-            if (allUnitsInGroupFinihed(MapBuilder.ALLY_GROUP)) {
+            if (allUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
                 makeAllUnitsActive(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
             }
         } else if (gameState == GameState.ENEMY_TURN) {
-            if (allUnitsInGroupFinihed(MapBuilder.ENEMY_GROUP)) {
+            if (allUnitsInGroupFinished(MapBuilder.ENEMY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
                 makeAllUnitsActive(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
@@ -137,48 +155,67 @@ public class GameManager {
         }
     }
 
-    private boolean allUnitsInGroupFinihed(String groupName) {
-        boolean allMoved = true;
+    /**
+     * Checks if all units within the specified group have finished their actions.
+     *
+     * @param groupName The name of the group containing the units.
+     * @return {@code true} if all units have finished their actions, {@code false}
+     *         otherwise.
+     */
+    private boolean allUnitsInGroupFinished(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
 
         if (units != null) {
             if (units.getChildren().size == 0)
-                return allMoved;
+                return true;
 
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit && ((Unit) actor).active) {
-                    allMoved = false;
-                    break;
+                    return false;
                 }
             }
         }
-        return allMoved;
+        return true;
     }
 
+    /**
+     * Sets every unit within the specified group to waiting
+     * 
+     * @param groupName Name of the group to check.
+     */
     private void makeAllUnitsWait(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         if (units != null) {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit) {
                     ((Unit) actor).state = UnitStates.WAITING;
-                    break;
                 }
             }
         }
     }
 
+    /**
+     * Sets every unit within the specified group to active
+     * 
+     * @param groupName Name of the group to check.
+     */
     private void makeAllUnitsActive(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         if (units != null) {
             for (Actor actor : units.getChildren()) {
-                if (actor instanceof PlayerUnit) {
-                    ((PlayerUnit) actor).active = true;
-                    break;
+                if (actor instanceof Unit) {
+                    ((Unit) actor).active = true;
                 }
             }
         }
     }
 
+    /**
+     * Checks if the specified group has no children.
+     * 
+     * @param groupName Name of the group to check.
+     * @return {@code true} if the group has no children, {@code false} otherwise.
+     */
     private boolean emptyUnits(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         return units.getChildren().size == 0;

@@ -16,9 +16,9 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected int ATTACK_RADIUS = 16;
     protected int MOVEMENT_RADIUS = 32;
     protected float SPEED = 10f;
-    protected int MAX_HP = 10;
+    protected int MAX_HP = 3;
 
-    public int hp;
+    public int hp = MAX_HP;
     public boolean active = true;
     public boolean alreadyMoved = false;
 
@@ -35,6 +35,10 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public void receiveDamage(float damage) {
         hp -= damage;
+        if (hp <= 0) {
+            dispose();
+            remove();
+        }
     }
 
     public abstract void endTurn();
@@ -49,6 +53,11 @@ public abstract class Unit extends Actor implements PhaseListener {
         int myX = (int) getX() / Core.CELL_WIDTH;
         int myY = (int) getY() / Core.CELL_WIDTH;
         return new Vector2(myX, myY);
+    }
+
+    public void dispose() {
+        if (shapeRenderer != null)
+            shapeRenderer.dispose();
     }
 
 }
