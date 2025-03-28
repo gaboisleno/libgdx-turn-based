@@ -57,5 +57,6 @@ public class Cursor extends Actor implements UnitListener {
     @Override
     public void onUnitChange(Unit unit) {
         this.unit = unit;
+        toBack();
     }
 }

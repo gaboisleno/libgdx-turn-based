@@ -138,6 +138,9 @@ public class GameManager {
             }
             currentUnit = unit;
         }
+        if (unit == null) {
+            currentUnit = null;
+        }
 
         notifyUnitListeners();
     }

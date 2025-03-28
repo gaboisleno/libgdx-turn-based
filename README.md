@@ -8,7 +8,8 @@ I'll try to document the most important topics here.
 # Game Screen
 1. **GUI**  
     The GUI is a Stage object that contains all the user interface elements such as messages, buttons, tables, etc.  
-    This class also implements a PhaseListener to receive a signal every time the world changes turns or something important happens.  
+    This class also implements a PhaseListener to receive a signal every time the world changes turns or something important happens.
+    When a Unit is focused, if the unit is a player unit, the UI will render one button for each action in the unit.
 
 1. **Stage**  
     The main stage where all the actors reside. This class generates the world using a MapBuilder class.  
@@ -23,6 +24,8 @@ I'll try to document the most important topics here.
 # Units
 1. **Player Units**
     Unit aims to be the base class for all the others player units. A Hero or Warrior or Wizard should extend from Unit.
+    A unit has a list of actions.
+    Actions uses the command pattern to trigger different methods.
 
 1. **Enemy Units**
     EUnit should be used as enemy for example, because this will be managed by the CPU and events will be different from the Unit.
