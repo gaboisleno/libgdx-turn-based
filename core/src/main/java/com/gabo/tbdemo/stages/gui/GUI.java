@@ -13,6 +13,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.actions.Action;
+import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
@@ -89,6 +90,9 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         options.clear();
 
         if (unit == null)
+            return;
+
+        if (unit instanceof EnemyUnit)
             return;
 
         for (Action action : ((PlayerUnit) unit).actions) {

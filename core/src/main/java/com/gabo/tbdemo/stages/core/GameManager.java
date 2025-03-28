@@ -21,7 +21,7 @@ import com.gabo.tbdemo.utils.MapBuilder;
 public class GameManager {
     public Set<Vector2> occupiedCells;
 
-    public PlayerUnit currentUnit;
+    public Unit currentUnit;
     public List<UnitListener> unitChangelisteners;
 
     private static GameManager instance;
@@ -97,36 +97,46 @@ public class GameManager {
     }
 
     public void notifyUnitClick(float x, float y) {
-        if (currentUnit != null) {
-            currentUnit.onClick(x, y);
+        if (currentUnit instanceof PlayerUnit) {
+            if (currentUnit != null) {
+                ((PlayerUnit) currentUnit).onClick(x, y);
+            }
         }
     }
 
     /**
-     * Sets the currently focused unit.
-     * If the previously focused unit exists, it triggers its blur event.
-     * If the new unit is valid, it triggers its focus event and moves it to the
-     * front.
-     * Also notifies unit listeners to update the UI.
-     *
-     * @param unit The unit to set as the currently focused unit. Can be
-     *             {@code null}.
+     * Sets the focused unit in the game, and notifying the listeners.
+     * 
+     * If the provided unit is a {@link PlayerUnit}, it checks that the current unit
+     * is not in a waiting or idle state before switching focus.
+     * 
+     * If the previous unit was a {@link PlayerUnit}, its
+     * {@code onBlur()} method will be called before assigning the new unit.
+     * 
+     * @param unit The new unit to focus. It can be a {@link PlayerUnit} or an
+     *             {@link EnemyUnit}.
+     *             If it is {@code null}, the current unit will be cleared.
      */
-    public void setFocusedUnit(PlayerUnit unit) {
-        if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
-            notifyUnitListeners(); // Notify anyway to update the UI menu options
-            return;
+    public void setFocusedUnit(Unit unit) {
+        if (unit instanceof PlayerUnit) {
+            if (currentUnit != null
+                    && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
+                notifyUnitListeners(); // Notificar la UI aunque no se cambie la unidad
+                return;
+            }
+
+            if (currentUnit instanceof PlayerUnit) {
+                ((PlayerUnit) currentUnit).onBlur();
+            }
+
+            currentUnit = unit;
+            ((PlayerUnit) currentUnit).onFocus();
         }
-
-        if (currentUnit != null) {
-            currentUnit.onBlur();
-        }
-
-        currentUnit = unit;
-
-        if (currentUnit != null) {
-            currentUnit.onFocus();
-            currentUnit.toFront();
+        if (unit instanceof EnemyUnit) {
+            if (currentUnit instanceof PlayerUnit) {
+                ((PlayerUnit) currentUnit).onBlur();
+            }
+            currentUnit = unit;
         }
 
         notifyUnitListeners();
@@ -237,6 +247,7 @@ public class GameManager {
         for (Actor enemy : units.getChildren()) {
             EnemyUnit unit = (EnemyUnit) enemy;
             if (unit.active) {
+                setFocusedUnit(unit);
                 unit.doSomething();
                 return;
             }
