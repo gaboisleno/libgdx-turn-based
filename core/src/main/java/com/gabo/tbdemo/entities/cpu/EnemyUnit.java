@@ -33,16 +33,9 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void onPhaseChange(String phase) {
-        // Test pourposes
         if (phase.equals(GameManager.GameState.ENEMY_TURN.toString())) {
             active = true; // Refresh the unit to act again
         }
-        Timer.schedule(new Timer.Task() {
-            @Override
-            public void run() {
-                endTurn();
-            }
-        }, 3);
     }
 
     @Override
@@ -118,5 +111,14 @@ public class EnemyUnit extends Unit {
     public void move() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'move'");
+    }
+
+    public void doSomething() {
+        Timer.schedule(new Timer.Task() {
+            @Override
+            public void run() {
+                endTurn();
+            }
+        }, 3);
     }
 }

@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
@@ -145,12 +146,19 @@ public class GameManager {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
                 makeAllUnitsActive(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
+
+                // When the phase changes to the enemy's turn, trigger the first enemy to play
+                makeActiveEnemyPlay();
             }
         } else if (gameState == GameState.ENEMY_TURN) {
+
             if (allUnitsInGroupFinished(MapBuilder.ENEMY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
                 makeAllUnitsActive(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
+            } else {
+                // If still there are enemies availables, trigger the next enemy
+                makeActiveEnemyPlay();
             }
         }
     }
@@ -219,5 +227,19 @@ public class GameManager {
     private boolean emptyUnits(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         return units.getChildren().size == 0;
+    }
+
+    /**
+     * Find the first enemy active, and make it play
+     */
+    private void makeActiveEnemyPlay() {
+        Group units = stage.getRoot().findActor(MapBuilder.ENEMY_GROUP);
+        for (Actor enemy : units.getChildren()) {
+            EnemyUnit unit = (EnemyUnit) enemy;
+            if (unit.active) {
+                unit.doSomething();
+                return;
+            }
+        }
     }
 }
