@@ -2,8 +2,11 @@ package com.gabo.tbdemo.entities;
 
 import java.util.List;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
@@ -58,6 +61,33 @@ public abstract class Unit extends Actor implements PhaseListener {
     public void dispose() {
         if (shapeRenderer != null)
             shapeRenderer.dispose();
+    }
+
+    protected void drawLives(Batch batch, boolean isEnemy) {
+        batch.end();
+        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
+        shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(Color.RED);
+
+        float unitCenterX = getX() + getWidth() / 2;
+        float unitTopY = getY() + getHeight() + 2;
+        float startX = unitCenterX - ((MAX_HP - 1) * 2);
+
+        Color c1 = isEnemy ? Color.RED : Color.CYAN;
+        Color c2 = isEnemy ? Color.BROWN : Color.BLUE;
+
+        for (int i = 0; i < MAX_HP; i++) {
+
+            if (hp > i) {
+                shapeRenderer.setColor(c1);
+            } else {
+                shapeRenderer.setColor(c2);
+            }
+            shapeRenderer.rect(startX + (i * 4), unitTopY, 2, 2);
+        }
+
+        shapeRenderer.end();
+        batch.begin();
     }
 
 }

@@ -77,5 +77,6 @@ public class Knight extends PlayerUnit {
         }
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
+        drawLives(batch, false);
     }
 }

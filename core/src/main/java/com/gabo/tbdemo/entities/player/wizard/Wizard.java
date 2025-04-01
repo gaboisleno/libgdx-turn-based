@@ -67,5 +67,6 @@ public class Wizard extends PlayerUnit {
         }
         sprite.draw(batch);
         super.draw(batch, parentAlpha);
+        drawLives(batch, false);
     }
 }
