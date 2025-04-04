@@ -1,20 +1,20 @@
 package com.gabo.tbdemo.entities.player.archer;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Archer extends PlayerUnit {
+    static final String ATLAS = "atlases/archer.atlas";
 
     public Archer(float x, float y) {
         super(x, y);
         setName("Archer");
         skillAreaType = SkillAreaType.CROSSLINE;
 
-        sprite = new Sprite(new Texture(Gdx.files.internal("sprites/archer/archer.png")));
+        animation = new AnimatedSprite(ATLAS);
+        animation.setAnimation("idle", false);
 
         // Replace Base Stats
         ATTACK_RADIUS = 32;
@@ -40,7 +40,9 @@ public class Archer extends PlayerUnit {
             default:
                 break;
         }
-        sprite.setPosition(position.x, position.y);
+        animation.update(delta,
+                position.x - animation.sprite.getWidth() / 4,
+                position.y - animation.sprite.getHeight() / 4);
         super.act(delta);
     }
 
@@ -68,12 +70,14 @@ public class Archer extends PlayerUnit {
             default:
                 break;
         }
+        animation.draw(batch);
         if (!active) {
-            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+            animation.setFrameSpeed(0);
         } else {
-            sprite.setColor(1f, 1f, 1f, 1f);
+            animation.sprite.setColor(1f, 1f, 1f, 1f);
+            animation.setFrameSpeed(0.2f);
         }
-        sprite.draw(batch);
         super.draw(batch, parentAlpha);
         drawLives(batch, false);
     }

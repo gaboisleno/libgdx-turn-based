@@ -17,8 +17,8 @@ public class AnimatedSprite {
     private boolean flipH;
     private String currentAnimation;
 
-    public AnimatedSprite(TextureAtlas atlas) {
-        this.atlas = atlas;
+    public AnimatedSprite(String atlasUrl) {
+        atlas = new TextureAtlas(atlasUrl);
         currentAnimation = "";
         stateTime = 0f;
     }

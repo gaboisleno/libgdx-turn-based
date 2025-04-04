@@ -3,18 +3,25 @@ package com.gabo.tbdemo.entities.player.knight;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Knight extends PlayerUnit {
+    static final String ATLAS = "atlases/knight.atlas";
+
+    // TODO: remove this
     private Texture textureDot;
 
     public Knight(float x, float y) {
         super(x, y);
         setName("Knight");
         skillAreaType = SkillAreaType.RADIUS;
-        sprite = new Sprite(new Texture(Gdx.files.internal("sprites/knight/knight.png")));
+
+        animation = new AnimatedSprite(ATLAS);
+        animation.setAnimation("idle", false);
+
+        // TODO: remove this
         textureDot = new Texture(Gdx.files.internal("sprites/dot.png")); // should remove this
     }
 
@@ -37,7 +44,9 @@ public class Knight extends PlayerUnit {
                 break;
         }
 
-        sprite.setPosition(position.x, position.y);
+        animation.update(delta,
+                position.x - animation.sprite.getWidth() / 4,
+                position.y - animation.sprite.getHeight() / 4);
         super.act(delta);
     }
 
@@ -70,12 +79,14 @@ public class Knight extends PlayerUnit {
             default:
                 break;
         }
+        animation.draw(batch);
         if (!active) {
-            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+            animation.setFrameSpeed(0);
         } else {
-            sprite.setColor(1f, 1f, 1f, 1f);
+            animation.sprite.setColor(1f, 1f, 1f, 1f);
+            animation.setFrameSpeed(0.2f);
         }
-        sprite.draw(batch);
         super.draw(batch, parentAlpha);
         drawLives(batch, false);
     }

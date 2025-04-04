@@ -116,13 +116,14 @@ public abstract class PlayerUnit extends Unit {
 
                 float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
 
-                shapeRenderer.setColor(0f, 1f, 0f, .5f);
+                shapeRenderer.setColor(0f, 1f, 0f, .5f); // Green cell
 
                 int cellX = (int) x / Core.CELL_WIDTH;
                 int cellY = (int) y / Core.CELL_WIDTH;
 
                 if (gameManager.occupiedCells.contains(new Vector2(cellX, cellY))) {
-                    shapeRenderer.setColor(1f, 0f, 0f, .5f);
+                    // shapeRenderer.setColor(1f, 0f, 0f, 0.5f); // Red cell
+                    continue;
                 }
 
                 if (distance > MOVEMENT_RADIUS) {

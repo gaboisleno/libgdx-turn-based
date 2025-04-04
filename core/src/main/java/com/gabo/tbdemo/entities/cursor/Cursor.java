@@ -1,7 +1,6 @@
 package com.gabo.tbdemo.entities.cursor;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -27,10 +26,8 @@ public class Cursor extends Actor implements UnitListener {
 
         GameManager.getInstance().addUnitListener(this);
 
-        TextureAtlas altas = new TextureAtlas(ATLAS);
-        animatedSprite = new AnimatedSprite(altas);
+        animatedSprite = new AnimatedSprite(ATLAS);
         animatedSprite.setAnimation("cursor", false);
-
     }
 
     @Override

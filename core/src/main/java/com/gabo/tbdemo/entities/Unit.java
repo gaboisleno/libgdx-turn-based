@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public abstract class Unit extends Actor implements PhaseListener {
@@ -35,6 +36,7 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected ShapeRenderer shapeRenderer;
 
     protected SkillAreaType skillAreaType = SkillAreaType.CROSSLINE;
+    protected AnimatedSprite animation;
 
     public void receiveDamage(float damage) {
         hp -= damage;
@@ -73,8 +75,8 @@ public abstract class Unit extends Actor implements PhaseListener {
         float unitTopY = getY() + getHeight() + 2;
         float startX = unitCenterX - ((MAX_HP - 1) * 2);
 
-        Color c1 = isEnemy ? Color.RED : Color.CYAN;
-        Color c2 = isEnemy ? Color.BROWN : Color.BLUE;
+        Color c1 = isEnemy ? Color.RED : Color.GREEN;
+        Color c2 = isEnemy ? Color.BROWN : Color.FOREST;
 
         for (int i = 0; i < MAX_HP; i++) {
 

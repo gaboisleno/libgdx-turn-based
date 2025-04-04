@@ -17,7 +17,7 @@ public class EnemyUnit extends Unit {
     public EnemyUnit(float x, float y) {
         setName("Enemy");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
-        Texture texture = new Texture(Gdx.files.internal("sprites/thief/thief.png"));
+        Texture texture = new Texture(Gdx.files.internal("sprites/knight/knight.png"));
         sprite = new Sprite(texture);
         sprite.setPosition(getX(), getY());
 
