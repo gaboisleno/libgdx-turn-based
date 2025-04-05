@@ -21,6 +21,7 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected int MOVEMENT_RADIUS = 32;
     protected float SPEED = 10f;
     protected int MAX_HP = 3;
+    protected boolean isEnemy = false;
 
     public int hp = MAX_HP;
     public boolean active = true;
@@ -44,6 +45,30 @@ public abstract class Unit extends Actor implements PhaseListener {
             dispose();
             remove();
         }
+    }
+
+    @Override
+    public void act(float delta) {
+        super.act(delta);
+        animation.update(delta,
+                position.x - animation.sprite.getWidth() / 4,
+                position.y - animation.sprite.getHeight() / 4);
+    }
+
+    @Override
+    public void draw(Batch batch, float parentAlpha) {
+        super.draw(batch, parentAlpha);
+        animation.draw(batch);
+
+        if (!active) {
+            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+            animation.setFrameSpeed(0);
+        } else {
+            animation.sprite.setColor(1f, 1f, 1f, 1f);
+            animation.setFrameSpeed(0.2f);
+        }
+
+        drawLives(batch, isEnemy);
     }
 
     public abstract void endTurn();

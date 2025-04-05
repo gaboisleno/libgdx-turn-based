@@ -1,25 +1,27 @@
 package com.gabo.tbdemo.entities.cpu;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class EnemyUnit extends Unit {
-    Sprite sprite;
+    static final String ATLAS = "atlases/knight.atlas";
 
     public EnemyUnit(float x, float y) {
         setName("Enemy");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
-        Texture texture = new Texture(Gdx.files.internal("sprites/knight/knight.png"));
-        sprite = new Sprite(texture);
-        sprite.setPosition(getX(), getY());
+
+        isEnemy = true;
+
+        position = new Vector2(x, y);
+
+        animation = new AnimatedSprite(ATLAS);
+        animation.setAnimation("idle", false);
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
@@ -34,6 +36,8 @@ public class EnemyUnit extends Unit {
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.ENEMY_TURN.toString())) {
             active = true; // Refresh the unit to act again
+        } else {
+            active = false;
         }
     }
 
@@ -44,15 +48,7 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
-        if (!active) {
-            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
-        } else {
-            sprite.setColor(1f, 1f, 1f, 1f);
-        }
-        sprite.draw(batch);
         super.draw(batch, parentAlpha);
-
-        drawLives(batch, true);
     }
 
     @Override

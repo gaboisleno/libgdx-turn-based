@@ -24,6 +24,7 @@ public class Archer extends PlayerUnit {
 
     @Override
     public void act(float delta) {
+        super.act(delta);
         switch (state) {
             case WALKING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
@@ -40,14 +41,11 @@ public class Archer extends PlayerUnit {
             default:
                 break;
         }
-        animation.update(delta,
-                position.x - animation.sprite.getWidth() / 4,
-                position.y - animation.sprite.getHeight() / 4);
-        super.act(delta);
     }
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        super.draw(batch, parentAlpha);
         switch (state) {
             case IDLE:
                 batch.end();
@@ -70,15 +68,6 @@ public class Archer extends PlayerUnit {
             default:
                 break;
         }
-        animation.draw(batch);
-        if (!active) {
-            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
-            animation.setFrameSpeed(0);
-        } else {
-            animation.sprite.setColor(1f, 1f, 1f, 1f);
-            animation.setFrameSpeed(0.2f);
-        }
-        super.draw(batch, parentAlpha);
-        drawLives(batch, false);
+
     }
 }
