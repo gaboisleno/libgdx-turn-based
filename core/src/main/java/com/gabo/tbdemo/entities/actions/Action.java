@@ -6,4 +6,8 @@ public interface Action {
 
     public String getName();
 
+    public boolean isEnabled();
+
+    public void setEnabled(boolean enabled);
+
 }

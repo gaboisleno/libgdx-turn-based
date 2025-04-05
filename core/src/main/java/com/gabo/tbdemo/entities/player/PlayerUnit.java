@@ -72,8 +72,7 @@ public abstract class PlayerUnit extends Unit {
     public void onPhaseChange(String phase) {
         // Refresh the unit to act again
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
-            active = true;
-            alreadyMoved = false;
+            enableAllActions();
         }
     }
 
@@ -255,6 +254,12 @@ public abstract class PlayerUnit extends Unit {
                 float distance = unitCell.dst(worldX, worldY);
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
+
+                    // toggle disable the move button &&
+                    // focus unit to update the UI
+                    toggleWalkButton(false);
+                    gameManager.setFocusedUnit(this);
+
                     state = UnitStates.WALKING;
                 }
                 break;
@@ -314,5 +319,21 @@ public abstract class PlayerUnit extends Unit {
     public void dispose() {
         super.dispose();
         gameManager.removePhaseListener(this);
+    }
+
+    private void toggleWalkButton(boolean isEnabled) {
+        for (Action action : actions) {
+            if (action instanceof MoveAction) {
+                action.setEnabled(isEnabled);
+            }
+        }
+    }
+
+    private void enableAllActions() {
+        active = true;
+        alreadyMoved = false;
+        for (Action action : actions) {
+            action.setEnabled(true);
+        }
     }
 }

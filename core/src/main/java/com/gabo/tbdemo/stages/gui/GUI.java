@@ -106,6 +106,11 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
                     return true;
                 }
             });
+
+            if (!action.isEnabled()) {
+                btn.setDisabled(true);
+                btn.clearListeners();
+            }
         }
 
     }
