@@ -73,6 +73,6 @@
  </objectgroup>
  <objectgroup color="#00ff00" id="4" name="friends">
   <object id="79" type="Archer" x="144" y="176" width="16" height="16"/>
-  <object id="216" type="Knight" x="176" y="176" width="16" height="16"/>
+  <object id="216" type="Wizard" x="176" y="176" width="16" height="16"/>
  </objectgroup>
 </map>

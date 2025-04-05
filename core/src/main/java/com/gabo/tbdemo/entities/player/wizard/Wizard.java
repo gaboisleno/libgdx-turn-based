@@ -1,21 +1,23 @@
 package com.gabo.tbdemo.entities.player.wizard;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Wizard extends PlayerUnit {
+    static final String ATLAS = "atlases/wizard.atlas";
 
     public Wizard(float x, float y) {
         super(x, y);
         setName("Wizard");
-        sprite = new Sprite(new Texture(Gdx.files.internal("sprites/wizard/wizard.png")));
+
+        animation = new AnimatedSprite(ATLAS);
+        animation.setAnimation("idle", false);
     }
 
     @Override
     public void act(float delta) {
+        super.act(delta);
         switch (state) {
             case WALKING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
@@ -32,12 +34,11 @@ public class Wizard extends PlayerUnit {
             default:
                 break;
         }
-        sprite.setPosition(position.x, position.y);
-        super.act(delta);
     }
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        super.draw(batch, parentAlpha);
         switch (state) {
             case IDLE:
                 batch.end();
@@ -60,13 +61,5 @@ public class Wizard extends PlayerUnit {
             default:
                 break;
         }
-        if (!active) {
-            sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
-        } else {
-            sprite.setColor(1f, 1f, 1f, 1f);
-        }
-        sprite.draw(batch);
-        super.draw(batch, parentAlpha);
-        drawLives(batch, false);
     }
 }
