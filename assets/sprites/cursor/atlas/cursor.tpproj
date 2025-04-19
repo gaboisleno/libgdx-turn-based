@@ -34,7 +34,7 @@ prettyPrint=false
 legacyOutput=false
 
 scaleFactors=[{suffix:"",factor:1,resampling:bicubic}]
-inputFiles=[{path:../cursor_1.png,type:Input,regionName:null},{path:../cursor_2.png,type:Input,regionName:null}]
+inputFiles=[{path:../cursor_1.png,type:Input,regionName:null},{path:../cursor_2.png,type:Input,regionName:null},{path:../cursor_3.png,type:Input,regionName:null},{path:../cursor_4.png,type:Input,regionName:null}]
 keepInputFileExtensions=false
 
 

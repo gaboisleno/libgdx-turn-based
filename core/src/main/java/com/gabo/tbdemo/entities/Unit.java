@@ -42,9 +42,9 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public void receiveDamage(float damage) {
         hp -= damage;
+        getStage().addActor(
+                new DustParticle().emit(getX() + Core.CELL_WIDTH / 2, getY() + Core.CELL_HEIGHT / 2));
         if (hp <= 0) {
-            getStage().addActor(
-                    new DustParticle().emit(getX() + Core.CELL_WIDTH / 2, getY() + Core.CELL_HEIGHT / 2));
             dispose();
             remove();
         }

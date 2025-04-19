@@ -106,9 +106,10 @@ public abstract class PlayerUnit extends Unit {
     @Override
     public void attack(Unit target) {
         state = UnitStates.ATTACK;
-        target.receiveDamage(1);
         animation.setAnimation("attack", false);
         animation.setPlayMode(PlayMode.NORMAL);
+
+        target.receiveDamage(1);
     }
 
     protected void drawWalkDistance() {
@@ -169,7 +170,13 @@ public abstract class PlayerUnit extends Unit {
 
                         int x = (int) startX + i * Core.CELL_WIDTH;
                         int y = (int) startY + j * Core.CELL_WIDTH;
+
                         float distance = Vector2.dst(startX, startY, x, y);
+
+                        if (x == startX && y == startY) {
+                            // Skip the center cell
+                            continue;
+                        }
 
                         if (distance > ATTACK_RADIUS) {
                             continue;
@@ -185,7 +192,10 @@ public abstract class PlayerUnit extends Unit {
                     int x = (int) startX + i * Core.CELL_WIDTH;
                     int y = (int) startY;
                     float distance = Math.abs(x - getX()); // Distancia horizontal
-
+                    if (x == startX && y == startY) {
+                        // Skip the center cell
+                        continue;
+                    }
                     if (distance > ATTACK_RADIUS) {
                         continue;
                     }
@@ -196,7 +206,10 @@ public abstract class PlayerUnit extends Unit {
                     int x = (int) startX;
                     int y = (int) startY + i * Core.CELL_WIDTH;
                     float distance = Math.abs(y - getY()); // Distancia vertical
-
+                    if (x == startX && y == startY) {
+                        // Skip the center cell
+                        continue;
+                    }
                     if (distance > ATTACK_RADIUS) {
                         continue;
                     }
