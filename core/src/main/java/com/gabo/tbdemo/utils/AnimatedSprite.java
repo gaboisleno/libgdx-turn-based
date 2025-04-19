@@ -1,7 +1,6 @@
 package com.gabo.tbdemo.utils;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
-import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -16,7 +15,7 @@ public class AnimatedSprite {
     private AtlasRegion frame;
     private float stateTime;
     private boolean flipH;
-    private String currentAnimation;
+    public String currentAnimation;
 
     public AnimatedSprite(String atlasUrl) {
         atlas = new TextureAtlas(atlasUrl);
@@ -27,12 +26,6 @@ public class AnimatedSprite {
     public void update(float delta, float x, float y) {
         if (animation == null || currentAnimation.isEmpty()) {
             return;
-        }
-
-        if (animation.getPlayMode() == PlayMode.NORMAL) {
-            if (animation.isAnimationFinished(delta)) {
-                setAnimation("idle", false);
-            }
         }
 
         stateTime += delta;
@@ -50,8 +43,8 @@ public class AnimatedSprite {
         sprite.draw(batch);
     }
 
-    public void setAnimation(String animationName, boolean flipH) {
-        this.flipH = flipH;
+    public void setAnimation(String animationName) {
+        this.flipH = false;
         stateTime = 0f;
 
         if (animationName.equals(currentAnimation)) {
@@ -86,4 +79,7 @@ public class AnimatedSprite {
         }
     }
 
+    public boolean isAnimationFinished(float delta) {
+        return animation.isAnimationFinished(delta);
+    }
 }

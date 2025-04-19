@@ -14,7 +14,7 @@ public class Knight extends PlayerUnit {
         skillAreaType = SkillAreaType.RADIUS;
 
         animation = new AnimatedSprite(ATLAS);
-        animation.setAnimation("idle", false);
+        animation.setAnimation("idle");
     }
 
     @Override
@@ -49,14 +49,6 @@ public class Knight extends PlayerUnit {
                 break;
 
             case WALKING:
-                /*
-                 * 
-                 * if (path != null && !path.isEmpty()) {
-                 * path.forEach((Vector2 v) -> {
-                 * batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
-                 * });
-                 * }
-                 */
                 break;
 
             case AIMING:

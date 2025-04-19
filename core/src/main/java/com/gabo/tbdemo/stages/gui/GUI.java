@@ -64,7 +64,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     private void addBanner() {
         banner = new Table();
         banner.setFillParent(true);
-        banner.center();
+        banner.top().pad(10);
 
         textBanner = new Label("Game Start", skin);
         banner.add(textBanner).expandX().pad(10);

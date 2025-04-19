@@ -14,7 +14,7 @@ public class Archer extends PlayerUnit {
         skillAreaType = SkillAreaType.CROSSLINE;
 
         animation = new AnimatedSprite(ATLAS);
-        animation.setAnimation("idle", false);
+        animation.setAnimation("idle");
 
         // Replace Base Stats
         ATTACK_RADIUS = 32;
@@ -69,6 +69,5 @@ public class Archer extends PlayerUnit {
             default:
                 break;
         }
-
     }
 }

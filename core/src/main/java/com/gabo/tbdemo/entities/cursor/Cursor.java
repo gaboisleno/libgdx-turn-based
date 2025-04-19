@@ -27,7 +27,7 @@ public class Cursor extends Actor implements UnitListener {
         GameManager.getInstance().addUnitListener(this);
 
         animatedSprite = new AnimatedSprite(ATLAS);
-        animatedSprite.setAnimation("cursor", false);
+        animatedSprite.setAnimation("cursor");
     }
 
     @Override

@@ -106,9 +106,8 @@ public abstract class PlayerUnit extends Unit {
     @Override
     public void attack(Unit target) {
         state = UnitStates.ATTACK;
-        animation.setAnimation("attack", false);
+        animation.setAnimation("attack");
         animation.setPlayMode(PlayMode.NORMAL);
-
         target.receiveDamage(1);
     }
 
@@ -348,6 +347,8 @@ public abstract class PlayerUnit extends Unit {
     private void enableAllActions() {
         active = true;
         alreadyMoved = false;
+        animation.setAnimation("idle");
+        animation.setPlayMode(PlayMode.LOOP);
         toFront();
         for (Action action : actions) {
             action.setEnabled(true);

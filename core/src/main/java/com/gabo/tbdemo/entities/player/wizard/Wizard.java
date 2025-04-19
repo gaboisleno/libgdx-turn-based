@@ -13,7 +13,7 @@ public class Wizard extends PlayerUnit {
         setName("Wizard");
 
         animation = new AnimatedSprite(ATLAS);
-        animation.setAnimation("idle", false);
+        animation.setAnimation("idle");
 
         // Replace Base Stats
         ATTACK_RADIUS = 32;

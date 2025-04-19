@@ -2,16 +2,20 @@ package com.gabo.tbdemo.entities;
 
 import java.util.List;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.interfaces.PhaseListener;
+import com.gabo.tbdemo.particles.CriticParticle;
 import com.gabo.tbdemo.particles.DustParticle;
+import com.gabo.tbdemo.particles.ParticleActor;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -41,9 +45,25 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected AnimatedSprite animation;
 
     public void receiveDamage(float damage) {
+        int dice = MathUtils.random(1, 20);
+        ParticleActor particle;
+        float x = getX() + Core.CELL_WIDTH / 2;
+        float y = getY() + Core.CELL_HEIGHT / 2;
+
+        if (dice > 10) {
+            damage *= 2;
+            particle = new CriticParticle().emit(x, y);
+            getStage().addActor(particle);
+            Gdx.app.log("receiveDamage", "Critic");
+        } else if (dice == 1) {
+            damage = 0;
+            Gdx.app.log("receiveDamage", "Miss");
+        } else {
+            particle = new DustParticle().emit(x, y);
+            getStage().addActor(particle);
+            Gdx.app.log("receiveDamage", "Hit");
+        }
         hp -= damage;
-        getStage().addActor(
-                new DustParticle().emit(getX() + Core.CELL_WIDTH / 2, getY() + Core.CELL_HEIGHT / 2));
         if (hp <= 0) {
             dispose();
             remove();
@@ -56,6 +76,12 @@ public abstract class Unit extends Actor implements PhaseListener {
         animation.update(delta,
                 position.x - animation.sprite.getWidth() / 4,
                 position.y - animation.sprite.getHeight() / 4);
+
+        if (animation.isAnimationFinished(delta)) {
+            if (animation.currentAnimation.equals("attack")) {
+                animation.setAnimation("idle");
+            }
+        }
     }
 
     @Override
@@ -63,12 +89,10 @@ public abstract class Unit extends Actor implements PhaseListener {
         super.draw(batch, parentAlpha);
         animation.draw(batch);
 
-        if (!active) {
-            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
-            // animation.setFrameSpeed(0);
-        } else {
+        if (active) {
             animation.sprite.setColor(1f, 1f, 1f, 1f);
-            // animation.setFrameSpeed(0.2f);
+        } else {
+            animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
         }
 
         drawLives(batch, isEnemy);
@@ -120,4 +144,31 @@ public abstract class Unit extends Actor implements PhaseListener {
         batch.begin();
     }
 
+    protected void drawPathLine(List<Vector2> path) {
+        if (path.size() >= 2) {
+            shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
+            Gdx.gl.glLineWidth(4f);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+            shapeRenderer.setColor(Color.LIME);
+            for (int i = 0; i < path.size() - 1; i++) {
+                // draw line, multiply by cell width to get pixel position
+                // plus half cell width to get center of cell
+                shapeRenderer.line(
+                        new Vector2((path.get(i).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
+                                (path.get(i).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2),
+                        new Vector2((path.get(i + 1).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
+                                (path.get(i + 1).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2));
+            }
+            shapeRenderer.end();
+            Gdx.gl.glLineWidth(1f);
+        }
+        /*
+         * OLD FUNCTIONALITY
+         * if (path != null && !path.isEmpty()) {
+         * path.forEach((Vector2 v) -> {
+         * batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
+         * });
+         * }
+         */
+    }
 }

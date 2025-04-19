@@ -1,5 +1,6 @@
 package com.gabo.tbdemo.entities.cpu;
 
+import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
@@ -21,7 +22,7 @@ public class EnemyUnit extends Unit {
         position = new Vector2(x, y);
 
         animation = new AnimatedSprite(ATLAS);
-        animation.setAnimation("idle", false);
+        animation.setAnimation("idle");
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
@@ -36,6 +37,7 @@ public class EnemyUnit extends Unit {
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.ENEMY_TURN.toString())) {
             active = true; // Refresh the unit to act again
+            animation.setPlayMode(PlayMode.LOOP);
         } else {
             active = false;
         }
@@ -54,6 +56,7 @@ public class EnemyUnit extends Unit {
     @Override
     public void endTurn() {
         active = false;
+        animation.setPlayMode(PlayMode.NORMAL);
         gameManager.unitTurnEnd();
     }
 
