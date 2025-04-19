@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.utils;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -24,8 +25,15 @@ public class AnimatedSprite {
     }
 
     public void update(float delta, float x, float y) {
-        if (animation == null || currentAnimation.isEmpty())
+        if (animation == null || currentAnimation.isEmpty()) {
             return;
+        }
+
+        if (animation.getPlayMode() == PlayMode.NORMAL) {
+            if (animation.isAnimationFinished(delta)) {
+                setAnimation("idle", false);
+            }
+        }
 
         stateTime += delta;
         frame = animation.getKeyFrame(stateTime);
@@ -58,6 +66,7 @@ public class AnimatedSprite {
         }
 
         animation = new Animation<>(0.1f, frames, Animation.PlayMode.LOOP);
+
         if (sprite == null) {
             sprite = new Sprite(frames.first());
         } else {

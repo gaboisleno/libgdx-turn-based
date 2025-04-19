@@ -96,6 +96,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
             return;
 
         for (Action action : ((PlayerUnit) unit).actions) {
+
             btn = new TextButton(action.getName(), skin);
             options.add(btn).width(64).height(32).row();
 

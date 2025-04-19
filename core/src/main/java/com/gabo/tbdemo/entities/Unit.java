@@ -11,6 +11,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.interfaces.PhaseListener;
+import com.gabo.tbdemo.particles.DustParticle;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -42,6 +43,8 @@ public abstract class Unit extends Actor implements PhaseListener {
     public void receiveDamage(float damage) {
         hp -= damage;
         if (hp <= 0) {
+            getStage().addActor(
+                    new DustParticle().emit(getX() + Core.CELL_WIDTH / 2, getY() + Core.CELL_HEIGHT / 2));
             dispose();
             remove();
         }
@@ -62,10 +65,10 @@ public abstract class Unit extends Actor implements PhaseListener {
 
         if (!active) {
             animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
-            animation.setFrameSpeed(0);
+            // animation.setFrameSpeed(0);
         } else {
             animation.sprite.setColor(1f, 1f, 1f, 1f);
-            animation.setFrameSpeed(0.2f);
+            // animation.setFrameSpeed(0.2f);
         }
 
         drawLives(batch, isEnemy);

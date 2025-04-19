@@ -34,7 +34,7 @@ prettyPrint=false
 legacyOutput=false
 
 scaleFactors=[{suffix:"",factor:1,resampling:bicubic}]
-inputFiles=[{path:../sprites/wizard/idle_1.png,type:Input,regionName:null},{path:../sprites/wizard/idle_2.png,type:Input,regionName:null},{path:../sprites/wizard/idle_3.png,type:Input,regionName:null},{path:../sprites/wizard/idle_4.png,type:Input,regionName:null}]
+inputFiles=[{path:../sprites/wizard/idle_1.png,type:Input,regionName:null},{path:../sprites/wizard/idle_2.png,type:Input,regionName:null},{path:../sprites/wizard/idle_3.png,type:Input,regionName:null},{path:../sprites/wizard/idle_4.png,type:Input,regionName:null},{path:../sprites/wizard/attack_1.png,type:Input,regionName:null},{path:../sprites/wizard/attack_2.png,type:Input,regionName:null},{path:../sprites/wizard/attack_3.png,type:Input,regionName:null},{path:../sprites/wizard/attack_4.png,type:Input,regionName:null}]
 keepInputFileExtensions=false
 
 

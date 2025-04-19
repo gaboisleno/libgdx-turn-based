@@ -34,7 +34,7 @@ prettyPrint=false
 legacyOutput=false
 
 scaleFactors=[{suffix:"",factor:1,resampling:bicubic}]
-inputFiles=[{path:../sprites/archer/idle_1.png,type:Input,regionName:null},{path:../sprites/archer/idle_2.png,type:Input,regionName:null},{path:../sprites/archer/idle_3.png,type:Input,regionName:null},{path:../sprites/archer/idle_4.png,type:Input,regionName:null}]
+inputFiles=[{path:../sprites/archer/idle_1.png,type:Input,regionName:null},{path:../sprites/archer/idle_2.png,type:Input,regionName:null},{path:../sprites/archer/idle_3.png,type:Input,regionName:null},{path:../sprites/archer/idle_4.png,type:Input,regionName:null},{path:../sprites/archer/attack_1.png,type:Input,regionName:null},{path:../sprites/archer/attack_2.png,type:Input,regionName:null},{path:../sprites/archer/attack_3.png,type:Input,regionName:null},{path:../sprites/archer/attack_4.png,type:Input,regionName:null}]
 keepInputFileExtensions=false
 
 

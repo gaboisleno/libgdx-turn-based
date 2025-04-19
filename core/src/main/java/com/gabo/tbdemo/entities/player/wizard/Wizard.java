@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.entities.player.wizard;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
@@ -13,6 +14,12 @@ public class Wizard extends PlayerUnit {
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle", false);
+
+        // Replace Base Stats
+        ATTACK_RADIUS = 32;
+        skillAreaType = SkillAreaType.RADIUS;
+        MAX_HP = 1;
+        hp = MAX_HP;
     }
 
     @Override

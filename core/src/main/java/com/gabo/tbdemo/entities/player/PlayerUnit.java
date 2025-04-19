@@ -4,6 +4,7 @@ import java.util.HashSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
@@ -106,6 +107,8 @@ public abstract class PlayerUnit extends Unit {
     public void attack(Unit target) {
         state = UnitStates.ATTACK;
         target.receiveDamage(1);
+        animation.setAnimation("attack", false);
+        animation.setPlayMode(PlayMode.NORMAL);
     }
 
     protected void drawWalkDistance() {
@@ -332,6 +335,7 @@ public abstract class PlayerUnit extends Unit {
     private void enableAllActions() {
         active = true;
         alreadyMoved = false;
+        toFront();
         for (Action action : actions) {
             action.setEnabled(true);
         }
