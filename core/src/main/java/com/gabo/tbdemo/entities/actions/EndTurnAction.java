@@ -5,7 +5,7 @@ import com.gabo.tbdemo.entities.Unit;
 public class EndTurnAction extends BaseAction {
 
     public EndTurnAction(Unit unit) {
-        super("End", unit);
+        super("Wait", unit);
     }
 
     @Override

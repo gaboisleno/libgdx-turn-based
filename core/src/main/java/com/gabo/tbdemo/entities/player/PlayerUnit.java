@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.entities.player;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -29,7 +30,7 @@ import com.gabo.tbdemo.utils.Pathfinder;
 
 public abstract class PlayerUnit extends Unit {
 
-    public HashSet<Action> actions = new HashSet<Action>();
+    public List<Action> actions = new ArrayList<Action>();
 
     public PlayerUnit(float x, float y) {
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
@@ -268,7 +269,14 @@ public abstract class PlayerUnit extends Unit {
             case IDLE:
                 float distance = unitCell.dst(worldX, worldY);
                 if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
+
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
+
+                    // limit the path to a maximum of MOVEMENT_RADIUS cells
+                    int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
+                    if (path.size() > maxSteps) {
+                        path = path.subList(0, maxSteps);
+                    }
 
                     // toggle disable the move button &&
                     // focus unit to update the UI

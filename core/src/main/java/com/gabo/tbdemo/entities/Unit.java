@@ -14,7 +14,8 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.particles.CriticParticle;
-import com.gabo.tbdemo.particles.DustParticle;
+import com.gabo.tbdemo.particles.HitParticle;
+import com.gabo.tbdemo.particles.MissParticle;
 import com.gabo.tbdemo.particles.ParticleActor;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.AnimatedSprite;
@@ -50,18 +51,17 @@ public abstract class Unit extends Actor implements PhaseListener {
         float x = getX() + Core.CELL_WIDTH / 2;
         float y = getY() + Core.CELL_HEIGHT / 2;
 
-        if (dice > 10) {
+        if (dice == 20) {
             damage *= 2;
             particle = new CriticParticle().emit(x, y);
             getStage().addActor(particle);
-            Gdx.app.log("receiveDamage", "Critic");
         } else if (dice == 1) {
             damage = 0;
-            Gdx.app.log("receiveDamage", "Miss");
-        } else {
-            particle = new DustParticle().emit(x, y);
+            particle = new MissParticle().emit(x, y);
             getStage().addActor(particle);
-            Gdx.app.log("receiveDamage", "Hit");
+        } else {
+            particle = new HitParticle().emit(x, y);
+            getStage().addActor(particle);
         }
         hp -= damage;
         if (hp <= 0) {

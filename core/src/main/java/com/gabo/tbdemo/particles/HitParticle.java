@@ -1,7 +1,7 @@
 package com.gabo.tbdemo.particles;
 
-public class DustParticle extends ParticleActor {
-    public DustParticle() {
+public class HitParticle extends ParticleActor {
+    public HitParticle() {
         super("particles/dust.p");
     }
 }
