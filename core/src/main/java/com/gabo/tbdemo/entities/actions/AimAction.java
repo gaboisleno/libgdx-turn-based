@@ -5,7 +5,7 @@ import com.gabo.tbdemo.entities.Unit;
 public class AimAction extends BaseAction {
 
     public AimAction(Unit unit) {
-        super("Aim", unit);
+        super("Attack", unit);
     }
 
     @Override

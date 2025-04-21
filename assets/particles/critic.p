@@ -279,5 +279,5 @@ behind: false
 premultipliedAlpha: false
 spriteMode: single
 - Image Paths -
-part.png
+line.png
 
