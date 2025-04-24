@@ -1,5 +1,6 @@
 package com.gabo.tbdemo.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.badlogic.gdx.Gdx;
@@ -44,6 +45,13 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     protected SkillAreaType skillAreaType = SkillAreaType.CROSSLINE;
     protected AnimatedSprite animation;
+
+    public Unit(float x, float y) {
+        path = new ArrayList<>();
+        shapeRenderer = new ShapeRenderer();
+        position = new Vector2(x, y);
+        targetPosition = new Vector2(x, y);
+    }
 
     public void receiveDamage(float damage) {
         int dice = MathUtils.random(1, 20);

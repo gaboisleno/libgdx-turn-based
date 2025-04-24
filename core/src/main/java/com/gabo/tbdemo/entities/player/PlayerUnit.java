@@ -7,7 +7,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
@@ -33,11 +32,8 @@ public abstract class PlayerUnit extends Unit {
     public List<Action> actions = new ArrayList<Action>();
 
     public PlayerUnit(float x, float y) {
+        super(x, y);
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
-
-        position = new Vector2(x, y);
-        targetPosition = new Vector2(x, y);
-        shapeRenderer = new ShapeRenderer();
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
