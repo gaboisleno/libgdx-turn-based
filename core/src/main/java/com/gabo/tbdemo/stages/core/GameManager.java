@@ -256,4 +256,13 @@ public class GameManager {
             }
         }
     }
+
+    public List<Unit> getPlayerUnits() {
+        Group units = stage.getRoot().findActor(MapBuilder.ALLY_GROUP);
+        List<Unit> unitList = new ArrayList<>();
+        for (Actor u : units.getChildren()) {
+            unitList.add((Unit) u);
+        }
+        return unitList;
+    }
 }

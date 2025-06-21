@@ -1,9 +1,10 @@
 package com.gabo.tbdemo.entities.cpu;
 
+import java.util.List;
+
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
@@ -102,16 +103,47 @@ public class EnemyUnit extends Unit {
         throw new UnsupportedOperationException("Unimplemented method 'move'");
     }
 
+    // doSomething is triggered on player enemy turn
     public void doSomething() {
         Timer.schedule(new Timer.Task() {
             @Override
             public void run() {
+
+                List<Unit> units = gameManager.getPlayerUnits();
+                Unit objetive = null;
+                Vector2 destiny = null;
+                float distMin = Float.MAX_VALUE;
+
+                for (Unit unit : units) {
+                    // First I search the most closet player unit, and check the four adjacent cells
+                    Vector2[] adjacent = new Vector2[] {
+                            new Vector2(unit.getGridPosition().x - 1, unit.getGridPosition().y),
+                            new Vector2(unit.getGridPosition().x + 1, unit.getGridPosition().y),
+                            new Vector2(unit.getGridPosition().x, unit.getGridPosition().y - 1),
+                            new Vector2(unit.getGridPosition().x, unit.getGridPosition().y + 1),
+                    };
+
+                    for (Vector2 adj : adjacent) {
+                        // Check if adjacent cells are occupied, if that happen ignore that cell
+                        float dist = getGridPosition().dst2(adj);
+                        if (dist < distMin) {
+                            // TODO: check that the occupied cell is not me !
+                            if (gameManager.occupiedCells.contains(new Vector2(adj))) {
+                                continue;
+                            }
+                            distMin = dist;
+                            objetive = unit;
+                            destiny = adj;
+                        }
+                    }
+                }
                 path.clear();
-                Vector2 unitCell = getGridPosition();
-                Vector2 foo = new Vector2(
-                        unitCell.x + MathUtils.random(-1, 1),
-                        unitCell.y + MathUtils.random(-1, 1));
-                path = pathfinder.getPath(unitCell.x, unitCell.y, (int) foo.x, (int) foo.y);
+
+                if (objetive != null) {
+                    Vector2 unitCell = getGridPosition();
+                    path = pathfinder.getPath(unitCell.x, unitCell.y, (int) destiny.x, (int) destiny.y);
+                }
+
                 state = UnitStates.WALKING;
             }
         }, 1);
