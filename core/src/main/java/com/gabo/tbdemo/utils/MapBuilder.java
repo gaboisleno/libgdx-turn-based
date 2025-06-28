@@ -11,7 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.gabo.tbdemo.entities.cpu.EnemyUnit;
+import com.gabo.tbdemo.entities.cpu.thief.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.player.archer.Archer;
 import com.gabo.tbdemo.entities.player.knight.Knight;
@@ -51,7 +51,7 @@ public class MapBuilder {
         if (layer != null) {
             layer.getObjects().forEach(object -> {
                 Vector2 pos = getObjectPosition(object);
-                EnemyUnit enemy = new EnemyUnit(pos.x, pos.y);
+                Thief enemy = new Thief(pos.x, pos.y);
                 foes.addActor(enemy);
             });
         }

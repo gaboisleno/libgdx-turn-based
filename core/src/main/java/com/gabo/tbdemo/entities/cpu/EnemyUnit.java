@@ -2,20 +2,22 @@ package com.gabo.tbdemo.entities.cpu;
 
 import java.util.List;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
-import com.gabo.tbdemo.utils.AnimatedSprite;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public class EnemyUnit extends Unit {
-    static final String ATLAS = "atlases/knight.atlas";
+    static final String ATLAS = "atlases/skeleton.atlas";
 
     public EnemyUnit(float x, float y) {
         super(x, y);
@@ -24,8 +26,8 @@ public class EnemyUnit extends Unit {
 
         isEnemy = true;
 
-        animation = new AnimatedSprite(ATLAS);
-        animation.setAnimation("idle");
+        // animation = new AnimatedSprite(ATLAS);
+        // animation.setAnimation("idle");
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
@@ -75,6 +77,9 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        if (path.size() > 0) {
+            drawDestinyCell(batch);
+        }
         super.draw(batch, parentAlpha);
     }
 
@@ -142,6 +147,11 @@ public class EnemyUnit extends Unit {
                 if (objetive != null) {
                     Vector2 unitCell = getGridPosition();
                     path = pathfinder.getPath(unitCell.x, unitCell.y, (int) destiny.x, (int) destiny.y);
+                    // Limit the movement
+                    int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
+                    if (path.size() > maxSteps) {
+                        path = path.subList(0, maxSteps);
+                    }
                 }
 
                 state = UnitStates.WALKING;
@@ -184,4 +194,20 @@ public class EnemyUnit extends Unit {
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
     }
 
+    protected void drawDestinyCell(Batch batch) {
+        batch.end();
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
+        shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(1f, .5f, 0f, .5f); // blue cell
+
+        Vector2 destinyPoint = path.get(path.size() - 1);
+        float x = destinyPoint.x * Core.CELL_WIDTH;
+        float y = destinyPoint.y * Core.CELL_HEIGHT;
+        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+
+        shapeRenderer.end();
+        Gdx.gl.glDisable(GL20.GL_BLEND);
+        batch.begin();
+    }
 }
