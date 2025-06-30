@@ -199,7 +199,7 @@ public class EnemyUnit extends Unit {
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
-        shapeRenderer.setColor(1f, .5f, 0f, .5f); // blue cell
+        shapeRenderer.setColor(.1f, .1f, .1f, .5f);
 
         Vector2 destinyPoint = path.get(path.size() - 1);
         float x = destinyPoint.x * Core.CELL_WIDTH;

@@ -268,18 +268,21 @@ public abstract class PlayerUnit extends Unit {
 
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
 
-                    // limit the path to a maximum of MOVEMENT_RADIUS cells
-                    int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
-                    if (path.size() > maxSteps) {
-                        path = path.subList(0, maxSteps);
+                    if (path.size() > 0) {
+
+                        // limit the path to a maximum of MOVEMENT_RADIUS cells
+                        int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
+                        if (path.size() > maxSteps) {
+                            path = path.subList(0, maxSteps);
+                        }
+
+                        // toggle the move button && focus unit to update the UI
+                        toggleWalkButton(false);
+                        gameManager.setFocusedUnit(this);
+
+                        state = UnitStates.WALKING;
                     }
 
-                    // toggle disable the move button &&
-                    // focus unit to update the UI
-                    toggleWalkButton(false);
-                    gameManager.setFocusedUnit(this);
-
-                    state = UnitStates.WALKING;
                 }
                 break;
 

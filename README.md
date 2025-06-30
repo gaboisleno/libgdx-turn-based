@@ -31,6 +31,14 @@ I'll try to document the most important topics here.
 1. **Enemy Units**
    EUnit should be used as enemy for example, because this will be managed by the CPU and events will be different from the Unit.
 
+- Unit
+  - PlayerUnit
+    - Archer
+    - Knight
+    - Wizard
+  - EnemyUnit
+    - Thief
+
 # Build
 
 ## Platforms
