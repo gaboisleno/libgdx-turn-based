@@ -33,7 +33,7 @@ public class EnemyUnit extends Unit {
         gameManager.addPhaseListener(this);
 
         Vector2 myCell = getGridPosition();
-        gameManager.occupiedCells.add(new Vector2((myCell.x), (myCell.y)));
+        gameManager.occupyCell(new Vector2((myCell.x), (myCell.y)), this);
         shapeRenderer = new ShapeRenderer();
         MAX_HP = 3;
 
@@ -145,7 +145,7 @@ public class EnemyUnit extends Unit {
                         float dist = getGridPosition().dst2(adj);
                         if (dist < distMin) {
                             // TODO: check that the occupied cell is not me !
-                            if (gameManager.occupiedCells.contains(new Vector2(adj))) {
+                            if (gameManager.isCellOccupied(new Vector2(adj))) {
                                 continue;
                             }
                             distMin = dist;
@@ -198,9 +198,9 @@ public class EnemyUnit extends Unit {
         setPosition(newX, newY);
 
         // remove previous occupied position
-        gameManager.occupiedCells.remove(new Vector2(myCell));
+        gameManager.unoccupyCell(new Vector2(myCell));
         // now the actor is occuping this new position
-        gameManager.occupiedCells.add(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)));
+        gameManager.occupyCell(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)), this);
 
         position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords

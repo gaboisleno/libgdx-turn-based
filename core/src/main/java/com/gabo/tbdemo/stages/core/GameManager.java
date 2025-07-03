@@ -1,9 +1,9 @@
 package com.gabo.tbdemo.stages.core;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
@@ -18,7 +18,7 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-    public Set<Vector2> occupiedCells;
+    public Map<Vector2, Actor> occupiedCells;
 
     public Unit currentUnit;
     public List<UnitListener> unitChangelisteners;
@@ -43,7 +43,7 @@ public class GameManager {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
         instance.unitChangelisteners = new ArrayList<>();
-        instance.occupiedCells = new HashSet<>();
+        instance.occupiedCells = new HashMap<>();
         instance.setGameState(GameState.PLAYER_TURN);
     }
 
@@ -264,5 +264,21 @@ public class GameManager {
             unitList.add((Unit) u);
         }
         return unitList;
+    }
+
+    public void occupyCell(Vector2 cell, Actor element) {
+        occupiedCells.put(cell, element);
+    }
+
+    public void unoccupyCell(Vector2 cell) {
+        occupiedCells.remove(cell);
+    }
+
+    public boolean isCellOccupied(Vector2 cell) {
+        return occupiedCells.containsKey(cell);
+    }
+
+    public Actor getElementAtCell(Vector2 cell) {
+        return occupiedCells.get(cell);
     }
 }

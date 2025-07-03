@@ -37,7 +37,7 @@ public abstract class PlayerUnit extends Unit {
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
-        gameManager.occupiedCells.add(new Vector2(getGridPosition()));
+        gameManager.occupyCell(new Vector2(getGridPosition()), this);
 
         pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
 
@@ -136,7 +136,7 @@ public abstract class PlayerUnit extends Unit {
                 int cellX = (int) x / Core.CELL_WIDTH;
                 int cellY = (int) y / Core.CELL_WIDTH;
 
-                if (gameManager.occupiedCells.contains(new Vector2(cellX, cellY))) {
+                if (gameManager.isCellOccupied(new Vector2(cellX, cellY))) {
                     // shapeRenderer.setColor(1f, 0f, 0f, 0.5f); // Red cell
                     continue;
                 }
@@ -251,9 +251,9 @@ public abstract class PlayerUnit extends Unit {
         setPosition(newX, newY);
 
         // remove previous occupied position
-        gameManager.occupiedCells.remove(new Vector2(myCell));
+        gameManager.unoccupyCell(new Vector2(myCell));
         // now the actor is occuping this new position
-        gameManager.occupiedCells.add(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)));
+        gameManager.occupyCell(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)), this);
 
         position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
