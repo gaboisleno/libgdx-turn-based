@@ -44,7 +44,7 @@ public class MapBuilder {
 
         Group foes = new Group();
         foes.setName(ENEMY_GROUP);
-        foes.setTouchable(Touchable.disabled);
+        foes.setTouchable(Touchable.enabled);
 
         // Foes
         layer = getLayer(ENEMY_GROUP);

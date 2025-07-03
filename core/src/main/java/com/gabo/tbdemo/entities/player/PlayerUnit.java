@@ -74,10 +74,12 @@ public abstract class PlayerUnit extends Unit {
         }
     }
 
+    @Override
     public void onFocus() {
         state = UnitStates.IDLE;
     }
 
+    @Override
     public void onBlur() {
         if (state == UnitStates.IDLE) {
             state = UnitStates.WAITING;
@@ -87,6 +89,7 @@ public abstract class PlayerUnit extends Unit {
     public void endTurn() {
         state = UnitStates.WAITING;
         active = false;
+        animation.setPlayMode(PlayMode.NORMAL);
         gameManager.unitTurnEnd();
     }
 
@@ -109,6 +112,8 @@ public abstract class PlayerUnit extends Unit {
     }
 
     protected void drawWalkDistance() {
+        if (alreadyMoved)
+            return;
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
@@ -233,6 +238,7 @@ public abstract class PlayerUnit extends Unit {
             path.remove(0);
             if (path.isEmpty()) { // If the path is empty, we have reached the target cell
                 alreadyMoved = true;
+                toggleWalkButton(false);
                 gameManager.setFocusedUnit(this);
                 state = UnitStates.AIMING;
             }
@@ -253,6 +259,7 @@ public abstract class PlayerUnit extends Unit {
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
     }
 
+    @Override
     public void onClick(float x, float y) {
         Vector2 unitCell = getGridPosition();
         Vector3 worldcoords = new Vector3(x, y, 0);
@@ -264,7 +271,7 @@ public abstract class PlayerUnit extends Unit {
         switch (state) {
             case IDLE:
                 float distance = unitCell.dst(worldX, worldY);
-                if (distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
+                if (!alreadyMoved && distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
 
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
 

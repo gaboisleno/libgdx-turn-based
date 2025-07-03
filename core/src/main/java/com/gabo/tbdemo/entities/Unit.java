@@ -114,6 +114,12 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public abstract void move();
 
+    public abstract void onClick(float x, float y);
+
+    public abstract void onFocus();
+
+    public abstract void onBlur();
+
     public Vector2 getGridPosition() {
         int myX = (int) getX() / Core.CELL_WIDTH;
         int myY = (int) getY() / Core.CELL_WIDTH;

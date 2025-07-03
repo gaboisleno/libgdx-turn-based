@@ -10,6 +10,8 @@ public class MoveAction extends BaseAction {
 
     @Override
     public void execute() {
-        unit.move();
+        if (isEnabled()) {
+            unit.move();
+        }
     }
 }

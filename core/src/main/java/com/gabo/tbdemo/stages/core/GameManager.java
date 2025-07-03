@@ -13,7 +13,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
-import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
@@ -97,51 +96,44 @@ public class GameManager {
     }
 
     public void notifyUnitClick(float x, float y) {
-        if (currentUnit instanceof PlayerUnit) {
-            if (currentUnit != null) {
-                ((PlayerUnit) currentUnit).onClick(x, y);
-            }
+        if (currentUnit != null) {
+            currentUnit.onClick(x, y);
         }
     }
 
-    /**
-     * Sets the focused unit in the game, and notifying the listeners.
-     * 
-     * If the provided unit is a {@link PlayerUnit}, it checks that the current unit
-     * is not in a waiting or idle state before switching focus.
-     * 
-     * If the previous unit was a {@link PlayerUnit}, its
-     * {@code onBlur()} method will be called before assigning the new unit.
-     * 
-     * @param unit The new unit to focus. It can be a {@link PlayerUnit} or an
-     *             {@link EnemyUnit}.
-     *             If it is {@code null}, the current unit will be cleared.
-     */
-    public void setFocusedUnit(Unit unit) {
-        if (unit instanceof PlayerUnit) {
-            if (currentUnit != null
-                    && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
-                notifyUnitListeners(); // Notificar la UI aunque no se cambie la unidad
-                return;
-            }
-
-            if (currentUnit instanceof PlayerUnit) {
-                ((PlayerUnit) currentUnit).onBlur();
-            }
-
-            currentUnit = unit;
-            ((PlayerUnit) currentUnit).onFocus();
-        }
-        if (unit instanceof EnemyUnit) {
-            if (currentUnit instanceof PlayerUnit) {
-                ((PlayerUnit) currentUnit).onBlur();
-            }
-            currentUnit = unit;
-        }
-        if (unit == null) {
-            currentUnit = null;
+    public void setFocusedUnit(Unit newUnit) {
+        // Si la unidad actual está en un estado que no permite el cambio de foco,
+        // simplemente notifica la UI y sale.
+        if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
+            notifyUnitListeners();
+            return;
         }
 
+        // Caso 1: Si la nueva unidad es la misma que la unidad actual (y no es null).
+        // Esto implica que se quiere "desenfocar" la unidad actual.
+        if (newUnit != null && currentUnit == newUnit) {
+            if (currentUnit != null) { // Asegura que currentUnit no sea null antes de llamar a onBlur
+                currentUnit.onBlur();
+            }
+            currentUnit = null; // Establece la unidad actual a null
+        } else {
+            // Caso 2: Si hay una unidad actual diferente a la nueva, desenfócala.
+            if (currentUnit != null) {
+                currentUnit.onBlur();
+            }
+
+            // Caso 3: Si se proporciona una nueva unidad (no null), enfócala.
+            if (newUnit != null) {
+                currentUnit = newUnit;
+                currentUnit.onFocus();
+            } else {
+                // Caso 4: Si la nueva unidad es null, simplemente asegúrate de que currentUnit
+                // también sea null.
+                currentUnit = null;
+            }
+        }
+
+        // Notifica a los listeners después de cualquier cambio.
         notifyUnitListeners();
     }
 
@@ -153,6 +145,14 @@ public class GameManager {
      */
     public void unitTurnEnd() {
         setFocusedUnit(null);
+
+        if (emptyUnits(MapBuilder.ENEMY_GROUP)) {
+            setGameState(GameState.GAME_WIN);
+            return;
+        } else if (emptyUnits(MapBuilder.ALLY_GROUP)) {
+            setGameState(GameState.GAME_LOSE);
+            return;
+        }
 
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {

@@ -38,6 +38,18 @@ public class EnemyUnit extends Unit {
         MAX_HP = 3;
 
         pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
+
+        // addListener(new InputListener() {
+        // @Override
+        // public boolean touchDown(InputEvent event, float x, float y, int pointer, int
+        // button) {
+        // if (active && gameManager.gameState == GameState.PLAYER_TURN) {
+        // gameManager.setFocusedUnit((EnemyUnit) event.getListenerActor());
+        // return true;
+        // }
+        // return false;
+        // }
+        // });
     }
 
     @Override
@@ -94,7 +106,7 @@ public class EnemyUnit extends Unit {
     @Override
     public void attack(Unit target) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'attack'");
+
     }
 
     @Override
@@ -105,7 +117,7 @@ public class EnemyUnit extends Unit {
     @Override
     public void move() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'move'");
+
     }
 
     // doSomething is triggered on player enemy turn
@@ -198,8 +210,8 @@ public class EnemyUnit extends Unit {
         batch.end();
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.begin(ShapeType.Filled);
-        shapeRenderer.setColor(.1f, .1f, .1f, .5f);
+        shapeRenderer.begin(ShapeType.Line);
+        shapeRenderer.setColor(1f, 1f, 1f, 1f);
 
         Vector2 destinyPoint = path.get(path.size() - 1);
         float x = destinyPoint.x * Core.CELL_WIDTH;
@@ -209,5 +221,23 @@ public class EnemyUnit extends Unit {
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
         batch.begin();
+    }
+
+    @Override
+    public void onClick(float x, float y) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void onFocus() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void onBlur() {
+        // TODO Auto-generated method stub
+
     }
 }
