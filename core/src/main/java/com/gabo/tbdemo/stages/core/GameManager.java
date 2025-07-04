@@ -18,7 +18,7 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-    public Map<Vector2, Actor> occupiedCells;
+    private Map<Vector2, Actor> occupiedCells;
 
     public Unit currentUnit;
     public List<UnitListener> unitChangelisteners;
