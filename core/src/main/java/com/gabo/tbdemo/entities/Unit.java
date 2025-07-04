@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -189,5 +190,22 @@ public abstract class Unit extends Actor implements PhaseListener {
          * });
          * }
          */
+    }
+
+    protected void drawDestinyCell(Batch batch) {
+        batch.end();
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
+        shapeRenderer.begin(ShapeType.Line);
+        shapeRenderer.setColor(1f, 1f, 1f, 1f);
+
+        Vector2 destinyPoint = path.get(path.size() - 1);
+        float x = destinyPoint.x * Core.CELL_WIDTH;
+        float y = destinyPoint.y * Core.CELL_HEIGHT;
+        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+
+        shapeRenderer.end();
+        Gdx.gl.glDisable(GL20.GL_BLEND);
+        batch.begin();
     }
 }

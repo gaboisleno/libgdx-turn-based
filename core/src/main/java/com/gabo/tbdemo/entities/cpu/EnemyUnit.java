@@ -2,12 +2,9 @@ package com.gabo.tbdemo.entities.cpu;
 
 import java.util.List;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
@@ -204,23 +201,6 @@ public class EnemyUnit extends Unit {
 
         position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
-    }
-
-    protected void drawDestinyCell(Batch batch) {
-        batch.end();
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.begin(ShapeType.Line);
-        shapeRenderer.setColor(1f, 1f, 1f, 1f);
-
-        Vector2 destinyPoint = path.get(path.size() - 1);
-        float x = destinyPoint.x * Core.CELL_WIDTH;
-        float y = destinyPoint.y * Core.CELL_HEIGHT;
-        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-
-        shapeRenderer.end();
-        Gdx.gl.glDisable(GL20.GL_BLEND);
-        batch.begin();
     }
 
     @Override

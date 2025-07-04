@@ -64,6 +64,9 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        if (path.size() > 0) {
+            drawDestinyCell(batch);
+        }
         super.draw(batch, parentAlpha);
     }
 
