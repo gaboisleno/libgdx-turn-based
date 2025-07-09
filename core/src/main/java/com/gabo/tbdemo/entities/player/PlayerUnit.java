@@ -2,6 +2,7 @@ package com.gabo.tbdemo.entities.player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -53,6 +54,16 @@ public abstract class PlayerUnit extends Unit {
                     return true;
                 }
                 return false;
+            }
+
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                System.out.println("Mouse esta sobre el actor");
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                System.out.println("Mouse salio del actor");
             }
         });
     }
@@ -121,36 +132,13 @@ public abstract class PlayerUnit extends Unit {
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
 
-        float startX = getX();
-        float startY = getY();
+        Set<Vector2> foo = pathfinder.getReacheableCells((int) getGridPosition().x, (int) getGridPosition().y, 2);
 
-        int range = (int) (MOVEMENT_RADIUS / Core.CELL_WIDTH);
-
-        for (int i = -range; i <= range; i++) {
-            for (int j = -range; j <= range; j++) {
-
-                int x = (int) startX + i * Core.CELL_WIDTH;
-                int y = (int) startY + j * Core.CELL_WIDTH;
-
-                float distance = (float) Math.sqrt(Math.pow(x - getX(), 2) + Math.pow(y - getY(), 2));
-
-                shapeRenderer.setColor(0f, 1f, 0f, .5f); // Green cell
-
-                int cellX = (int) x / Core.CELL_WIDTH;
-                int cellY = (int) y / Core.CELL_WIDTH;
-
-                if (gameManager.isCellOccupied(new Vector2(cellX, cellY))) {
-                    // shapeRenderer.setColor(1f, 0f, 0f, 0.5f); // Red cell
-                    continue;
-                }
-
-                if (distance > MOVEMENT_RADIUS) {
-                    continue;
-                }
-
-                shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-            }
-
+        shapeRenderer.setColor(0f, 1f, 0f, .5f); // Green cell
+        for (Vector2 cell : foo) {
+            int cellX = (int) cell.x * Core.CELL_WIDTH;
+            int cellY = (int) cell.y * Core.CELL_WIDTH;
+            shapeRenderer.rect(cellX + 1, cellY + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
         }
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);

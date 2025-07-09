@@ -3,13 +3,20 @@ package com.gabo.tbdemo.utils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Queue;
+import java.util.Set;
 
 import com.badlogic.gdx.math.Vector2;
 import com.gabo.tbdemo.stages.core.GameManager;
 
+/*
+ * algoritmo de Dijkstra 
+*/
 public class Pathfinder {
     GameManager gameManager;
     int maxDistance = 0;
@@ -78,5 +85,28 @@ public class Pathfinder {
 
     private boolean isValidPosition(Vector2 pos) {
         return pos.x >= 0 && pos.y >= 0 && pos.x < maxDistance && pos.y < maxDistance;
+    }
+
+    public Set<Vector2> getReacheableCells(int startX, int startY, int maxRange) {
+        Queue<Node> queue = new LinkedList<>();
+        Set<Vector2> visited = new HashSet<>();
+
+        Vector2 start = new Vector2(startX, startY);
+        queue.add(new Node(start, 0));
+        visited.add(start);
+
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+            if (current.cost >= maxRange)
+                continue;
+
+            for (Vector2 neighbor : getNeighbors(current.position)) {
+                if (!visited.contains(neighbor)) {
+                    visited.add(neighbor);
+                    queue.add(new Node(neighbor, current.cost + 1));
+                }
+            }
+        }
+        return visited;
     }
 }
