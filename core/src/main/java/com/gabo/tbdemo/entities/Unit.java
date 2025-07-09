@@ -37,15 +37,14 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public UnitStates state = UnitStates.WAITING;
     public Vector2 position, targetPosition;
+    public AnimatedSprite animation;
 
     protected Sprite sprite;
     protected GameManager gameManager;
     protected List<Vector2> path;
     protected Pathfinder pathfinder;
     protected ShapeRenderer shapeRenderer;
-
     protected SkillAreaType skillAreaType = SkillAreaType.CROSSLINE;
-    protected AnimatedSprite animation;
 
     public Unit(float x, float y) {
         path = new ArrayList<>();

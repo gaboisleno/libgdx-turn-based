@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -147,9 +148,11 @@ public class GameManager {
         setFocusedUnit(null);
 
         if (emptyUnits(MapBuilder.ENEMY_GROUP)) {
+            makeAllUnitsWait(MapBuilder.ALLY_GROUP);
             setGameState(GameState.GAME_WIN);
             return;
         } else if (emptyUnits(MapBuilder.ALLY_GROUP)) {
+            makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
             setGameState(GameState.GAME_LOSE);
             return;
         }
@@ -210,6 +213,8 @@ public class GameManager {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit) {
                     ((Unit) actor).state = UnitStates.WAITING;
+                    ((Unit) actor).active = false;
+                    ((Unit) actor).animation.setPlayMode(PlayMode.NORMAL);
                 }
             }
         }
