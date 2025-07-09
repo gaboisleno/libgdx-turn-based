@@ -2,6 +2,7 @@ package com.gabo.tbdemo.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -26,7 +27,8 @@ import com.gabo.tbdemo.utils.Pathfinder;
 public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
     protected int ATTACK_RADIUS = 16;
-    protected int MOVEMENT_RADIUS = 32;
+    protected int MOVEMENT_RADIUS = 32; // deprecated use MAX_MOVEMENT_CELLS instead
+    protected int MAX_MOVEMENT_CELLS = 4;
     protected float SPEED = 10f;
     protected int MAX_HP = 3;
     protected boolean isEnemy = false;
@@ -164,11 +166,10 @@ public abstract class Unit extends Actor implements PhaseListener {
     }
 
     protected void drawPathLine(List<Vector2> path) {
-        if (path.size() >= 2) {
+        if (path != null && path.size() >= 2) { // 2 points to draw a line
             shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-            Gdx.gl.glLineWidth(4f);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-            shapeRenderer.setColor(Color.LIME);
+
             for (int i = 0; i < path.size() - 1; i++) {
                 // draw line, multiply by cell width to get pixel position
                 // plus half cell width to get center of cell
@@ -179,20 +180,12 @@ public abstract class Unit extends Actor implements PhaseListener {
                                 (path.get(i + 1).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2));
             }
             shapeRenderer.end();
-            Gdx.gl.glLineWidth(1f);
         }
-        /*
-         * OLD FUNCTIONALITY
-         * if (path != null && !path.isEmpty()) {
-         * path.forEach((Vector2 v) -> {
-         * batch.draw(textureDot, v.x * Core.CELL_WIDTH, v.y * Core.CELL_WIDTH);
-         * });
-         * }
-         */
     }
 
     protected void drawDestinyCell(Batch batch) {
         batch.end();
+        drawPathLine(this.path);
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Line);
@@ -206,5 +199,16 @@ public abstract class Unit extends Actor implements PhaseListener {
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
         batch.begin();
+    }
+
+    /**
+     * @return Set of Vector2 with the reachable cells, excluding the starting cell
+     */
+    public Set<Vector2> getReacheableCells() {
+        int startX = (int) getGridPosition().x;
+        int startY = (int) getGridPosition().y;
+        Set<Vector2> recheableCells = pathfinder.getReacheableCells(startX, startY, MAX_MOVEMENT_CELLS);
+        recheableCells.remove(new Vector2(startX, startY)); // remove the starting cell
+        return recheableCells;
     }
 }

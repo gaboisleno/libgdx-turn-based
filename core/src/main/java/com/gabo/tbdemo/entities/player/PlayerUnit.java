@@ -75,10 +75,10 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        super.draw(batch, parentAlpha);
         if (path.size() > 0) {
             drawDestinyCell(batch);
         }
-        super.draw(batch, parentAlpha);
     }
 
     public void onPhaseChange(String phase) {
@@ -131,14 +131,15 @@ public abstract class PlayerUnit extends Unit {
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(0.5f, 1f, 0f, .5f); // green
 
-        Set<Vector2> foo = pathfinder.getReacheableCells((int) getGridPosition().x, (int) getGridPosition().y, 2);
+        Set<Vector2> recheableCells = getReacheableCells();
 
-        shapeRenderer.setColor(0f, 1f, 0f, .5f); // Green cell
-        for (Vector2 cell : foo) {
+        for (Vector2 cell : recheableCells) {
             int cellX = (int) cell.x * Core.CELL_WIDTH;
             int cellY = (int) cell.y * Core.CELL_WIDTH;
-            shapeRenderer.rect(cellX + 1, cellY + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+            // shapeRenderer.rect(cellX, cellY, Core.CELL_HEIGHT, Core.CELL_WIDTH);
+            shapeRenderer.rect(cellX + 1, cellY + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2); // with gap
         }
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);
@@ -261,17 +262,17 @@ public abstract class PlayerUnit extends Unit {
 
         switch (state) {
             case IDLE:
-                float distance = unitCell.dst(worldX, worldY);
-                if (!alreadyMoved && distance <= MOVEMENT_RADIUS / Core.CELL_WIDTH) {
+                Set<Vector2> recheableCells = getReacheableCells();
+                boolean inRange = recheableCells.contains(new Vector2(worldX, worldY));
 
+                if (!alreadyMoved && inRange) {
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
 
                     if (path.size() > 0) {
 
-                        // limit the path to a maximum of MOVEMENT_RADIUS cells
-                        int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
-                        if (path.size() > maxSteps) {
-                            path = path.subList(0, maxSteps);
+                        // limit the path to a maximum of cells
+                        if (path.size() > MAX_MOVEMENT_CELLS) {
+                            path = path.subList(0, MAX_MOVEMENT_CELLS);
                         }
 
                         // toggle the move button && focus unit to update the UI
@@ -280,7 +281,6 @@ public abstract class PlayerUnit extends Unit {
 
                         state = UnitStates.WALKING;
                     }
-
                 }
                 break;
 

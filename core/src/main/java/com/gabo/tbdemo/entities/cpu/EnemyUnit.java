@@ -157,9 +157,9 @@ public class EnemyUnit extends Unit {
                     Vector2 unitCell = getGridPosition();
                     path = pathfinder.getPath(unitCell.x, unitCell.y, (int) destiny.x, (int) destiny.y);
                     // Limit the movement
-                    int maxSteps = MOVEMENT_RADIUS / Core.CELL_WIDTH;
-                    if (path.size() > maxSteps) {
-                        path = path.subList(0, maxSteps);
+
+                    if (path.size() > MAX_MOVEMENT_CELLS) {
+                        path = path.subList(0, MAX_MOVEMENT_CELLS);
                     }
                 }
 
