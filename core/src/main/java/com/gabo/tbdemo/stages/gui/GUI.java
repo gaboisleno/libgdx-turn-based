@@ -17,18 +17,21 @@ import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
+import com.gabo.tbdemo.screens.GameScreen;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public class GUI extends Stage implements PhaseListener, UnitListener {
     Skin skin;
     GameManager gameManager;
+    GameScreen gameScreen;
 
     Table banner;
     Label textBanner;
 
     Table options;
 
-    public GUI() {
+    public GUI(GameScreen gameScreen) {
+        this.gameScreen = gameScreen;
         setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);
         getCamera().update();
@@ -40,6 +43,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
 
         addBanner();
         addMenu();
+        addSettings();
     }
 
     @Override
@@ -53,6 +57,9 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     }
 
     @Override
+    /*
+     * Show the current phase
+     */
     public void onPhaseChange(String phase) {
         textBanner.setText(phase);
         banner.addAction(Actions.sequence(
@@ -61,6 +68,28 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
                 Actions.fadeOut(0.5f)));
     }
 
+    /*
+     * Add the menu options to return to the main menu
+     */
+    private void addSettings() {
+        Table settings = new Table();
+        settings.setFillParent(true);
+        settings.left().top().pad(20);
+        TextButton btn = new TextButton("Exit", this.skin);
+        settings.add(btn).width(64);
+        addActor(settings);
+        btn.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                gameScreen.goBackMenu();
+                return true;
+            }
+        });
+    }
+
+    /*
+     * Show the actual game turn with a fade in and out animation
+     */
     private void addBanner() {
         banner = new Table();
         banner.setFillParent(true);
@@ -72,11 +101,15 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addActor(banner);
         banner.addAction(Actions.sequence(
                 Actions.fadeIn(0.5f),
-                Actions.delay(1.f),
+                Actions.delay(2.f),
                 Actions.fadeOut(0.5f)));
 
     }
 
+    /*
+     * Add the menu to the bottom of the screen, where the player can select the
+     * actions that the unit can do
+     */
     private void addMenu() {
         options = new Table();
         options.setFillParent(true);
@@ -85,6 +118,9 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addActor(options);
     }
 
+    /*
+     * Clear and update the menu with the actions that the unit can do
+     */
     public void updateMenu(Unit unit) {
         TextButton btn;
         options.clear();
@@ -98,8 +134,8 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         for (Action action : ((PlayerUnit) unit).actions) {
 
             btn = new TextButton(action.getName(), skin);
-            options.add(btn).width(64).height(32).row();
 
+            options.add(btn).width(64).height(32).row();
             btn.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {

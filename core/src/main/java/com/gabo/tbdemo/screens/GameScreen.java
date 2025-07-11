@@ -24,7 +24,7 @@ public class GameScreen implements Screen {
     public void show() {
         GameManager.init();
         stage = new TestStage();
-        gui = new GUI();
+        gui = new GUI(this);
 
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
         inputMultiplexer.addProcessor(gui);
@@ -68,6 +68,10 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
 
+    }
+
+    public void goBackMenu() {
+        core.setScreen(new MainMenuScreen(core));
     }
 
 }
