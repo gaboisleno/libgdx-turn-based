@@ -128,12 +128,13 @@ public abstract class PlayerUnit extends Unit {
     protected void drawWalkDistance() {
         if (alreadyMoved)
             return;
+
+        Set<Vector2> recheableCells = getReacheableCells();
+
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
         shapeRenderer.setColor(0.5f, 1f, 0f, .5f); // green
-
-        Set<Vector2> recheableCells = getReacheableCells();
 
         for (Vector2 cell : recheableCells) {
             int cellX = (int) cell.x * Core.CELL_WIDTH;
@@ -149,7 +150,7 @@ public abstract class PlayerUnit extends Unit {
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Filled);
-        shapeRenderer.setColor(1f, 1f, 0f, .3f);
+        shapeRenderer.setColor(1f, .5f, 0f, .5f);
 
         float startX = getX();
         float startY = getY();

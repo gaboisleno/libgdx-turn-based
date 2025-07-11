@@ -28,7 +28,7 @@ public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
     protected int ATTACK_RADIUS = 16;
     protected int MOVEMENT_RADIUS = 32; // deprecated use MAX_MOVEMENT_CELLS instead
-    protected int MAX_MOVEMENT_CELLS = 4;
+    protected int MAX_MOVEMENT_CELLS = 3;
     protected float SPEED = 10f;
     protected int MAX_HP = 3;
     protected boolean isEnemy = false;
@@ -165,19 +165,22 @@ public abstract class Unit extends Actor implements PhaseListener {
         batch.begin();
     }
 
+    // TODO unused and only for testing
     protected void drawPathLine(List<Vector2> path) {
         if (path != null && path.size() >= 2) { // 2 points to draw a line
             shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-            shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            shapeRenderer.setColor(Color.WHITE);
 
             for (int i = 0; i < path.size() - 1; i++) {
                 // draw line, multiply by cell width to get pixel position
                 // plus half cell width to get center of cell
-                shapeRenderer.line(
+                shapeRenderer.rectLine(
                         new Vector2((path.get(i).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
                                 (path.get(i).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2),
                         new Vector2((path.get(i + 1).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
-                                (path.get(i + 1).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2));
+                                (path.get(i + 1).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2),
+                        1);
             }
             shapeRenderer.end();
         }
@@ -185,7 +188,7 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     protected void drawDestinyCell(Batch batch) {
         batch.end();
-        drawPathLine(this.path);
+        drawPathLine(path);
         Gdx.gl.glEnable(GL20.GL_BLEND);
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
         shapeRenderer.begin(ShapeType.Line);
