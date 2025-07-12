@@ -1,6 +1,9 @@
 package com.gabo.tbdemo;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Cursor;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.gabo.tbdemo.screens.MainMenuScreen;
 
 /**
@@ -17,6 +20,13 @@ public class Core extends Game {
 
     @Override
     public void create() {
+        setCustomCursor();
         setScreen(new MainMenuScreen(this));
+    }
+
+    private void setCustomCursor() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("ui/pointer.png"));
+        Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
+        Gdx.graphics.setCursor(cursor);
     }
 }
