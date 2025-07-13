@@ -119,10 +119,12 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void attack(Unit target) {
-        state = UnitStates.ATTACK;
-        animation.setAnimation("attack");
-        animation.setPlayMode(PlayMode.NORMAL);
-        target.receiveDamage(1);
+        if (state != UnitStates.ATTACK) {
+            state = UnitStates.ATTACK;
+            animation.setAnimation("attack");
+            animation.setPlayMode(PlayMode.NORMAL);
+            target.receiveDamage(1);
+        }
     }
 
     protected void drawWalkDistance() {
