@@ -1,7 +1,6 @@
 package com.gabo.tbdemo.entities.player.knight;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
@@ -11,7 +10,6 @@ public class Knight extends PlayerUnit {
     public Knight(float x, float y) {
         super(x, y);
         setName("Knight");
-        skillAreaType = SkillAreaType.RADIUS;
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle");

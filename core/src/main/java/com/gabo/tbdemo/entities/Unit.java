@@ -26,7 +26,6 @@ import com.gabo.tbdemo.utils.Pathfinder;
 
 public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
-    protected int ATTACK_RADIUS = 16;
     protected int MAX_MOVEMENT_CELLS = 3;
     protected float SPEED = 10f;
     protected int MAX_HP = 3;
@@ -45,13 +44,15 @@ public abstract class Unit extends Actor implements PhaseListener {
     protected List<Vector2> path;
     protected Pathfinder pathfinder;
     protected ShapeRenderer shapeRenderer;
-    protected SkillAreaType skillAreaType = SkillAreaType.CROSSLINE;
+    protected AttackRange attackRange;
 
     public Unit(float x, float y) {
         path = new ArrayList<>();
         shapeRenderer = new ShapeRenderer();
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
+        attackRange = new AttackRange();
+        attackRange.meleeAttackRange();
     }
 
     public void receiveDamage(float damage) {

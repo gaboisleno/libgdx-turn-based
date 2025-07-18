@@ -12,7 +12,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.gabo.tbdemo.Core;
@@ -25,7 +24,6 @@ import com.gabo.tbdemo.entities.actions.MoveAction;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
-import com.gabo.tbdemo.utils.MapBuilder;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public abstract class PlayerUnit extends Unit {
@@ -58,12 +56,12 @@ public abstract class PlayerUnit extends Unit {
 
             @Override
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-                System.out.println("Mouse esta sobre el actor");
+                // System.out.println("Mouse esta sobre el actor");
             }
 
             @Override
             public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
-                System.out.println("Mouse salio del actor");
+                // System.out.println("Mouse salio del actor");
             }
         });
     }
@@ -157,64 +155,10 @@ public abstract class PlayerUnit extends Unit {
         float startX = getX();
         float startY = getY();
 
-        int range = (int) Math.ceil(ATTACK_RADIUS / Core.CELL_WIDTH);
-
-        switch (skillAreaType) {
-            case RADIUS:
-                for (int i = -range; i <= range; i++) {
-                    for (int j = -range; j <= range; j++) {
-
-                        int x = (int) startX + i * Core.CELL_WIDTH;
-                        int y = (int) startY + j * Core.CELL_WIDTH;
-
-                        float distance = Vector2.dst(startX, startY, x, y);
-
-                        if (x == startX && y == startY) {
-                            // Skip the center cell
-                            continue;
-                        }
-
-                        if (distance > ATTACK_RADIUS) {
-                            continue;
-                        }
-                        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-                    }
-
-                }
-                break;
-
-            case CROSSLINE:
-                for (int i = -range; i <= range; i++) {
-                    int x = (int) startX + i * Core.CELL_WIDTH;
-                    int y = (int) startY;
-                    float distance = Math.abs(x - getX()); // Distancia horizontal
-                    if (x == startX && y == startY) {
-                        // Skip the center cell
-                        continue;
-                    }
-                    if (distance > ATTACK_RADIUS) {
-                        continue;
-                    }
-                    shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-                }
-
-                for (int i = -range; i <= range; i++) {
-                    int x = (int) startX;
-                    int y = (int) startY + i * Core.CELL_WIDTH;
-                    float distance = Math.abs(y - getY()); // Distancia vertical
-                    if (x == startX && y == startY) {
-                        // Skip the center cell
-                        continue;
-                    }
-                    if (distance > ATTACK_RADIUS) {
-                        continue;
-                    }
-                    shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
-                }
-                break;
-
-            default:
-                break;
+        for (Vector2 cell : attackRange.cells) {
+            int cellX = (int) (startX + cell.x * Core.CELL_WIDTH);
+            int cellY = (int) (startY + cell.y * Core.CELL_HEIGHT);
+            shapeRenderer.rect(cellX + 1, cellY + 1, Core.CELL_WIDTH - 2, Core.CELL_HEIGHT - 2);
         }
 
         shapeRenderer.end();
@@ -288,50 +232,20 @@ public abstract class PlayerUnit extends Unit {
                 break;
 
             case AIMING:
-                float unitToClickDistance = unitCell.dst(worldX, worldY);
-                int unitCellsRange = (int) Math.ceil(ATTACK_RADIUS / Core.CELL_WIDTH);
+                Vector2 targetCell = new Vector2(worldX, worldY);
 
-                Group foes = getStage().getRoot().findActor(MapBuilder.ENEMY_GROUP);
-                if (foes == null)
-                    return;
+                for (Vector2 offset : attackRange.cells) {
+                    Vector2 cell = new Vector2(
+                            (int) (unitCell.x + offset.x),
+                            (int) (unitCell.y + offset.y));
 
-                if (unitToClickDistance <= unitCellsRange) {
-                    for (Actor actor : foes.getChildren()) {
-
-                        if (!(actor instanceof EnemyUnit))
-                            continue;
-
-                        int foeX = Math.round(actor.getX() / Core.CELL_WIDTH);
-                        int foeY = Math.round(actor.getY() / Core.CELL_WIDTH);
-
-                        // Check if the enemy unit is within the unit's attack radius
-                        if (unitCell.dst(foeX, foeY) > unitCellsRange)
-                            continue;
-
-                        switch (skillAreaType) {
-                            case RADIUS:
-                                // Check if the enemy unit is in the same cell I clicked
-                                if (foeX == worldX && foeY == worldY) {
-                                    attack((Unit) actor);
-                                }
-                                break;
-
-                            case CROSSLINE:
-                                // Check if the enemy unit is in the same cell I clicked
-                                if (foeX == worldX && foeY == worldY) {
-                                    // Check if the unit is aligned vertically or horizontally with the enemy unit
-                                    if ((foeX == unitCell.x || foeY == unitCell.y)) {
-                                        attack((Unit) actor);
-                                    }
-                                }
-                                break;
-
-                            default:
-                                break;
+                    if (cell.epsilonEquals(targetCell, 0.1f)) {
+                        Actor foe = gameManager.getElementAtCell(cell);
+                        if (foe != null && foe instanceof EnemyUnit) {
+                            attack((Unit) foe);
                         }
                     }
                 }
-                break;
 
             default:
                 break;

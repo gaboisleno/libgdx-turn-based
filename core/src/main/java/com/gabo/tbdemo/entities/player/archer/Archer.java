@@ -1,7 +1,6 @@
 package com.gabo.tbdemo.entities.player.archer;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.gabo.tbdemo.entities.SkillAreaType;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
@@ -11,13 +10,12 @@ public class Archer extends PlayerUnit {
     public Archer(float x, float y) {
         super(x, y);
         setName("Archer");
-        skillAreaType = SkillAreaType.CROSSLINE;
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle");
 
         // Replace Base Stats
-        ATTACK_RADIUS = 32;
+        attackRange.crossAttackRange();
         MAX_MOVEMENT_CELLS = 2;
         MAX_HP = 2;
         hp = MAX_HP;
