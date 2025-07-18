@@ -8,10 +8,10 @@ lowMax: 500.0
 min: 16
 max: 16
 - Emission - 
-lowMin: 40.0
-lowMax: 40.0
-highMin: 40.0
-highMax: 40.0
+lowMin: 16.0
+lowMax: 16.0
+highMin: 16.0
+highMax: 16.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -64,11 +64,11 @@ highMin: 2.0
 highMax: 16.0
 relative: false
 scalingCount: 2
-scaling0: 0.7118644
-scaling1: 1.0
+scaling0: 1.0
+scaling1: 0.0
 timelineCount: 2
 timeline0: 0.0
-timeline1: 1.0
+timeline1: 0.5972222
 - Y Scale - 
 active: false
 - Velocity - 
@@ -83,7 +83,7 @@ scaling0: 1.0
 scaling1: 0.0
 timelineCount: 2
 timeline0: 0.0
-timeline1: 0.5069436
+timeline1: 0.40277734
 - Angle - 
 active: true
 lowMin: 0.0

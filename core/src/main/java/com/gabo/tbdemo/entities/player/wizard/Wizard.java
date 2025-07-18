@@ -17,6 +17,7 @@ public class Wizard extends PlayerUnit {
 
         // Replace Base Stats
         ATTACK_RADIUS = 32;
+        MAX_MOVEMENT_CELLS = 1;
         skillAreaType = SkillAreaType.RADIUS;
         MAX_HP = 1;
         hp = MAX_HP;

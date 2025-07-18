@@ -40,7 +40,7 @@ public abstract class PlayerUnit extends Unit {
         gameManager.addPhaseListener(this);
         gameManager.occupyCell(new Vector2(getGridPosition()), this);
 
-        pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
+        pathfinder = new Pathfinder();
 
         actions.add(new AimAction(this));
         actions.add(new MoveAction(this));

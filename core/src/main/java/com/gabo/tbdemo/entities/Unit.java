@@ -27,7 +27,6 @@ import com.gabo.tbdemo.utils.Pathfinder;
 public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
     protected int ATTACK_RADIUS = 16;
-    protected int MOVEMENT_RADIUS = 32; // deprecated use MAX_MOVEMENT_CELLS instead
     protected int MAX_MOVEMENT_CELLS = 3;
     protected float SPEED = 10f;
     protected int MAX_HP = 3;

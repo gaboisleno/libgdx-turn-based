@@ -198,15 +198,17 @@ scaling0: 1.0
 timelineCount: 1
 timeline0: 0.0
 - X Scale - 
-lowMin: 0.0
-lowMax: 0.0
+lowMin: 2.0
+lowMax: 16.0
 highMin: 4.0
 highMax: 16.0
 relative: false
-scalingCount: 1
+scalingCount: 2
 scaling0: 1.0
-timelineCount: 1
+scaling1: 0.0
+timelineCount: 2
 timeline0: 0.0
+timeline1: 0.49305555
 - Y Scale - 
 active: false
 - Velocity - 

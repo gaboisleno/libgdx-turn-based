@@ -84,7 +84,7 @@ public class Pathfinder {
     }
 
     private boolean isValidPosition(Vector2 pos) {
-        return pos.x >= 0 && pos.y >= 0 && pos.x < maxDistance && pos.y < maxDistance;
+        return pos.x >= 0 && pos.y >= 0;
     }
 
     public Set<Vector2> getReacheableCells(int startX, int startY, int maxRange) {

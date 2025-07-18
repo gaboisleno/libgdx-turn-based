@@ -34,7 +34,7 @@ public class EnemyUnit extends Unit {
         shapeRenderer = new ShapeRenderer();
         MAX_HP = 3;
 
-        pathfinder = new Pathfinder().setMaxDistance(MOVEMENT_RADIUS);
+        pathfinder = new Pathfinder();
 
         // addListener(new InputListener() {
         // @Override

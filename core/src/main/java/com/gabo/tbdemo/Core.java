@@ -20,7 +20,7 @@ public class Core extends Game {
 
     @Override
     public void create() {
-        setCustomCursor();
+        // setCustomCursor();
         setScreen(new MainMenuScreen(this));
     }
 
