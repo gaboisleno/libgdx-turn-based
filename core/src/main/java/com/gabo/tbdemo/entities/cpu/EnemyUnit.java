@@ -21,8 +21,6 @@ public class EnemyUnit extends Unit {
         setName("Enemy");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
 
-        isEnemy = true;
-
         // animation = new AnimatedSprite(ATLAS);
         // animation.setAnimation("idle");
 

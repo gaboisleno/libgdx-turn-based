@@ -28,7 +28,6 @@ public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
     protected int MAX_MOVEMENT_CELLS = 3;
     protected float SPEED = 10f;
-    protected boolean isEnemy = false;
 
     public int MAX_HP = 3;
     public int hp = MAX_HP;
@@ -104,8 +103,6 @@ public abstract class Unit extends Actor implements PhaseListener {
         } else {
             animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
         }
-
-        // drawLives(batch, isEnemy);
     }
 
     public abstract void endTurn();
