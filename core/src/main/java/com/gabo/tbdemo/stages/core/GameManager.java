@@ -271,6 +271,22 @@ public class GameManager {
         return unitList;
     }
 
+    public List<Unit> getEnemyUnits() {
+        Group units = stage.getRoot().findActor(MapBuilder.ENEMY_GROUP);
+        List<Unit> unitList = new ArrayList<>();
+        for (Actor u : units.getChildren()) {
+            unitList.add((Unit) u);
+        }
+        return unitList;
+    }
+
+    public List<Unit> getAllUnits() {
+        List<Unit> unitList = new ArrayList<>();
+        unitList.addAll(getPlayerUnits());
+        unitList.addAll(getEnemyUnits());
+        return unitList;
+    }
+
     public void occupyCell(Vector2 cell, Actor element) {
         occupiedCells.put(cell, element);
     }

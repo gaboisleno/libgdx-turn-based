@@ -16,6 +16,7 @@ import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.player.archer.Archer;
 import com.gabo.tbdemo.entities.player.knight.Knight;
 import com.gabo.tbdemo.entities.player.wizard.Wizard;
+import com.gabo.tbdemo.entities.ui.LifeBars;
 import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {
@@ -106,6 +107,9 @@ public class MapBuilder {
         // Cursor always on top
         Cursor cursor = new Cursor();
         stage.addActor(cursor);
+
+        // add ui
+        stage.addActor(new LifeBars());
     }
 
     public MapLayer getLayer(String layerName) {

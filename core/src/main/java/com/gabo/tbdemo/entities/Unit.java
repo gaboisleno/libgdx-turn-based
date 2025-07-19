@@ -28,9 +28,9 @@ public abstract class Unit extends Actor implements PhaseListener {
     // Unit Base Stats
     protected int MAX_MOVEMENT_CELLS = 3;
     protected float SPEED = 10f;
-    protected int MAX_HP = 3;
     protected boolean isEnemy = false;
 
+    public int MAX_HP = 3;
     public int hp = MAX_HP;
     public boolean active = true;
     public boolean alreadyMoved = false;
@@ -105,7 +105,7 @@ public abstract class Unit extends Actor implements PhaseListener {
             animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
         }
 
-        drawLives(batch, isEnemy);
+        // drawLives(batch, isEnemy);
     }
 
     public abstract void endTurn();
@@ -136,33 +136,6 @@ public abstract class Unit extends Actor implements PhaseListener {
         } catch (Exception e) {
             Gdx.app.log(getName(), "Error disposing unit");
         }
-    }
-
-    protected void drawLives(Batch batch, boolean isEnemy) {
-        batch.end();
-        shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.begin(ShapeType.Filled);
-        shapeRenderer.setColor(Color.RED);
-
-        float unitCenterX = getX() + getWidth() / 2;
-        float unitTopY = getY() + getHeight() + 2;
-        float startX = unitCenterX - ((MAX_HP - 1) * 2);
-
-        Color c1 = isEnemy ? Color.RED : Color.GREEN;
-        Color c2 = isEnemy ? Color.BROWN : Color.FOREST;
-
-        for (int i = 0; i < MAX_HP; i++) {
-
-            if (hp > i) {
-                shapeRenderer.setColor(c1);
-            } else {
-                shapeRenderer.setColor(c2);
-            }
-            shapeRenderer.rect(startX + (i * 4), unitTopY, 2, 2);
-        }
-
-        shapeRenderer.end();
-        batch.begin();
     }
 
     // TODO unused and only for testing
