@@ -11,6 +11,11 @@ import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 
+/*
+ * This class is used to draw the life bars or life points of all the units
+ * It's centralized here to always draw on top of everything else
+*/
+
 public class LifeBars extends Actor {
     private GameManager gameManager;
     private ShapeRenderer shapeRenderer;

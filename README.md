@@ -23,8 +23,11 @@ I'll try to document the most important topics here.
 
 # Units
 
+Unit aims to be the base class for all the others player units.
+A list of Vector2 positions representing the unit's attack range. Ideal for implementing various attack patterns.
+
 1. **Player Units**
-   Unit aims to be the base class for all the others player units. A Hero or Warrior or Wizard should extend from Unit.
+   A Hero or Warrior or Wizard should extend from Unit.
    A unit has a list of actions.
    Actions uses the command pattern to trigger different methods.
 
@@ -38,6 +41,23 @@ I'll try to document the most important topics here.
     - Wizard
   - EnemyUnit
     - Thief
+
+# Game Architecture
+
+In the stage, the tree of objects would be like this:
+
+- Game Screen
+  - Gui Stage (menu,buttons,etc)
+  - World Stage
+    - Enemy Group
+      - Thief
+    - Player Group
+      - Knight
+      - Archer
+      - Wizard
+    - Cursor
+    - Life bars (in game ui)
+  - Game Manager Singleton
 
 # Build
 

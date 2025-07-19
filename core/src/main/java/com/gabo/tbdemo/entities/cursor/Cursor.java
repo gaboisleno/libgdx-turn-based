@@ -10,6 +10,10 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
+/*
+ * This class is used to show a blinking cursor on the selected or focused unit
+ * Usually is a small square that follows the selected unit
+*/
 public class Cursor extends Actor implements UnitListener {
     static final String ATLAS = "sprites/cursor/atlas/cursor.atlas";
 
@@ -36,13 +40,18 @@ public class Cursor extends Actor implements UnitListener {
         if (getStage() == null)
             return;
 
+        setVisible(unit != null);
+
         if (unit != null) {
-            setPosition(unit.getX(), unit.getY());
-            setVisible(true);
-        } else {
-            setVisible(false);
+            float newX = unit.getX() - Core.CELL_WIDTH / 2;
+            float newY = unit.getY() - Core.CELL_HEIGHT / 2;
+            if (getX() != newX || getY() != newY) {
+                setPosition(newX, newY);
+            }
         }
+
         animatedSprite.update(delta, getX(), getY());
+        toFront();
     }
 
     @Override

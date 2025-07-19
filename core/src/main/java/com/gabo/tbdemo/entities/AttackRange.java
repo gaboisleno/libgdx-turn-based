@@ -5,11 +5,14 @@ import java.util.List;
 
 import com.badlogic.gdx.math.Vector2;
 
+/**
+ * AttackRange is a utility class designed to define and generate various
+ * attack range patterns within a grid-based system.
+ * 
+ * 19 July 2025
+ */
 public class AttackRange {
     public List<Vector2> cells; // optional convert to "boolean grid" for performance boolean[][]
-
-    public AttackRange() {
-    }
 
     /*
      * Attack Melee:
@@ -57,5 +60,28 @@ public class AttackRange {
                 }
             }
         }
+    }
+
+    /*
+     * Attack Range:
+     * diagonal attack range like an X
+     */
+    public void diagonalAttackRange() {
+        this.cells = new ArrayList<Vector2>();
+        // Diagonal top-right
+        this.cells.add(new Vector2(1, 1));
+        this.cells.add(new Vector2(2, 2));
+
+        // Diagonal down-right
+        this.cells.add(new Vector2(1, -1));
+        this.cells.add(new Vector2(2, -2));
+
+        // Diagonal down-left
+        this.cells.add(new Vector2(-1, -1));
+        this.cells.add(new Vector2(-2, -2));
+
+        // Diagonal top-left
+        this.cells.add(new Vector2(-1, 1));
+        this.cells.add(new Vector2(-2, 2));
     }
 }

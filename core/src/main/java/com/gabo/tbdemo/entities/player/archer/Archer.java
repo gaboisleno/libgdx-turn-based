@@ -15,7 +15,7 @@ public class Archer extends PlayerUnit {
         animation.setAnimation("idle");
 
         // Replace Base Stats
-        attackRange.crossAttackRange();
+        attackRange.diagonalAttackRange();
         MAX_MOVEMENT_CELLS = 2;
         MAX_HP = 2;
         hp = MAX_HP;

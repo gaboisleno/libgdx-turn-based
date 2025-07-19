@@ -9,6 +9,9 @@ import com.gabo.tbdemo.screens.MainMenuScreen;
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all
  * platforms.
+ * 
+ * @author gabriel isleño isleno.gabriel@gmail.com
+ * @date 2025 july 19
  */
 public class Core extends Game {
 
@@ -20,11 +23,11 @@ public class Core extends Game {
 
     @Override
     public void create() {
-        // setCustomCursor();
+        // setCustomPointer();
         setScreen(new MainMenuScreen(this));
     }
 
-    private void setCustomCursor() {
+    private void setCustomPointer() {
         Pixmap pixmap = new Pixmap(Gdx.files.internal("ui/pointer.png"));
         Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
         Gdx.graphics.setCursor(cursor);
