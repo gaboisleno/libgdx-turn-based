@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Set;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -95,6 +94,9 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     @Override
     public void draw(Batch batch, float parentAlpha) {
+        if (path.size() > 0) {
+            drawDestinyCell(batch);
+        }
         super.draw(batch, parentAlpha);
         animation.draw(batch);
 
@@ -103,6 +105,7 @@ public abstract class Unit extends Actor implements PhaseListener {
         } else {
             animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
         }
+
     }
 
     public abstract void endTurn();
@@ -135,39 +138,44 @@ public abstract class Unit extends Actor implements PhaseListener {
         }
     }
 
-    // TODO unused and only for testing
     protected void drawPathLine(List<Vector2> path) {
-        if (path != null && path.size() >= 2) { // 2 points to draw a line
+        if (path != null && path.size() >= 2) {
             shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-            shapeRenderer.setColor(Color.WHITE);
+            shapeRenderer.setColor(0.8f, 0f, 0.2f, .4f);
 
             for (int i = 0; i < path.size() - 1; i++) {
-                // draw line, multiply by cell width to get pixel position
-                // plus half cell width to get center of cell
-                shapeRenderer.rectLine(
-                        new Vector2((path.get(i).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
-                                (path.get(i).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2),
-                        new Vector2((path.get(i + 1).x * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2,
-                                (path.get(i + 1).y * Core.CELL_WIDTH) + Core.CELL_WIDTH / 2),
-                        1);
+                Vector2 from = path.get(i);
+                Vector2 to = path.get(i + 1);
+
+                float fromX = from.x * Core.CELL_WIDTH + Core.CELL_WIDTH / 2;
+                float fromY = from.y * Core.CELL_HEIGHT + Core.CELL_HEIGHT / 2;
+                float toX = to.x * Core.CELL_WIDTH + Core.CELL_WIDTH / 2;
+                float toY = to.y * Core.CELL_HEIGHT + Core.CELL_HEIGHT / 2;
+
+                shapeRenderer.rectLine(fromX, fromY, toX, toY, 2f);
             }
+
             shapeRenderer.end();
         }
     }
 
     protected void drawDestinyCell(Batch batch) {
         batch.end();
-        drawPathLine(path);
         Gdx.gl.glEnable(GL20.GL_BLEND);
+
+        drawPathLine(path);
+
         shapeRenderer.setProjectionMatrix(getStage().getCamera().combined);
-        shapeRenderer.begin(ShapeType.Line);
-        shapeRenderer.setColor(1f, 1f, 1f, 1f);
+        shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(0.8f, 0f, 0.2f, 1f);
 
         Vector2 destinyPoint = path.get(path.size() - 1);
         float x = destinyPoint.x * Core.CELL_WIDTH;
         float y = destinyPoint.y * Core.CELL_HEIGHT;
-        shapeRenderer.rect(x + 1, y + 1, Core.CELL_WIDTH - 2, Core.CELL_WIDTH - 2);
+
+        shapeRenderer.rectLine(x + 4, y + 4, x + Core.CELL_WIDTH - 4, y + Core.CELL_HEIGHT - 4, 3);
+        shapeRenderer.rectLine(x + Core.CELL_WIDTH - 4, y + 4, x + 4, y + Core.CELL_HEIGHT - 4, 3);
 
         shapeRenderer.end();
         Gdx.gl.glDisable(GL20.GL_BLEND);

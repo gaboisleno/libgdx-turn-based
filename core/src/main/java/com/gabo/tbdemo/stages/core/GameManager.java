@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
@@ -301,5 +302,28 @@ public class GameManager {
 
     public Actor getElementAtCell(Vector2 cell) {
         return occupiedCells.get(cell);
+    }
+
+    public void focusNextUnit() {
+        if (gameState != GameState.PLAYER_TURN)
+            return;
+
+        // List<Unit> units = getPlayerUnits(); // Get all or filter by active ??
+
+        List<Unit> units = getPlayerUnits().stream()
+                .filter(u -> u.active)
+                .collect(Collectors.toList());
+
+        if (units.isEmpty())
+            return;
+
+        if (currentUnit == null) {
+            setFocusedUnit(units.get(0));
+            return;
+        }
+
+        int currentIndex = units.indexOf(currentUnit);
+        int nextIndex = (currentIndex + 1) % units.size(); // bucle circular
+        setFocusedUnit(units.get(nextIndex));
     }
 }

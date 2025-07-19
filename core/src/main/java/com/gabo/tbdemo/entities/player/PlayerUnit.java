@@ -74,9 +74,6 @@ public abstract class PlayerUnit extends Unit {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         super.draw(batch, parentAlpha);
-        if (path.size() > 0) {
-            drawDestinyCell(batch);
-        }
     }
 
     public void onPhaseChange(String phase) {
@@ -88,7 +85,8 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void onFocus() {
-        state = UnitStates.IDLE;
+        if (active)
+            state = UnitStates.IDLE;
     }
 
     @Override

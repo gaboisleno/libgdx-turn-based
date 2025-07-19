@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.stages.gui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -44,6 +45,16 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addBanner();
         addMenu();
         addSettings();
+
+    }
+
+    @Override
+    public boolean keyDown(int keyCode) {
+        if (keyCode == Keys.TAB) {
+            gameManager.focusNextUnit();
+            return true;
+        }
+        return super.keyDown(keyCode);
     }
 
     @Override
