@@ -6,10 +6,12 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
@@ -45,6 +47,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addBanner();
         addMenu();
         addSettings();
+        showCompleted();
 
     }
 
@@ -166,6 +169,34 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     @Override
     public void onUnitChange(Unit unit) {
         updateMenu(unit);
+    }
+
+    public void showCompleted() {
+        Label label = new Label("Simulation Completed.", skin);
+        label.setWrap(true);
+        label.setAlignment(Align.center); // opcional: centrar el texto
+
+        Label labeltwo = new Label("Click to dismiss.", skin);
+        labeltwo.setWrap(true);
+        labeltwo.setAlignment(Align.center); // opcional: centrar el texto
+
+        Dialog dialog = new Dialog("Dialog title", skin);
+
+        // Asegurarte de que el label se expanda y se ajuste correctamente
+        dialog.getContentTable().add(label).width(350).pad(20).expand().fill().row();
+        dialog.getContentTable().add(labeltwo).width(350).pad(20).expand().fill().row();
+        // Omití setSize y dejá que pack calcule el tamaño real
+        dialog.pack();
+
+        // Mostrar el diálogo centrado en el Stage
+        dialog.show(this);
+        dialog.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                dialog.remove();
+                return true;
+            }
+        });
     }
 
 }

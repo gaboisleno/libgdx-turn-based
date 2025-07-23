@@ -104,37 +104,26 @@ public class GameManager {
     }
 
     public void setFocusedUnit(Unit newUnit) {
-        // Si la unidad actual está en un estado que no permite el cambio de foco,
-        // simplemente notifica la UI y sale.
-        if (currentUnit != null && !(currentUnit.state == UnitStates.WAITING || currentUnit.state == UnitStates.IDLE)) {
+        // Avoid change
+        if (!canSelectUnit()) {
             notifyUnitListeners();
             return;
         }
 
-        // Caso 1: Si la nueva unidad es la misma que la unidad actual (y no es null).
-        // Esto implica que se quiere "desenfocar" la unidad actual.
-        if (newUnit != null && currentUnit == newUnit) {
-            if (currentUnit != null) { // Asegura que currentUnit no sea null antes de llamar a onBlur
-                currentUnit.onBlur();
-            }
-            currentUnit = null; // Establece la unidad actual a null
-        } else {
-            // Caso 2: Si hay una unidad actual diferente a la nueva, desenfócala.
-            if (currentUnit != null) {
-                currentUnit.onBlur();
-            }
-
-            // Caso 3: Si se proporciona una nueva unidad (no null), enfócala.
-            if (newUnit != null) {
-                currentUnit = newUnit;
-                currentUnit.onFocus();
-            } else {
-                // Caso 4: Si la nueva unidad es null, simplemente asegúrate de que currentUnit
-                // también sea null.
-                currentUnit = null;
-            }
+        // Caso 2: Si hay una unidad actual diferente a la nueva, desenfócala.
+        if (currentUnit != null) {
+            currentUnit.onBlur();
         }
 
+        // Caso 3: Si se proporciona una nueva unidad (no null), enfócala.
+        if (newUnit != null) {
+            currentUnit = newUnit;
+            currentUnit.onFocus();
+        } else {
+            // Caso 4: Si la nueva unidad es null, simplemente asegúrate de que currentUnit
+            // también sea null.
+            currentUnit = null;
+        }
         // Notifica a los listeners después de cualquier cambio.
         notifyUnitListeners();
     }
@@ -307,9 +296,7 @@ public class GameManager {
     public void focusNextUnit() {
         if (gameState != GameState.PLAYER_TURN)
             return;
-
         // List<Unit> units = getPlayerUnits(); // Get all or filter by active ??
-
         List<Unit> units = getPlayerUnits().stream()
                 .filter(u -> u.active)
                 .collect(Collectors.toList());
@@ -325,5 +312,11 @@ public class GameManager {
         int currentIndex = units.indexOf(currentUnit);
         int nextIndex = (currentIndex + 1) % units.size(); // bucle circular
         setFocusedUnit(units.get(nextIndex));
+    }
+
+    public boolean canSelectUnit() {
+        return currentUnit == null ||
+                currentUnit.state == UnitStates.WAITING ||
+                currentUnit.state == UnitStates.IDLE;
     }
 }

@@ -47,6 +47,8 @@ public abstract class PlayerUnit extends Unit {
         addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                // todo gamemanager should block the click if the unit is already moving
+
                 if (active && gameManager.gameState == GameState.PLAYER_TURN) {
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
                     return true;
