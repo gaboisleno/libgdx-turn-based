@@ -51,6 +51,13 @@ public abstract class Unit extends Actor implements PhaseListener {
         targetPosition = new Vector2(x, y);
         attackRange = new AttackRange();
         attackRange.meleeAttackRange();
+
+        gameManager = GameManager.getInstance();
+        gameManager.addPhaseListener(this);
+        gameManager.cellManager.occupyCell(
+                new Vector2((x / Core.CELL_WIDTH), (y / Core.CELL_HEIGHT)),
+                this);
+
     }
 
     public void receiveDamage(float damage) {

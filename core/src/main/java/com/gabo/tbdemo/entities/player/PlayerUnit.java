@@ -33,11 +33,6 @@ public abstract class PlayerUnit extends Unit {
     public PlayerUnit(float x, float y) {
         super(x, y);
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
-
-        gameManager = GameManager.getInstance();
-        gameManager.addPhaseListener(this);
-        gameManager.cellManager.occupyCell(new Vector2(getGridPosition()), this);
-
         pathfinder = new Pathfinder();
 
         actions.add(new AimAction(this));

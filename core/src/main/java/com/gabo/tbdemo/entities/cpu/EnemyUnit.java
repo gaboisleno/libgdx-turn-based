@@ -21,14 +21,6 @@ public class EnemyUnit extends Unit {
         setName("Enemy");
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
 
-        // animation = new AnimatedSprite(ATLAS);
-        // animation.setAnimation("idle");
-
-        gameManager = GameManager.getInstance();
-        gameManager.addPhaseListener(this);
-
-        Vector2 myCell = getGridPosition();
-        gameManager.cellManager.occupyCell(new Vector2((myCell.x), (myCell.y)), this);
         shapeRenderer = new ShapeRenderer();
         MAX_HP = 3;
 
