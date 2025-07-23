@@ -1,13 +1,10 @@
 package com.gabo.tbdemo.stages.core;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -19,15 +16,10 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-    private Map<Vector2, Actor> occupiedCells; // TODO: move this to a classs that handles the map cells
-
+    public CellManager cellManager;
     public Unit currentUnit;
-    public List<UnitListener> unitChangelisteners;
-
-    private static GameManager instance;
-    private Stage stage;
-
     public GameState gameState;
+    public List<UnitListener> unitChangelisteners;
     public List<PhaseListener> listeners;
 
     public static enum GameState {
@@ -37,12 +29,15 @@ public class GameManager {
         GAME_LOSE
     }
 
+    private static GameManager instance;
+    private Stage stage;
+
     // Initializes the GameManager singleton.
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
         instance.unitChangelisteners = new ArrayList<>();
-        instance.occupiedCells = new HashMap<>();
+        instance.cellManager = new CellManager();
         instance.setGameState(GameState.PLAYER_TURN);
     }
 
@@ -268,22 +263,6 @@ public class GameManager {
         unitList.addAll(getPlayerUnits());
         unitList.addAll(getEnemyUnits());
         return unitList;
-    }
-
-    public void occupyCell(Vector2 cell, Actor element) {
-        occupiedCells.put(cell, element);
-    }
-
-    public void unoccupyCell(Vector2 cell) {
-        occupiedCells.remove(cell);
-    }
-
-    public boolean isCellOccupied(Vector2 cell) {
-        return occupiedCells.containsKey(cell);
-    }
-
-    public Actor getElementAtCell(Vector2 cell) {
-        return occupiedCells.get(cell);
     }
 
     public boolean canSelectUnit() {

@@ -12,6 +12,9 @@ public class Wall extends Actor {
 
         int cellX = (int) x / Core.CELL_WIDTH;
         int cellY = (int) y / Core.CELL_WIDTH;
-        GameManager.getInstance().occupyCell(new Vector2(cellX, cellY), this);
+
+        GameManager
+                .getInstance().cellManager
+                .occupyCell(new Vector2(cellX, cellY), this);
     }
 }

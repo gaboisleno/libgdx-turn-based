@@ -36,7 +36,7 @@ public abstract class PlayerUnit extends Unit {
 
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
-        gameManager.occupyCell(new Vector2(getGridPosition()), this);
+        gameManager.cellManager.occupyCell(new Vector2(getGridPosition()), this);
 
         pathfinder = new Pathfinder();
 
@@ -190,9 +190,9 @@ public abstract class PlayerUnit extends Unit {
         setPosition(newX, newY);
 
         // remove previous occupied position
-        gameManager.unoccupyCell(new Vector2(myCell));
+        gameManager.cellManager.unoccupyCell(new Vector2(myCell));
         // now the actor is occuping this new position
-        gameManager.occupyCell(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)), this);
+        gameManager.cellManager.occupyCell(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)), this);
 
         position.set(myCell.x * Core.CELL_WIDTH, myCell.y * Core.CELL_WIDTH); // grid to coords
         targetPosition.set(targetCell.x * Core.CELL_WIDTH, targetCell.y * Core.CELL_WIDTH); // grid to coords
@@ -240,7 +240,7 @@ public abstract class PlayerUnit extends Unit {
                             (int) (unitCell.y + offset.y));
 
                     if (cell.epsilonEquals(targetCell, 0.1f)) {
-                        Actor foe = gameManager.getElementAtCell(cell);
+                        Actor foe = gameManager.cellManager.getElementAtCell(cell);
                         if (foe != null && foe instanceof EnemyUnit) {
                             attack((Unit) foe);
                         }

@@ -132,7 +132,7 @@ public abstract class Unit extends Actor implements PhaseListener {
         if (shapeRenderer != null)
             shapeRenderer.dispose();
         try {
-            gameManager.unoccupyCell(getGridPosition());
+            gameManager.cellManager.unoccupyCell(getGridPosition());
         } catch (Exception e) {
             Gdx.app.log(getName(), "Error disposing unit");
         }

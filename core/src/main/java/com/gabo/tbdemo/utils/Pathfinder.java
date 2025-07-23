@@ -76,7 +76,7 @@ public class Pathfinder {
         int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
         for (int[] dir : directions) {
             Vector2 neighbor = new Vector2(position.x + dir[0], position.y + dir[1]);
-            if (isValidPosition(neighbor) && !gameManager.isCellOccupied(neighbor)) {
+            if (isValidPosition(neighbor) && !gameManager.cellManager.isCellOccupied(neighbor)) {
                 neighbors.add(neighbor);
             }
         }
