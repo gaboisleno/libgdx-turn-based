@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -20,7 +19,7 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-    private Map<Vector2, Actor> occupiedCells;
+    private Map<Vector2, Actor> occupiedCells; // TODO: move this to a classs that handles the map cells
 
     public Unit currentUnit;
     public List<UnitListener> unitChangelisteners;
@@ -38,9 +37,7 @@ public class GameManager {
         GAME_LOSE
     }
 
-    /**
-     * Initializes the GameManager singleton.
-     */
+    // Initializes the GameManager singleton.
     public static void init() {
         instance = new GameManager();
         instance.listeners = new ArrayList<>();
@@ -63,7 +60,7 @@ public class GameManager {
         }
 
         if (newState == GameState.ENEMY_TURN && emptyUnits(MapBuilder.ENEMY_GROUP)) {
-            Gdx.app.log("", "Enemy group is empty");
+            // Enemy group is empty
             unitTurnEnd();
         }
 
@@ -104,27 +101,23 @@ public class GameManager {
     }
 
     public void setFocusedUnit(Unit newUnit) {
-        // Avoid change
+        // Avoid change if current unit is doing something
         if (!canSelectUnit()) {
             notifyUnitListeners();
             return;
         }
 
-        // Caso 2: Si hay una unidad actual diferente a la nueva, desenfócala.
         if (currentUnit != null) {
             currentUnit.onBlur();
         }
 
-        // Caso 3: Si se proporciona una nueva unidad (no null), enfócala.
         if (newUnit != null) {
             currentUnit = newUnit;
             currentUnit.onFocus();
         } else {
-            // Caso 4: Si la nueva unidad es null, simplemente asegúrate de que currentUnit
-            // también sea null.
             currentUnit = null;
         }
-        // Notifica a los listeners después de cualquier cambio.
+        // Always notify listeners
         notifyUnitListeners();
     }
 
@@ -293,6 +286,12 @@ public class GameManager {
         return occupiedCells.get(cell);
     }
 
+    public boolean canSelectUnit() {
+        return currentUnit == null ||
+                currentUnit.state == UnitStates.WAITING ||
+                currentUnit.state == UnitStates.IDLE;
+    }
+
     public void focusNextUnit() {
         if (gameState != GameState.PLAYER_TURN)
             return;
@@ -310,13 +309,7 @@ public class GameManager {
         }
 
         int currentIndex = units.indexOf(currentUnit);
-        int nextIndex = (currentIndex + 1) % units.size(); // bucle circular
+        int nextIndex = (currentIndex + 1) % units.size(); // circular index
         setFocusedUnit(units.get(nextIndex));
-    }
-
-    public boolean canSelectUnit() {
-        return currentUnit == null ||
-                currentUnit.state == UnitStates.WAITING ||
-                currentUnit.state == UnitStates.IDLE;
     }
 }

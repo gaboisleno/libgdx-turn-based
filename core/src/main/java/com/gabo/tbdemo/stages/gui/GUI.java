@@ -47,8 +47,6 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addBanner();
         addMenu();
         addSettings();
-        showCompleted();
-
     }
 
     @Override
@@ -172,15 +170,15 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     }
 
     public void showCompleted() {
-        Label label = new Label("Simulation Completed.", skin);
+        Label label = new Label("Demo level", skin);
         label.setWrap(true);
         label.setAlignment(Align.center); // opcional: centrar el texto
 
-        Label labeltwo = new Label("Click to dismiss.", skin);
+        Label labeltwo = new Label("Click to close.", skin);
         labeltwo.setWrap(true);
         labeltwo.setAlignment(Align.center); // opcional: centrar el texto
 
-        Dialog dialog = new Dialog("Dialog title", skin);
+        Dialog dialog = new Dialog("Important", skin);
 
         // Asegurarte de que el label se expanda y se ajuste correctamente
         dialog.getContentTable().add(label).width(350).pad(20).expand().fill().row();
