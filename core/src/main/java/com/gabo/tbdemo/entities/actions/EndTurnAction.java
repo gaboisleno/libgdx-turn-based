@@ -10,9 +10,13 @@ public class EndTurnAction extends BaseAction {
 
     @Override
     public void execute() {
-        if (isEnabled()) {
-            unit.endTurn();
+        if (!isEnabled()) {
+            return;
         }
+        if (!canExecuteAction()) {
+            return;
+        }
+        unit.endTurn();
     }
 
 }

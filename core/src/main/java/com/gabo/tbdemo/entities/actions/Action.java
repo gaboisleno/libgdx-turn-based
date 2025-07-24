@@ -10,4 +10,6 @@ public interface Action {
 
     public void setEnabled(boolean enabled);
 
+    public boolean canExecuteAction();
+
 }

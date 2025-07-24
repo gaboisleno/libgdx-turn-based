@@ -257,6 +257,7 @@ public abstract class PlayerUnit extends Unit {
         for (Action action : actions) {
             if (action instanceof MoveAction) {
                 action.setEnabled(isEnabled);
+                gameManager.notifyUnitListeners(); // TODO this force ui to update, im not sure if its okay this here
             }
         }
     }

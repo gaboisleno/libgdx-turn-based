@@ -10,7 +10,12 @@ public class PushAction extends BaseAction {
 
     @Override
     public void execute() {
-
+        if (!isEnabled()) {
+            return;
+        }
+        if (!canExecuteAction()) {
+            return;
+        }
     }
 
 }

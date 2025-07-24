@@ -1,6 +1,7 @@
 package com.gabo.tbdemo.entities.actions;
 
 import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.UnitStates;
 
 public class BaseAction implements Action {
     private final String name;
@@ -18,7 +19,7 @@ public class BaseAction implements Action {
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("Not supported yet.");
+
     }
 
     @Override
@@ -29,5 +30,10 @@ public class BaseAction implements Action {
     @Override
     public boolean isEnabled() {
         return enabled;
+    }
+
+    @Override
+    public boolean canExecuteAction() {
+        return unit.state == UnitStates.IDLE || unit.state == UnitStates.SELECTED || unit.state == UnitStates.AIMING;
     }
 }

@@ -10,8 +10,12 @@ public class AimAction extends BaseAction {
 
     @Override
     public void execute() {
-        if (isEnabled()) {
-            unit.aim();
+        if (!isEnabled()) {
+            return;
         }
+        if (!canExecuteAction()) {
+            return;
+        }
+        unit.aim();
     }
 }
