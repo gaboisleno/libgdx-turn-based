@@ -30,10 +30,9 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public int MAX_HP = 3;
     public int hp = MAX_HP;
-    public boolean active = true;
     public boolean alreadyMoved = false;
 
-    public UnitStates state = UnitStates.WAITING;
+    public UnitStates state = UnitStates.IDLE;
     public Vector2 position, targetPosition;
     public AnimatedSprite animation;
 
@@ -107,10 +106,10 @@ public abstract class Unit extends Actor implements PhaseListener {
         super.draw(batch, parentAlpha);
         animation.draw(batch);
 
-        if (active) {
-            animation.sprite.setColor(1f, 1f, 1f, 1f);
-        } else {
+        if (state == UnitStates.DISABLED) {
             animation.sprite.setColor(0.5f, 0.5f, 0.5f, 1f);
+        } else {
+            animation.sprite.setColor(1f, 1f, 1f, 1f);
         }
 
     }

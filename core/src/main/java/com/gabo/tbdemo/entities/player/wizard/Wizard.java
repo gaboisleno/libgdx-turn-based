@@ -25,7 +25,7 @@ public class Wizard extends PlayerUnit {
     public void act(float delta) {
         super.act(delta);
         switch (state) {
-            case WALKING:
+            case MOVING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
                     position.lerp(targetPosition, SPEED * delta);
                 } else {
@@ -33,7 +33,7 @@ public class Wizard extends PlayerUnit {
                 }
                 break;
 
-            case ATTACK:
+            case ATTACKING:
                 endTurn();
                 break;
 
@@ -56,12 +56,6 @@ public class Wizard extends PlayerUnit {
                 batch.end();
                 drawAttackDistance();
                 batch.begin();
-                break;
-
-            case WALKING:
-                break;
-
-            case ATTACK:
                 break;
 
             default:

@@ -96,17 +96,24 @@ public class GameManager {
     }
 
     public void setFocusedUnit(Unit newUnit) {
-        // Avoid change if current unit is doing something
-        if (!canSelectUnit()) {
-            notifyUnitListeners();
+        if (isCurrentUnitBusy()) {
             return;
         }
-
+        if (currentUnit == newUnit) {
+            if (currentUnit.state == UnitStates.SELECTED) {
+                currentUnit.onBlur();
+                currentUnit = null;
+                notifyUnitListeners();
+                return;
+            }
+        }
         if (currentUnit != null) {
             currentUnit.onBlur();
         }
-
         if (newUnit != null) {
+            if (newUnit.state == UnitStates.DISABLED) {
+                return;
+            }
             currentUnit = newUnit;
             currentUnit.onFocus();
         } else {
@@ -172,7 +179,8 @@ public class GameManager {
                 return true;
 
             for (Actor actor : units.getChildren()) {
-                if (actor instanceof Unit && ((Unit) actor).active) {
+                // check if some actor has not finished yet
+                if (actor instanceof Unit && ((Unit) actor).state != UnitStates.DISABLED) {
                     return false;
                 }
             }
@@ -190,8 +198,7 @@ public class GameManager {
         if (units != null) {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit) {
-                    ((Unit) actor).state = UnitStates.WAITING;
-                    ((Unit) actor).active = false;
+                    ((Unit) actor).state = UnitStates.DISABLED;
                     ((Unit) actor).animation.setPlayMode(PlayMode.NORMAL);
                 }
             }
@@ -208,7 +215,7 @@ public class GameManager {
         if (units != null) {
             for (Actor actor : units.getChildren()) {
                 if (actor instanceof Unit) {
-                    ((Unit) actor).active = true;
+                    ((Unit) actor).state = UnitStates.IDLE;
                 }
             }
         }
@@ -232,7 +239,7 @@ public class GameManager {
         Group units = stage.getRoot().findActor(MapBuilder.ENEMY_GROUP);
         for (Actor enemy : units.getChildren()) {
             EnemyUnit unit = (EnemyUnit) enemy;
-            if (unit.active) {
+            if (unit.state == UnitStates.IDLE) {
                 setFocusedUnit(unit);
                 unit.doSomething();
                 return;
@@ -265,10 +272,11 @@ public class GameManager {
         return unitList;
     }
 
-    public boolean canSelectUnit() {
-        return currentUnit == null ||
-                currentUnit.state == UnitStates.WAITING ||
-                currentUnit.state == UnitStates.IDLE;
+    public boolean isCurrentUnitBusy() {
+        return currentUnit != null
+                && (currentUnit.state == UnitStates.MOVING ||
+                        currentUnit.state == UnitStates.ATTACKING ||
+                        currentUnit.state == UnitStates.AIMING);
     }
 
     public void focusNextUnit() {
@@ -276,7 +284,7 @@ public class GameManager {
             return;
         // List<Unit> units = getPlayerUnits(); // Get all or filter by active ??
         List<Unit> units = getPlayerUnits().stream()
-                .filter(u -> u.active)
+                .filter(u -> u.state != UnitStates.DISABLED)
                 .collect(Collectors.toList());
 
         if (units.isEmpty())

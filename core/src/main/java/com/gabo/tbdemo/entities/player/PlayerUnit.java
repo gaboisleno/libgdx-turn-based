@@ -43,8 +43,7 @@ public abstract class PlayerUnit extends Unit {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 // todo gamemanager should block the click if the unit is already moving
-
-                if (active && gameManager.gameState == GameState.PLAYER_TURN) {
+                if (gameManager.gameState == GameState.PLAYER_TURN) {
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
                     return true;
                 }
@@ -53,12 +52,16 @@ public abstract class PlayerUnit extends Unit {
 
             @Override
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-                // System.out.println("Mouse esta sobre el actor");
+                if (state == UnitStates.IDLE) {
+                    state = UnitStates.HOVERED;
+                }
             }
 
             @Override
             public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
-                // System.out.println("Mouse salio del actor");
+                if (state == UnitStates.HOVERED) {
+                    state = UnitStates.IDLE;
+                }
             }
         });
     }
@@ -82,27 +85,27 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void onFocus() {
-        if (active)
-            state = UnitStates.IDLE;
+        if (state == UnitStates.IDLE || state == UnitStates.HOVERED) {
+            state = UnitStates.SELECTED;
+        }
     }
 
     @Override
     public void onBlur() {
-        if (state == UnitStates.IDLE) {
-            state = UnitStates.WAITING;
+        if (state == UnitStates.SELECTED) {
+            state = UnitStates.IDLE;
         }
     }
 
     public void endTurn() {
-        state = UnitStates.WAITING;
-        active = false;
+        state = UnitStates.DISABLED;
         animation.setPlayMode(PlayMode.NORMAL);
         gameManager.unitTurnEnd();
     }
 
     @Override
     public void move() {
-        state = UnitStates.IDLE;
+        state = UnitStates.SELECTED;
     }
 
     @Override
@@ -112,8 +115,8 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void attack(Unit target) {
-        if (state != UnitStates.ATTACK) {
-            state = UnitStates.ATTACK;
+        if (state == UnitStates.AIMING) {
+            state = UnitStates.ATTACKING;
             animation.setAnimation("attack");
             animation.setPlayMode(PlayMode.NORMAL);
             target.receiveDamage(1);
@@ -162,7 +165,7 @@ public abstract class PlayerUnit extends Unit {
 
     protected void moveTo() {
         if (path.isEmpty()) {
-            state = UnitStates.WAITING;
+            state = UnitStates.SELECTED;
             return;
         }
         Vector2 targetCell = path.get(0);
@@ -203,7 +206,7 @@ public abstract class PlayerUnit extends Unit {
         int worldY = (int) worldcoords.y / Core.CELL_WIDTH;
 
         switch (state) {
-            case IDLE:
+            case SELECTED:
                 Set<Vector2> recheableCells = getReacheableCells();
                 boolean inRange = recheableCells.contains(new Vector2(worldX, worldY));
 
@@ -211,7 +214,6 @@ public abstract class PlayerUnit extends Unit {
                     path = pathfinder.getPath(unitCell.x, unitCell.y, worldX, worldY);
 
                     if (path.size() > 0) {
-
                         // limit the path to a maximum of cells
                         if (path.size() > MAX_MOVEMENT_CELLS) {
                             path = path.subList(0, MAX_MOVEMENT_CELLS);
@@ -219,9 +221,7 @@ public abstract class PlayerUnit extends Unit {
 
                         // toggle the move button && focus unit to update the UI
                         toggleWalkButton(false);
-                        gameManager.setFocusedUnit(this);
-
-                        state = UnitStates.WALKING;
+                        state = UnitStates.MOVING;
                     }
                 }
                 break;
@@ -262,7 +262,7 @@ public abstract class PlayerUnit extends Unit {
     }
 
     private void enableAllActions() {
-        active = true;
+        state = UnitStates.IDLE;
         alreadyMoved = false;
         animation.setAnimation("idle");
         animation.setPlayMode(PlayMode.LOOP);

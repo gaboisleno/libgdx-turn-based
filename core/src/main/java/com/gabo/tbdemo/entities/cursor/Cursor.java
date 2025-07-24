@@ -58,7 +58,7 @@ public class Cursor extends Actor implements UnitListener {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         super.draw(batch, parentAlpha);
-        if (unit.state == UnitStates.AIMING || unit.state == UnitStates.ATTACK) {
+        if (unit.state == UnitStates.AIMING) {
             return;
         }
         animatedSprite.draw(batch);

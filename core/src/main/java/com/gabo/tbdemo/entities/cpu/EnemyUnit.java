@@ -25,28 +25,15 @@ public class EnemyUnit extends Unit {
         MAX_HP = 3;
 
         pathfinder = new Pathfinder();
-
-        // addListener(new InputListener() {
-        // @Override
-        // public boolean touchDown(InputEvent event, float x, float y, int pointer, int
-        // button) {
-        // if (active && gameManager.gameState == GameState.PLAYER_TURN) {
-        // gameManager.setFocusedUnit((EnemyUnit) event.getListenerActor());
-        // return true;
-        // }
-        // return false;
-        // }
-        // });
     }
 
     @Override
     public void onPhaseChange(String phase) {
         if (phase.equals(GameManager.GameState.ENEMY_TURN.toString())) {
-            active = true; // Refresh the unit to act again
+            state = UnitStates.IDLE;
             animation.setPlayMode(PlayMode.LOOP);
-
         } else {
-            active = false;
+            state = UnitStates.DISABLED;
         }
     }
 
@@ -54,7 +41,7 @@ public class EnemyUnit extends Unit {
     public void act(float delta) {
         super.act(delta);
         switch (state) {
-            case WALKING:
+            case MOVING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
                     position.lerp(targetPosition, SPEED * delta);
                 } else {
@@ -62,11 +49,8 @@ public class EnemyUnit extends Unit {
                 }
                 break;
 
-            case ATTACK:
+            case ATTACKING:
                 // endTurn();
-                break;
-
-            case WAITING:
                 break;
 
             default:
@@ -81,8 +65,7 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void endTurn() {
-        active = false;
-        state = UnitStates.WAITING;
+        state = UnitStates.DISABLED;
         animation.setPlayMode(PlayMode.NORMAL);
         gameManager.unitTurnEnd();
     }
@@ -150,7 +133,7 @@ public class EnemyUnit extends Unit {
                     }
                 }
 
-                state = UnitStates.WALKING;
+                state = UnitStates.MOVING;
             }
         }, 1);
 
@@ -159,7 +142,7 @@ public class EnemyUnit extends Unit {
     protected void moveTo() {
         if (path.isEmpty()) {
             // this should be replaced by a logic that checks if the unit can attack
-            state = UnitStates.WAITING;
+            // state = UnitStates.IDLE;
             endTurn();
             return;
         }

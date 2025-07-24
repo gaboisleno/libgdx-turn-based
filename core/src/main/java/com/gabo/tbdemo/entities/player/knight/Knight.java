@@ -19,7 +19,7 @@ public class Knight extends PlayerUnit {
     public void act(float delta) {
         super.act(delta);
         switch (state) {
-            case WALKING:
+            case MOVING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
                     position.lerp(targetPosition, SPEED * delta);
                 } else {
@@ -27,7 +27,7 @@ public class Knight extends PlayerUnit {
                 }
                 break;
 
-            case ATTACK:
+            case ATTACKING:
                 endTurn();
                 break;
 
@@ -41,12 +41,12 @@ public class Knight extends PlayerUnit {
         super.draw(batch, parentAlpha);
         switch (state) {
             case IDLE:
+                break;
+
+            case SELECTED:
                 batch.end();
                 drawWalkDistance();
                 batch.begin();
-                break;
-
-            case WALKING:
                 break;
 
             case AIMING:
