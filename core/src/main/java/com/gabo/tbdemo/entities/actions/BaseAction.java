@@ -3,7 +3,7 @@ package com.gabo.tbdemo.entities.actions;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 
-public class BaseAction implements Action {
+public abstract class BaseAction implements Action {
     private final String name;
     protected final Unit unit;
     protected boolean enabled = true;
@@ -18,9 +18,7 @@ public class BaseAction implements Action {
     }
 
     @Override
-    public void execute() {
-
-    }
+    public abstract void execute();
 
     @Override
     public void setEnabled(boolean enabled) {
