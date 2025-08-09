@@ -43,7 +43,7 @@ public abstract class BaseAction implements Action {
 
     public void cancel() {
         GameManager.getInstance().clearPendingAction();
-        unit.state = UnitStates.IDLE;
+        unit.state = UnitStates.SELECTED;
         setNormalPointer();
     }
 
