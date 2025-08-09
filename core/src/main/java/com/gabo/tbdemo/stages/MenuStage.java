@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -25,6 +26,7 @@ public class MenuStage extends Stage {
 
         skin = new Skin(Gdx.files.internal("ui/uiskin.json"));
         buildMenu();
+        addCredits();
     }
 
     private void buildMenu() {
@@ -62,4 +64,14 @@ public class MenuStage extends Stage {
         });
     }
 
+    public void addCredits() {
+        Table table = new Table();
+        table.setFillParent(true);
+        table.bottom().padBottom(5);
+
+        Label label = new Label("twitter @Gaboisleno - 2025", this.skin);
+        table.add(label);
+
+        addActor(table);
+    }
 }
