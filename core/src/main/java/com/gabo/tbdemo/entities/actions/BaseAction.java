@@ -1,7 +1,11 @@
 package com.gabo.tbdemo.entities.actions;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Cursor;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.stages.core.GameManager;
 
 public abstract class BaseAction implements Action {
     private final String name;
@@ -13,16 +17,9 @@ public abstract class BaseAction implements Action {
         this.unit = unit;
     }
 
+    @Override
     public String getName() {
         return name;
-    }
-
-    @Override
-    public abstract void execute();
-
-    @Override
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
     }
 
     @Override
@@ -30,8 +27,35 @@ public abstract class BaseAction implements Action {
         return enabled;
     }
 
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
     @Override
-    public boolean canExecuteAction() {
-        return unit.state == UnitStates.IDLE || unit.state == UnitStates.SELECTED || unit.state == UnitStates.AIMING;
+    public boolean requiresTarget() {
+        return false;
+    }
+
+    @Override
+    public boolean onTargetSelected(Object target) {
+        return true;
+    }
+
+    public void cancel() {
+        GameManager.getInstance().clearPendingAction();
+        unit.state = UnitStates.IDLE;
+        setNormalPointer();
+    }
+
+    public void setHealPointer() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("ui/heal_pointer.png"));
+        Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
+        Gdx.graphics.setCursor(cursor);
+    }
+
+    public void setNormalPointer() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("ui/pointer.png"));
+        Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
+        Gdx.graphics.setCursor(cursor);
     }
 }

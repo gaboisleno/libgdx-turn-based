@@ -175,14 +175,11 @@ public class EnemyUnit extends Unit {
 
     @Override
     public void onClick(float x, float y) {
-        // TODO Auto-generated method stub
-
     }
 
     @Override
     public void onFocus() {
         // TODO Auto-generated method stub
-
     }
 
     @Override

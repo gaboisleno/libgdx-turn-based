@@ -1,24 +1,20 @@
-package com.gabo.tbdemo.entities.player.wizard;
+package com.gabo.tbdemo.entities.player;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.entities.actions.AimAction;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
-public class Wizard extends PlayerUnit {
-    static final String ATLAS = "atlases/wizard.atlas";
+public class Knight extends PlayerUnit {
+    static final String ATLAS = "atlases/knight.atlas";
 
-    public Wizard(float x, float y) {
+    public Knight(float x, float y) {
         super(x, y);
-        setName("Wizard");
+        setName("Knight");
+
+        actions.add(0, new AimAction(this));
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle");
-
-        // Replace Base Stats //
-        attackRange.circleAttackRange(2);
-        MAX_MOVEMENT_CELLS = 1;
-        MAX_HP = 1;
-        hp = MAX_HP;
     }
 
     @Override
@@ -33,10 +29,6 @@ public class Wizard extends PlayerUnit {
                 }
                 break;
 
-            case ATTACKING:
-                endTurn();
-                break;
-
             default:
                 break;
         }
@@ -47,6 +39,9 @@ public class Wizard extends PlayerUnit {
         super.draw(batch, parentAlpha);
         switch (state) {
             case IDLE:
+                break;
+
+            case SELECTED:
                 batch.end();
                 drawWalkDistance();
                 batch.begin();

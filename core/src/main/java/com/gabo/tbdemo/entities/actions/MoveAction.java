@@ -9,13 +9,16 @@ public class MoveAction extends BaseAction {
     }
 
     @Override
-    public void execute() {
+    public boolean requiresTarget() {
+        return false;
+    }
+
+    @Override
+    public boolean start() {
         if (!isEnabled()) {
-            return;
-        }
-        if (!canExecuteAction()) {
-            return;
+            return false;
         }
         unit.move();
+        return true;
     }
 }

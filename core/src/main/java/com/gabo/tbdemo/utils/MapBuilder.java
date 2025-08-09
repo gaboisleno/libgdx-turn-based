@@ -11,12 +11,12 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.gabo.tbdemo.entities.cpu.thief.Thief;
+import com.gabo.tbdemo.entities.cpu.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
-import com.gabo.tbdemo.entities.player.archer.Archer;
-import com.gabo.tbdemo.entities.player.knight.Knight;
-import com.gabo.tbdemo.entities.player.wizard.Wizard;
-import com.gabo.tbdemo.entities.ui.LifeBars;
+import com.gabo.tbdemo.entities.hud.LifeBars;
+import com.gabo.tbdemo.entities.player.Archer;
+import com.gabo.tbdemo.entities.player.Knight;
+import com.gabo.tbdemo.entities.player.Wizard;
 import com.gabo.tbdemo.entities.wall.Wall;
 
 public class MapBuilder {

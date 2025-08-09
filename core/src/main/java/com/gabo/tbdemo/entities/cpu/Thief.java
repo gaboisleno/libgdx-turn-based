@@ -1,6 +1,5 @@
-package com.gabo.tbdemo.entities.cpu.thief;
+package com.gabo.tbdemo.entities.cpu;
 
-import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Thief extends EnemyUnit {

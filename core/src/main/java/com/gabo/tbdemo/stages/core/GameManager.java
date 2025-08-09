@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.entities.actions.Action;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.interfaces.UnitListener;
@@ -21,6 +22,7 @@ public class GameManager {
     public GameState gameState;
     public List<UnitListener> unitChangelisteners;
     public List<PhaseListener> listeners;
+    private Action pendingAction;
 
     public static enum GameState {
         PLAYER_TURN,
@@ -96,7 +98,13 @@ public class GameManager {
     }
 
     public void setFocusedUnit(Unit newUnit) {
+        if (hasPendingAction())
+            return;
+
         if (isCurrentUnitBusy()) {
+            return;
+        }
+        if (currentUnit != null && currentUnit.isActing) {
             return;
         }
         if (currentUnit == newUnit) {
@@ -298,5 +306,21 @@ public class GameManager {
         int currentIndex = units.indexOf(currentUnit);
         int nextIndex = (currentIndex + 1) % units.size(); // circular index
         setFocusedUnit(units.get(nextIndex));
+    }
+
+    public void setPendingAction(Action action) {
+        this.pendingAction = action;
+    }
+
+    public Action getPendingAction() {
+        return pendingAction;
+    }
+
+    public boolean hasPendingAction() {
+        return pendingAction != null;
+    }
+
+    public void clearPendingAction() {
+        pendingAction = null;
     }
 }

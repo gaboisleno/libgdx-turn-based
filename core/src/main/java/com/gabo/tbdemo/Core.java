@@ -23,7 +23,7 @@ public class Core extends Game {
 
     @Override
     public void create() {
-        // setCustomPointer();
+        setCustomPointer();
         setScreen(new MainMenuScreen(this));
     }
 

@@ -61,6 +61,9 @@ public class Cursor extends Actor implements UnitListener {
         if (unit.state == UnitStates.AIMING) {
             return;
         }
+        if (unit.state == UnitStates.DISABLED) {
+            return;
+        }
         animatedSprite.draw(batch);
     }
 

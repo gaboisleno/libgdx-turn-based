@@ -13,9 +13,13 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
+import com.gabo.tbdemo.entities.actions.Action;
 import com.gabo.tbdemo.interfaces.PhaseListener;
 import com.gabo.tbdemo.particles.CriticParticle;
+import com.gabo.tbdemo.particles.HealParticle;
 import com.gabo.tbdemo.particles.HitParticle;
 import com.gabo.tbdemo.particles.MissParticle;
 import com.gabo.tbdemo.particles.ParticleActor;
@@ -31,17 +35,18 @@ public abstract class Unit extends Actor implements PhaseListener {
     public int MAX_HP = 3;
     public int hp = MAX_HP;
     public boolean alreadyMoved = false;
+    public boolean isActing = false;
 
     public UnitStates state = UnitStates.IDLE;
     public Vector2 position, targetPosition;
     public AnimatedSprite animation;
+    public AttackRange attackRange;
 
     protected Sprite sprite;
     protected GameManager gameManager;
     protected List<Vector2> path;
     protected Pathfinder pathfinder;
     protected ShapeRenderer shapeRenderer;
-    protected AttackRange attackRange;
 
     public Unit(float x, float y) {
         path = new ArrayList<>();
@@ -57,6 +62,13 @@ public abstract class Unit extends Actor implements PhaseListener {
                 new Vector2((x / Core.CELL_WIDTH), (y / Core.CELL_HEIGHT)),
                 this);
 
+        addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                super.clicked(event, x, y);
+                executePendingAction();
+            }
+        });
     }
 
     public void receiveDamage(float damage) {
@@ -82,6 +94,15 @@ public abstract class Unit extends Actor implements PhaseListener {
             dispose();
             remove();
         }
+    }
+
+    public void heal() {
+        this.hp = MAX_HP;
+        ParticleActor particle;
+        float x = getX() + Core.CELL_WIDTH / 2;
+        float y = getY() + Core.CELL_HEIGHT / 2;
+        particle = new HealParticle().emit(x, y);
+        getStage().addActor(particle);
     }
 
     @Override
@@ -123,6 +144,15 @@ public abstract class Unit extends Actor implements PhaseListener {
     public abstract void move();
 
     public abstract void onClick(float x, float y);
+
+    public boolean executePendingAction() {
+        if (GameManager.getInstance().hasPendingAction()) {
+            Action pending = GameManager.getInstance().getPendingAction();
+            pending.onTargetSelected(this);
+            return true;
+        }
+        return false;
+    }
 
     public abstract void onFocus();
 
@@ -197,5 +227,9 @@ public abstract class Unit extends Actor implements PhaseListener {
         Set<Vector2> recheableCells = pathfinder.getReacheableCells(startX, startY, MAX_MOVEMENT_CELLS);
         recheableCells.remove(new Vector2(startX, startY)); // remove the starting cell
         return recheableCells;
+    }
+
+    public boolean isBusy() {
+        return state == UnitStates.MOVING;
     }
 }

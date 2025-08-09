@@ -13,15 +13,13 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.actions.Action;
-import com.gabo.tbdemo.entities.actions.AimAction;
 import com.gabo.tbdemo.entities.actions.EndTurnAction;
 import com.gabo.tbdemo.entities.actions.MoveAction;
-import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -35,20 +33,18 @@ public abstract class PlayerUnit extends Unit {
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
         pathfinder = new Pathfinder();
 
-        actions.add(new AimAction(this));
         actions.add(new MoveAction(this));
         actions.add(new EndTurnAction(this));
 
-        addListener(new InputListener() {
-            @Override
-            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                // todo gamemanager should block the click if the unit is already moving
+        addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                if (gameManager.hasPendingAction())
+                    return;
                 if (gameManager.gameState == GameState.PLAYER_TURN) {
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
-                    return true;
+                    return;
                 }
-                return false;
-            }
+            };
 
             @Override
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
@@ -85,9 +81,6 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void onFocus() {
-        if (state == UnitStates.IDLE || state == UnitStates.HOVERED) {
-            state = UnitStates.SELECTED;
-        }
     }
 
     @Override
@@ -98,9 +91,12 @@ public abstract class PlayerUnit extends Unit {
     }
 
     public void endTurn() {
-        state = UnitStates.DISABLED;
-        animation.setPlayMode(PlayMode.NORMAL);
-        gameManager.unitTurnEnd();
+        if (!isBusy()) {
+            isActing = false;
+            state = UnitStates.DISABLED;
+            animation.setPlayMode(PlayMode.NORMAL);
+            gameManager.unitTurnEnd();
+        }
     }
 
     @Override
@@ -115,12 +111,7 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void attack(Unit target) {
-        if (state == UnitStates.AIMING) {
-            state = UnitStates.ATTACKING;
-            animation.setAnimation("attack");
-            animation.setPlayMode(PlayMode.NORMAL);
-            target.receiveDamage(1);
-        }
+        // TODO remove this function
     }
 
     protected void drawWalkDistance() {
@@ -164,6 +155,7 @@ public abstract class PlayerUnit extends Unit {
     }
 
     protected void moveTo() {
+        isActing = true;
         if (path.isEmpty()) {
             state = UnitStates.SELECTED;
             return;
@@ -175,9 +167,8 @@ public abstract class PlayerUnit extends Unit {
             path.remove(0);
             if (path.isEmpty()) { // If the path is empty, we have reached the target cell
                 alreadyMoved = true;
-                toggleWalkButton(false);
                 gameManager.setFocusedUnit(this);
-                state = UnitStates.AIMING;
+                state = UnitStates.SELECTED;
             }
             return;
         }
@@ -198,6 +189,8 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void onClick(float x, float y) {
+        if (gameManager.hasPendingAction())
+            return;
         Vector2 unitCell = getGridPosition();
         Vector3 worldcoords = new Vector3(x, y, 0);
         getStage().getCamera().unproject(worldcoords);
@@ -225,22 +218,6 @@ public abstract class PlayerUnit extends Unit {
                     }
                 }
                 break;
-
-            case AIMING:
-                Vector2 targetCell = new Vector2(worldX, worldY);
-
-                for (Vector2 offset : attackRange.cells) {
-                    Vector2 cell = new Vector2(
-                            (int) (unitCell.x + offset.x),
-                            (int) (unitCell.y + offset.y));
-
-                    if (cell.epsilonEquals(targetCell, 0.1f)) {
-                        Actor foe = gameManager.cellManager.getElementAtCell(cell);
-                        if (foe != null && foe instanceof EnemyUnit) {
-                            attack((Unit) foe);
-                        }
-                    }
-                }
 
             default:
                 break;

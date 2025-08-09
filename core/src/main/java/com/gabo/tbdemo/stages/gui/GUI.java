@@ -11,11 +11,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.actions.Action;
+import com.gabo.tbdemo.entities.actions.BaseAction;
 import com.gabo.tbdemo.entities.cpu.EnemyUnit;
 import com.gabo.tbdemo.entities.player.PlayerUnit;
 import com.gabo.tbdemo.interfaces.PhaseListener;
@@ -32,6 +34,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     Label textBanner;
 
     Table options;
+    Table cancel;
 
     public GUI(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
@@ -47,6 +50,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addBanner();
         addMenu();
         addSettings();
+        addCancel();
     }
 
     @Override
@@ -65,6 +69,11 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
 
     @Override
     public void draw() {
+        if (gameManager != null) {
+            options.setVisible(!gameManager.hasPendingAction());
+            cancel.setVisible(gameManager.hasPendingAction());
+        }
+
         super.draw();
     }
 
@@ -148,11 +157,13 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
             btn = new TextButton(action.getName(), skin);
 
             options.add(btn).width(64).height(32).row();
-            btn.addListener(new InputListener() {
+            btn.addListener(new ClickListener() {
                 @Override
-                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                    action.execute();
-                    return true;
+                public void clicked(InputEvent event, float x, float y) {
+                    super.clicked(event, x, y);
+                    if (action.start() && action.requiresTarget()) {
+                        gameManager.setPendingAction(action);
+                    }
                 }
             });
 
@@ -197,4 +208,23 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         });
     }
 
+    public void addCancel() {
+        cancel = new Table();
+        cancel.setFillParent(true);
+        cancel.left().bottom().pad(20);
+
+        TextButton btn = new TextButton("Cancel", this.skin);
+        cancel.add(btn).width(64).height(32).row();
+
+        addActor(cancel);
+        btn.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                super.clicked(event, x, y);
+                if (gameManager.getPendingAction() != null) {
+                    ((BaseAction) gameManager.getPendingAction()).cancel();
+                }
+            }
+        });
+    }
 }

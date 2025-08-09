@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities.ui;
+package com.gabo.tbdemo.entities.hud;
 
 import java.util.List;
 
@@ -45,19 +45,19 @@ public class LifeBars extends Actor {
         shapeRenderer.begin(ShapeType.Filled);
 
         List<Unit> units = gameManager.getAllUnits();
+
         for (Unit unit : units) {
+            float unitCenterX = unit.getX() + unit.getWidth() / 2f;
+            float unitTopY = unit.getY() + unit.getHeight() + 4;
 
-            float unitCenterX = unit.getX() + unit.getWidth() / 2;
-            float unitTopY = unit.getY() + unit.getHeight() + 4; // más margen
-            float totalWidth = unit.MAX_HP * 4 - 1;
-            float startX = unitCenterX - totalWidth / 2f;
+            float startX = unitCenterX - (unit.MAX_HP * 4) / 2f;
 
-            Color c1 = unit instanceof EnemyUnit ? Color.RED : Color.GREEN;
-            Color c2 = unit instanceof EnemyUnit ? Color.DARK_GRAY : Color.DARK_GRAY;
+            Color activeColor = unit instanceof EnemyUnit ? Color.RED : Color.GREEN;
+            Color inactiveColor = Color.DARK_GRAY;
 
             for (int i = 0; i < unit.MAX_HP; i++) {
-                shapeRenderer.setColor(unit.hp > i ? c1 : c2);
-                shapeRenderer.rect(startX + (i * 4), unitTopY, 3, 2); // más visible
+                shapeRenderer.setColor(unit.hp > i ? activeColor : inactiveColor);
+                shapeRenderer.rect(startX + (i * 4), unitTopY, 3, 3); // cuadraditos
             }
         }
 
