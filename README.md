@@ -42,6 +42,19 @@ A list of Vector2 positions representing the unit's attack range. Ideal for impl
   - EnemyUnit
     - Thief
 
+# Actions
+
+Actions represent the possible commands or abilities that a unit can perform during its turn. The system uses the Command Pattern, allowing each action to encapsulate its own logic and state.
+Each action can have a target or not.
+BaseAction is the base class where the other actions will extend.
+Action are separated in two steps:
+
+- Start
+- Target Selected
+
+Some actions don't require a target, so that will be resolved in the start() method.
+On the other hand, when an action requires a target, the GameManager stores the current action, waiting for a valid target, and onTargetSelected() will be called.
+
 # Game Architecture
 
 In the stage, the tree of objects would be like this:
