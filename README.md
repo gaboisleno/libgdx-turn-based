@@ -55,6 +55,8 @@ Action are separated in two steps:
 Some actions don't require a target, so that will be resolved in the start() method.
 On the other hand, when an action requires a target, the GameManager stores the current action, waiting for a valid target, and onTargetSelected() will be called.
 
+Unit.class have a click listener and will execute the pending action if exist one.
+
 # Game Architecture
 
 In the stage, the tree of objects would be like this:
