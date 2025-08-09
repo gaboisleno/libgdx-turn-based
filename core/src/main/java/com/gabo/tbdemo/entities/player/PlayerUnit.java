@@ -19,7 +19,6 @@ import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.actions.Action;
 import com.gabo.tbdemo.entities.actions.EndTurnAction;
-import com.gabo.tbdemo.entities.actions.MoveAction;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;
@@ -33,17 +32,23 @@ public abstract class PlayerUnit extends Unit {
         setBounds(x, y, Core.CELL_WIDTH, Core.CELL_HEIGHT);
         pathfinder = new Pathfinder();
 
-        actions.add(new MoveAction(this));
         actions.add(new EndTurnAction(this));
 
         addListener(new ClickListener() {
             public void clicked(InputEvent event, float x, float y) {
+                // Validations to focus the unit
+                if (gameManager.currentUnit != null && gameManager.currentUnit.isActing)
+                    return;
+
                 if (gameManager.hasPendingAction())
                     return;
-                if (gameManager.gameState == GameState.PLAYER_TURN) {
+
+                if (!alreadyMoved)
+                    move();
+
+                if (gameManager.gameState == GameState.PLAYER_TURN)
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
-                    return;
-                }
+
             };
 
             @Override
@@ -211,9 +216,6 @@ public abstract class PlayerUnit extends Unit {
                         if (path.size() > MAX_MOVEMENT_CELLS) {
                             path = path.subList(0, MAX_MOVEMENT_CELLS);
                         }
-
-                        // toggle the move button && focus unit to update the UI
-                        toggleWalkButton(false);
                         state = UnitStates.MOVING;
                     }
                 }
@@ -228,15 +230,6 @@ public abstract class PlayerUnit extends Unit {
     public void dispose() {
         super.dispose();
         gameManager.removePhaseListener(this);
-    }
-
-    private void toggleWalkButton(boolean isEnabled) {
-        for (Action action : actions) {
-            if (action instanceof MoveAction) {
-                action.setEnabled(isEnabled);
-                gameManager.notifyUnitListeners(); // TODO this force ui to update, im not sure if its okay this here
-            }
-        }
     }
 
     private void enableAllActions() {
