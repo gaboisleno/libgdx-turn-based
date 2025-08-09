@@ -134,7 +134,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     private void addMenu() {
         options = new Table();
         options.setFillParent(true);
-        options.left().bottom().pad(20);
+        options.center().bottom().pad(20);
 
         addActor(options);
     }
@@ -156,7 +156,11 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
 
             btn = new TextButton(action.getName(), skin);
 
-            options.add(btn).width(64).height(32).row();
+            options.add(btn)
+                    .width(64)
+                    .height(32)
+                    .pad(5);
+
             btn.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {

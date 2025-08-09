@@ -43,12 +43,14 @@ public abstract class PlayerUnit extends Unit {
                 if (gameManager.hasPendingAction())
                     return;
 
+                if (state == UnitStates.DISABLED)
+                    return;
+
                 if (!alreadyMoved)
                     move();
 
                 if (gameManager.gameState == GameState.PLAYER_TURN)
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
-
             };
 
             @Override
