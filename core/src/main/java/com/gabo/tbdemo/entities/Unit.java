@@ -139,8 +139,6 @@ public abstract class Unit extends Actor implements PhaseListener {
 
     public abstract void aim();
 
-    public abstract void attack(Unit target);
-
     public abstract void move();
 
     public abstract void onClick(float x, float y);

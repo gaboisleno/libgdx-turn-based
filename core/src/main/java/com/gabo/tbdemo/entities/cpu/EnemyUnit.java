@@ -70,20 +70,18 @@ public class EnemyUnit extends Unit {
         gameManager.unitTurnEnd();
     }
 
-    @Override
     public void attack(Unit target) {
-        // TODO Auto-generated method stub
-
+        // TODO
     }
 
     @Override
     public void aim() {
-        // TODO Auto-generated method stub
+        // TODO
     }
 
     @Override
     public void move() {
-        // TODO Auto-generated method stub
+        // TODO
 
     }
 

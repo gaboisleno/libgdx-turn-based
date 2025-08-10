@@ -119,11 +119,6 @@ public abstract class PlayerUnit extends Unit {
         state = UnitStates.AIMING;
     }
 
-    @Override
-    public void attack(Unit target) {
-        // TODO remove this function
-    }
-
     protected void drawWalkDistance() {
         if (alreadyMoved)
             return;
