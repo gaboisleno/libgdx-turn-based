@@ -47,7 +47,7 @@ public abstract class PlayerUnit extends Unit {
                     return;
 
                 if (!alreadyMoved)
-                    move();
+                    state = UnitStates.SELECTED;
 
                 if (gameManager.gameState == GameState.PLAYER_TURN)
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
@@ -88,6 +88,9 @@ public abstract class PlayerUnit extends Unit {
 
     @Override
     public void onFocus() {
+        if (!alreadyMoved) {
+            state = UnitStates.SELECTED;
+        }
     }
 
     @Override
