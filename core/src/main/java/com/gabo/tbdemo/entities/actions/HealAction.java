@@ -26,7 +26,6 @@ public class HealAction extends BaseAction {
         if (unit.isBusy()) {
             return false;
         }
-        setHealPointer();
         unit.aim();
         return true;
     }
@@ -52,7 +51,6 @@ public class HealAction extends BaseAction {
                 unit.animation.setPlayMode(PlayMode.NORMAL);
 
                 GameManager.getInstance().clearPendingAction();
-                setNormalPointer();
                 unit.endTurn();
                 return true;
             }

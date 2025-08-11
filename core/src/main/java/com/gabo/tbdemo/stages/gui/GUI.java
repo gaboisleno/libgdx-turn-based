@@ -2,6 +2,7 @@ package com.gabo.tbdemo.stages.gui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -36,6 +37,8 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     Table options;
     Table cancel;
 
+    ShapeRenderer shapeRenderer;
+
     public GUI(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
         setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
@@ -43,6 +46,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         getCamera().update();
         skin = new Skin(Gdx.files.internal("ui/uiskin.json"));
 
+        shapeRenderer = new ShapeRenderer();
         gameManager = GameManager.getInstance();
         gameManager.addPhaseListener(this);
         gameManager.addUnitListener(this);
@@ -69,12 +73,11 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
 
     @Override
     public void draw() {
+        super.draw();
         if (gameManager != null) {
             options.setVisible(!gameManager.hasPendingAction());
             cancel.setVisible(gameManager.hasPendingAction());
         }
-
-        super.draw();
     }
 
     @Override
@@ -231,4 +234,5 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
             }
         });
     }
+
 }

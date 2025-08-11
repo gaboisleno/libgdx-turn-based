@@ -11,7 +11,6 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
@@ -52,20 +51,6 @@ public abstract class PlayerUnit extends Unit {
                 if (gameManager.gameState == GameState.PLAYER_TURN)
                     gameManager.setFocusedUnit((PlayerUnit) event.getListenerActor());
             };
-
-            @Override
-            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-                if (state == UnitStates.IDLE) {
-                    state = UnitStates.HOVERED;
-                }
-            }
-
-            @Override
-            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
-                if (state == UnitStates.HOVERED) {
-                    state = UnitStates.IDLE;
-                }
-            }
         });
     }
 

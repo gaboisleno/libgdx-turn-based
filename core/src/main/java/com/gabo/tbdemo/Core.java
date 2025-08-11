@@ -28,7 +28,7 @@ public class Core extends Game {
     }
 
     private void setCustomPointer() {
-        Pixmap pixmap = new Pixmap(Gdx.files.internal("ui/pointer.png"));
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("hud/pointer.png"));
         Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
         Gdx.graphics.setCursor(cursor);
     }

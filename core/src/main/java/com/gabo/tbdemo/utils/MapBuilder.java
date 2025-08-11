@@ -13,7 +13,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.entities.cpu.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
-import com.gabo.tbdemo.entities.hud.LifeBars;
 import com.gabo.tbdemo.entities.player.Archer;
 import com.gabo.tbdemo.entities.player.Knight;
 import com.gabo.tbdemo.entities.player.Wizard;
@@ -107,9 +106,6 @@ public class MapBuilder {
         // Cursor always on top
         Cursor cursor = new Cursor();
         stage.addActor(cursor);
-
-        // add ui
-        stage.addActor(new LifeBars());
     }
 
     public MapLayer getLayer(String layerName) {

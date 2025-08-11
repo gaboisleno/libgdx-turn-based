@@ -36,6 +36,7 @@ public abstract class Unit extends Actor implements PhaseListener {
     public int hp = MAX_HP;
     public boolean alreadyMoved = false;
     public boolean isActing = false;
+    public boolean isHovered = false;
 
     public UnitStates state = UnitStates.IDLE;
     public Vector2 position, targetPosition;
@@ -67,6 +68,16 @@ public abstract class Unit extends Actor implements PhaseListener {
             public void clicked(InputEvent event, float x, float y) {
                 super.clicked(event, x, y);
                 executePendingAction();
+            }
+
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                isHovered = true;
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                isHovered = false;
             }
         });
     }
