@@ -15,6 +15,7 @@ public class Knight extends PlayerUnit {
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle");
+        hp = 1;
     }
 
     @Override

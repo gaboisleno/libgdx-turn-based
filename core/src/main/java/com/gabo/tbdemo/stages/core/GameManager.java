@@ -158,6 +158,8 @@ public class GameManager {
 
                 // When the phase changes to the enemy's turn, trigger the first enemy to play
                 makeActiveEnemyPlay();
+            } else {
+                focusNextUnit();
             }
         } else if (gameState == GameState.ENEMY_TURN) {
 
