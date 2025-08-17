@@ -7,11 +7,11 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
-import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -34,8 +34,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     Table banner;
     Label textBanner;
 
-    Table options;
-    Table cancel;
+    Window options;
 
     ShapeRenderer shapeRenderer;
 
@@ -44,7 +43,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);
         getCamera().update();
-        skin = new Skin(Gdx.files.internal("ui/uiskin.json"));
+        skin = new Skin(Gdx.files.internal("skin/uiskin.json"));
 
         shapeRenderer = new ShapeRenderer();
         gameManager = GameManager.getInstance();
@@ -52,9 +51,10 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         gameManager.addUnitListener(this);
 
         addBanner();
-        addMenu();
+        addActionsWindow();
         addSettings();
-        addCancel();
+
+        addWindowExample();
     }
 
     @Override
@@ -74,10 +74,6 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     @Override
     public void draw() {
         super.draw();
-        if (gameManager != null) {
-            options.setVisible(!gameManager.hasPendingAction());
-            cancel.setVisible(gameManager.hasPendingAction());
-        }
     }
 
     @Override
@@ -134,11 +130,14 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
      * Add the menu to the bottom of the screen, where the player can select the
      * actions that the unit can do
      */
-    private void addMenu() {
-        options = new Table();
-        options.setFillParent(true);
-        options.center().bottom().pad(20);
+    private void addActionsWindow() {
+        options = new Window("", skin);
+        options.defaults().center();
 
+        float x = Gdx.graphics.getWidth();
+        float y = Gdx.graphics.getHeight() / 2;
+        options.setPosition(x, y);
+        options.setVisible(false);
         addActor(options);
     }
 
@@ -146,30 +145,43 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
      * Clear and update the menu with the actions that the unit can do
      */
     public void updateMenu(Unit unit) {
+
         TextButton btn;
+        int btnHeight = 24;
+        int btnWidth = 128;
         options.clear();
 
-        if (unit == null)
+        if (unit == null || unit instanceof EnemyUnit) {
+            options.setVisible(false);
             return;
+        }
 
-        if (unit instanceof EnemyUnit)
-            return;
+        options.setVisible(true);
 
         for (Action action : ((PlayerUnit) unit).actions) {
-
             btn = new TextButton(action.getName(), skin);
-
-            options.add(btn)
-                    .width(64)
-                    .height(32)
-                    .pad(5);
-
+            options.add(btn).width(btnWidth).height(btnHeight).row();
             btn.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     super.clicked(event, x, y);
                     if (action.start() && action.requiresTarget()) {
                         gameManager.setPendingAction(action);
+                        options.clear();
+
+                        TextButton cancelBtn = new TextButton("Cancel", skin);
+                        options.add(cancelBtn).width(btnWidth).height(btnHeight).row();
+                        cancelBtn.addListener(new ClickListener() {
+                            @Override
+                            public void clicked(InputEvent event, float x, float y) {
+                                super.clicked(event, x, y);
+                                if (gameManager.getPendingAction() != null) {
+                                    ((BaseAction) gameManager.getPendingAction()).cancel();
+                                    updateMenu(unit);
+                                }
+                            }
+                        });
+                        options.pack();
                     }
                 }
             });
@@ -179,7 +191,20 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
                 btn.clearListeners();
             }
         }
+        options.pack();
+        animateWindow(options);
+    }
 
+    public void animateWindow(Window options) {
+        float fromX = Gdx.graphics.getWidth() - options.getWidth();
+        float fromY = Gdx.graphics.getHeight() / 2;
+
+        options.getColor().a = 0f;
+        options.setPosition(fromX, fromY);
+
+        options.addAction(Actions.parallel(
+                Actions.moveTo(fromX - 20, fromY, 0.25f),
+                Actions.fadeIn(0.25f)));
     }
 
     @Override
@@ -187,52 +212,28 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         updateMenu(unit);
     }
 
-    public void showCompleted() {
-        Label label = new Label("Demo level", skin);
-        label.setWrap(true);
-        label.setAlignment(Align.center); // opcional: centrar el texto
+    public void addWindowExample() {
+        int margin = 40;
+        Window window = new Window("", this.skin);
+        window.setSize(Gdx.graphics.getWidth() - margin, Gdx.graphics.getHeight() / 3);
+        window.setPosition(margin / 2, margin / 2);
+        window.setMovable(false);
 
-        Label labeltwo = new Label("Click to close.", skin);
-        labeltwo.setWrap(true);
-        labeltwo.setAlignment(Align.center); // opcional: centrar el texto
+        Label text = new Label("Move the blue units and try to attack the red ones." +
+                "\n\nClick to close...",
+                this.skin);
+        text.setWrap(true);
+        text.setAlignment(Align.topLeft);
 
-        Dialog dialog = new Dialog("Important", skin);
+        window.add(text).expand().fill().pad(20);
+        addActor(window);
 
-        // Asegurarte de que el label se expanda y se ajuste correctamente
-        dialog.getContentTable().add(label).width(350).pad(20).expand().fill().row();
-        dialog.getContentTable().add(labeltwo).width(350).pad(20).expand().fill().row();
-        // Omití setSize y dejá que pack calcule el tamaño real
-        dialog.pack();
-
-        // Mostrar el diálogo centrado en el Stage
-        dialog.show(this);
-        dialog.addListener(new InputListener() {
-            @Override
-            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                dialog.remove();
-                return true;
-            }
-        });
-    }
-
-    public void addCancel() {
-        cancel = new Table();
-        cancel.setFillParent(true);
-        cancel.left().bottom().pad(20);
-
-        TextButton btn = new TextButton("Cancel", this.skin);
-        cancel.add(btn).width(64).height(32).row();
-
-        addActor(cancel);
-        btn.addListener(new ClickListener() {
+        window.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 super.clicked(event, x, y);
-                if (gameManager.getPendingAction() != null) {
-                    ((BaseAction) gameManager.getPendingAction()).cancel();
-                }
+                window.remove();
             }
         });
     }
-
 }

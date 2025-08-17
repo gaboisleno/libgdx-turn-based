@@ -1,0 +1,34 @@
+
+uiskin.png
+size: 1024, 1024
+format: RGBA8888
+repeat: none
+btn-hover
+  rotate: false
+  xy: 1, 19
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+card-blue
+  rotate: false
+  xy: 515, 533
+  size: 32, 32
+  split: 7, 7, 7, 7
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+font
+  rotate: false
+  xy: 1, 53
+  size: 512, 512
+  orig: 512, 512
+  offset: 0, 0
+  index: -1
+nobg
+  rotate: false
+  xy: 1, 1
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
