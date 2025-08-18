@@ -196,8 +196,8 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     }
 
     public void animateWindow(Window options) {
-        float fromX = Gdx.graphics.getWidth() - options.getWidth();
-        float fromY = Gdx.graphics.getHeight() / 2;
+        float fromX = this.getViewport().getWorldWidth() - options.getWidth();
+        float fromY = this.getViewport().getWorldHeight() / 2;
 
         options.getColor().a = 0f;
         options.setPosition(fromX, fromY);
@@ -215,7 +215,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     public void addWindowExample() {
         int margin = 40;
         Window window = new Window("", this.skin);
-        window.setSize(Gdx.graphics.getWidth() - margin, Gdx.graphics.getHeight() / 3);
+        window.setSize(this.getViewport().getWorldWidth() - margin, this.getViewport().getWorldHeight() / 3);
         window.setPosition(margin / 2, margin / 2);
         window.setMovable(false);
 

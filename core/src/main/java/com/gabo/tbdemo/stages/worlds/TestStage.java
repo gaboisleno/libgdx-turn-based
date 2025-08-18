@@ -23,7 +23,6 @@ public class TestStage extends Stage {
     Texture hurtPoint = new Texture(Gdx.files.internal("hud/hurt_point.png"));
 
     public TestStage() {
-        // setDebugAll(true);
         setViewport(new FitViewport(Core.VWIDTH, Core.VHEIGHT));
         mapBuilder = new MapBuilder("maps/testmap.tmx", this);
         mapRenderer = mapBuilder.getMapRenderer();
