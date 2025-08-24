@@ -26,7 +26,7 @@ public class MapBuilder {
 
     Stage stage;
     TmxMapLoader mapLoader;
-    TiledMap map;
+    public TiledMap map;
 
     public MapBuilder(String mapUrl, Stage stage) {
         this.stage = stage;

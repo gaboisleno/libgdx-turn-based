@@ -15,7 +15,7 @@ import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class TestStage extends Stage {
-    private MapBuilder mapBuilder;
+    public MapBuilder mapBuilder;
     private MapRenderer mapRenderer;
     private GameManager gameManager;
 

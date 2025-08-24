@@ -29,7 +29,7 @@ public class GameScreen implements Screen {
         stage = new TestStage();
         gui = new GUI(this);
 
-        dragCameraControl = new DragCameraControl(stage.getCamera());
+        dragCameraControl = new DragCameraControl(stage);
 
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
         inputMultiplexer.addProcessor(gui);
