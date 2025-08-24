@@ -219,8 +219,8 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         window.setPosition(margin / 2, margin / 2);
         window.setMovable(false);
 
-        Label text = new Label("Move the blue units and try to attack the red ones." +
-                "\n\nClick to close...",
+        Label text = new Label(
+                "* Click the blue units to select them and issue commands.\n* Green cells indicate valid movement areas.\n* You can also drag the camera to move around the map.\n\n-Click to close this dialog-",
                 this.skin);
         text.setWrap(true);
         text.setAlignment(Align.topLeft);

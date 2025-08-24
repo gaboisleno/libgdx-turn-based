@@ -9,12 +9,15 @@ import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.gui.GUI;
 import com.gabo.tbdemo.stages.worlds.TestStage;
+import com.gabo.tbdemo.utils.DragCameraControl;
 
 public class GameScreen implements Screen {
 
     Core core;
     Stage stage;
     GUI gui;
+
+    DragCameraControl dragCameraControl;
 
     public GameScreen(Core core) {
         this.core = core;
@@ -26,9 +29,12 @@ public class GameScreen implements Screen {
         stage = new TestStage();
         gui = new GUI(this);
 
+        dragCameraControl = new DragCameraControl(stage.getCamera());
+
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
         inputMultiplexer.addProcessor(gui);
         inputMultiplexer.addProcessor(stage);
+        inputMultiplexer.addProcessor(dragCameraControl);
         Gdx.input.setInputProcessor(inputMultiplexer);
 
         GameManager.getInstance().setStage(stage);
