@@ -2,16 +2,16 @@ wave
 - Delay -
 active: false
 - Duration - 
-lowMin: 100.0
-lowMax: 100.0
+lowMin: 0.0
+lowMax: 0.0
 - Count - 
-min: 0
+min: 1
 max: 1
 - Emission - 
 lowMin: 0.0
 lowMax: 0.0
-highMin: 1.0
-highMax: 1.0
+highMin: 0.0
+highMax: 0.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -64,7 +64,7 @@ highMin: 32.0
 highMax: 32.0
 relative: false
 scalingCount: 2
-scaling0: 0.6101695
+scaling0: 1.0
 scaling1: 1.0
 timelineCount: 2
 timeline0: 0.0
@@ -142,16 +142,16 @@ lines
 - Delay -
 active: false
 - Duration - 
-lowMin: 100.0
-lowMax: 100.0
+lowMin: 0.0
+lowMax: 0.0
 - Count - 
 min: 16
 max: 16
 - Emission - 
-lowMin: 32.0
-lowMax: 32.0
-highMin: 32.0
-highMax: 32.0
+lowMin: 0.0
+lowMax: 0.0
+highMin: 0.0
+highMax: 0.0
 relative: false
 scalingCount: 1
 scaling0: 1.0
@@ -198,32 +198,34 @@ scaling0: 1.0
 timelineCount: 1
 timeline0: 0.0
 - X Scale - 
-lowMin: 2.0
-lowMax: 16.0
-highMin: 4.0
-highMax: 16.0
+lowMin: 1.0
+lowMax: 1.0
+highMin: 1.0
+highMax: 32.0
 relative: false
 scalingCount: 2
 scaling0: 1.0
 scaling1: 0.0
 timelineCount: 2
 timeline0: 0.0
-timeline1: 0.49305555
+timeline1: 1.0
 - Y Scale - 
 active: false
 - Velocity - 
 active: true
 lowMin: 0.0
 lowMax: 0.0
-highMin: 50.0
-highMax: 100.0
+highMin: 200.0
+highMax: 300.0
 relative: false
-scalingCount: 2
+scalingCount: 3
 scaling0: 1.0
 scaling1: 0.0
-timelineCount: 2
+scaling2: 0.0
+timelineCount: 3
 timeline0: 0.0
-timeline1: 0.5972214
+timeline1: 0.47916582
+timeline2: 1.0
 - Angle - 
 active: true
 lowMin: 0.0
@@ -252,9 +254,9 @@ colors5: 1.0
 colors6: 0.32941177
 colors7: 0.0
 colors8: 1.0
-colors9: 0.3529412
+colors9: 0.19607843
 colors10: 0.0
-colors11: 1.0
+colors11: 0.64705884
 timelineCount: 4
 timeline0: 0.0
 timeline1: 0.14399992
