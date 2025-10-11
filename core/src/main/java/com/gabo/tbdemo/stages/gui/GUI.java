@@ -147,7 +147,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     public void updateMenu(Unit unit) {
 
         TextButton btn;
-        int btnHeight = 24;
+        int btnHeight = 32;
         int btnWidth = 128;
         options.clear();
 

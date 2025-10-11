@@ -37,6 +37,7 @@ public class Pathfinder {
 
     public List<Vector2> getPath(float x, float y, int endX, int endY) {
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(n -> n.cost));
+
         Map<Vector2, Vector2> cameFrom = new HashMap<>();
         Map<Vector2, Integer> costSoFar = new HashMap<>();
 
@@ -75,7 +76,8 @@ public class Pathfinder {
         List<Vector2> neighbors = new ArrayList<>();
         int[][] directions = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
         for (int[] dir : directions) {
-            Vector2 neighbor = new Vector2(position.x + dir[0], position.y + dir[1]);
+            Vector2 neighbor = new Vector2((int) (position.x + dir[0]), (int) (position.y + dir[1]));
+
             if (isValidPosition(neighbor) && !gameManager.cellManager.isCellOccupied(neighbor)) {
                 neighbors.add(neighbor);
             }

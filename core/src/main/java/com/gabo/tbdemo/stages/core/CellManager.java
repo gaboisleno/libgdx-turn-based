@@ -11,6 +11,7 @@ public class CellManager {
 
     public CellManager() {
         this.occupiedCells = new HashMap<>();
+        this.clear();
     }
 
     public void occupyCell(Vector2 cell, Actor element) {
@@ -27,5 +28,9 @@ public class CellManager {
 
     public Actor getElementAtCell(Vector2 cell) {
         return occupiedCells.get(cell);
+    }
+
+    public void clear() {
+        this.occupiedCells.clear();
     }
 }

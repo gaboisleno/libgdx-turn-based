@@ -8,7 +8,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.gui.GUI;
-import com.gabo.tbdemo.stages.worlds.TestStage;
+import com.gabo.tbdemo.stages.worlds.LevelManager;
 import com.gabo.tbdemo.utils.DragCameraControl;
 
 public class GameScreen implements Screen {
@@ -16,7 +16,7 @@ public class GameScreen implements Screen {
     Core core;
     Stage stage;
     GUI gui;
-
+    LevelManager levelManager;
     DragCameraControl dragCameraControl;
 
     public GameScreen(Core core) {
@@ -26,9 +26,10 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
         GameManager.init();
-        stage = new TestStage();
-        gui = new GUI(this);
+        this.levelManager = new LevelManager();
 
+        stage = levelManager.getCurrentLevel();
+        gui = new GUI(this);
         dragCameraControl = new DragCameraControl(stage);
 
         InputMultiplexer inputMultiplexer = new InputMultiplexer();

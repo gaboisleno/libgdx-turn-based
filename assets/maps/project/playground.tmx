@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="49">
+ <tileset firstgid="1" source="tileset.tsx"/>
+ <layer id="1" name="tiles" width="20" height="10">
+  <data encoding="csv">
+0,0,0,0,0,4,5,5,5,5,5,5,5,5,6,0,0,0,0,0,
+0,0,0,0,0,4,14,14,14,14,14,14,14,14,6,0,0,0,0,0,
+0,0,0,0,0,4,7,7,7,7,7,7,7,7,6,0,0,0,0,0,
+0,0,0,0,0,4,7,7,7,7,7,7,7,7,6,0,0,0,0,0,
+0,0,0,0,0,4,17,17,17,15,15,17,17,17,6,0,0,0,0,0,
+0,0,0,0,0,4,17,17,17,5,5,17,17,17,6,0,0,0,0,0,
+0,0,0,0,0,4,7,7,7,14,14,7,7,7,6,0,0,0,0,0,
+0,0,0,0,0,4,7,7,7,7,7,7,7,7,6,0,0,0,0,0,
+0,0,0,0,0,4,7,7,7,7,7,7,7,7,6,0,0,0,0,0,
+0,0,0,0,0,8,12,12,12,12,12,12,12,12,11,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup color="#00ff00" id="2" name="allies">
+  <object id="43" type="Knight" x="192" y="112" width="16" height="16"/>
+ </objectgroup>
+ <objectgroup color="#ffff00" id="3" name="walls">
+  <object id="3" x="80" y="0" width="16" height="16"/>
+  <object id="33" x="144" y="0" width="16" height="16"/>
+  <object id="36" x="144" y="144" width="16" height="16"/>
+  <object id="29" x="112" y="0" width="16" height="16"/>
+  <object id="40" x="112" y="144" width="16" height="16"/>
+  <object id="30" x="176" y="0" width="16" height="16"/>
+  <object id="37" x="176" y="144" width="16" height="16"/>
+  <object id="27" x="96" y="0" width="16" height="16"/>
+  <object id="42" x="96" y="144" width="16" height="16"/>
+  <object id="32" x="160" y="0" width="16" height="16"/>
+  <object id="38" x="160" y="144" width="16" height="16"/>
+  <object id="28" x="128" y="0" width="16" height="16"/>
+  <object id="41" x="128" y="144" width="16" height="16"/>
+  <object id="31" x="192" y="0" width="16" height="16"/>
+  <object id="39" x="192" y="144" width="16" height="16"/>
+  <object id="34" x="208" y="0" width="16" height="16"/>
+  <object id="35" x="208" y="144" width="16" height="16"/>
+  <object id="22" x="224" y="0" width="16" height="16"/>
+  <object id="10" x="80" y="64" width="16" height="16"/>
+  <object id="18" x="224" y="64" width="16" height="16"/>
+  <object id="6" x="80" y="32" width="16" height="16"/>
+  <object id="20" x="224" y="32" width="16" height="16"/>
+  <object id="8" x="80" y="96" width="16" height="16"/>
+  <object id="26" x="80" y="128" width="16" height="16"/>
+  <object id="16" x="224" y="96" width="16" height="16"/>
+  <object id="25" x="224" y="128" width="16" height="16"/>
+  <object id="4" x="80" y="16" width="16" height="16"/>
+  <object id="21" x="224" y="16" width="16" height="16"/>
+  <object id="9" x="80" y="80" width="16" height="16"/>
+  <object id="17" x="224" y="80" width="16" height="16"/>
+  <object id="5" x="80" y="48" width="16" height="16"/>
+  <object id="19" x="224" y="48" width="16" height="16"/>
+  <object id="7" x="80" y="112" width="16" height="16"/>
+  <object id="24" x="80" y="144" width="16" height="16"/>
+  <object id="15" x="224" y="112" width="16" height="16"/>
+  <object id="23" x="224" y="144" width="16" height="16"/>
+  <object id="45" x="144" y="64" width="16" height="16"/>
+  <object id="46" x="144" y="80" width="16" height="16"/>
+  <object id="47" x="160" y="64" width="16" height="16"/>
+  <object id="48" x="160" y="80" width="16" height="16"/>
+ </objectgroup>
+ <objectgroup color="#ff0000" id="4" name="foes">
+  <object id="44" type="Thief" x="112" y="32" width="16" height="16"/>
+ </objectgroup>
+</map>

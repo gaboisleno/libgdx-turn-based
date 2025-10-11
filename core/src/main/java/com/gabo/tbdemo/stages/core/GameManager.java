@@ -108,6 +108,9 @@ public class GameManager {
             return;
         }
         if (currentUnit == newUnit) {
+            if (currentUnit == null && newUnit == null) {
+                return;
+            }
             if (currentUnit.state == UnitStates.SELECTED) {
                 currentUnit.onBlur();
                 currentUnit = null;
@@ -139,16 +142,6 @@ public class GameManager {
      */
     public void unitTurnEnd() {
         setFocusedUnit(null);
-
-        if (emptyUnits(MapBuilder.ENEMY_GROUP)) {
-            makeAllUnitsWait(MapBuilder.ALLY_GROUP);
-            setGameState(GameState.GAME_WIN);
-            return;
-        } else if (emptyUnits(MapBuilder.ALLY_GROUP)) {
-            makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
-            setGameState(GameState.GAME_LOSE);
-            return;
-        }
 
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {

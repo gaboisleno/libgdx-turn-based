@@ -24,7 +24,7 @@ public class Cursor extends Actor implements UnitListener {
 
     public Cursor() {
         setName("Cursor");
-        setSize(Core.CELL_WIDTH, Core.CELL_HEIGHT);
+        // setSize(Core.CELL_WIDTH, Core.CELL_HEIGHT);
         setTouchable(Touchable.disabled);
 
         worldPos = new Vector3();
