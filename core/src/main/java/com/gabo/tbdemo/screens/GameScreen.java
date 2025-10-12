@@ -3,42 +3,42 @@ package com.gabo.tbdemo.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.scenes.scene2d.Event;
+import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.events.LevelCompleteEvent;
 import com.gabo.tbdemo.stages.gui.GUI;
+import com.gabo.tbdemo.stages.gui.GuiService;
+import com.gabo.tbdemo.stages.worlds.Level;
 import com.gabo.tbdemo.stages.worlds.LevelManager;
 import com.gabo.tbdemo.utils.DragCameraControl;
 
 public class GameScreen implements Screen {
 
     Core core;
+
     Stage stage;
     GUI gui;
+
     LevelManager levelManager;
     DragCameraControl dragCameraControl;
 
     public GameScreen(Core core) {
         this.core = core;
+        GameManager.init();
     }
 
     @Override
     public void show() {
-        GameManager.init();
         this.levelManager = new LevelManager();
 
-        stage = levelManager.getCurrentLevel();
         gui = new GUI(this);
-        dragCameraControl = new DragCameraControl(stage);
+        GuiService.getInstance().setGui(gui);
 
-        InputMultiplexer inputMultiplexer = new InputMultiplexer();
-        inputMultiplexer.addProcessor(gui);
-        inputMultiplexer.addProcessor(stage);
-        inputMultiplexer.addProcessor(dragCameraControl);
-        Gdx.input.setInputProcessor(inputMultiplexer);
-
-        GameManager.getInstance().setStage(stage);
+        setStage(levelManager.getCurrentLevel());
     }
 
     @Override
@@ -79,6 +79,40 @@ public class GameScreen implements Screen {
 
     public void goBackMenu() {
         core.setScreen(new MainMenuScreen(core));
+    }
+
+    public void setStage(Stage newStage) {
+        if (this.stage != null) {
+            this.stage.dispose();
+        }
+        this.stage = newStage;
+        stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), false);
+        GameManager.getInstance().setStage(stage);
+
+        dragCameraControl = new DragCameraControl(stage);
+
+        InputMultiplexer inputMultiplexer = new InputMultiplexer();
+        inputMultiplexer.addProcessor(gui);
+        inputMultiplexer.addProcessor(stage);
+        inputMultiplexer.addProcessor(dragCameraControl);
+        Gdx.input.setInputProcessor(inputMultiplexer);
+
+        stage.addListener(new EventListener() {
+            @Override
+            public boolean handle(Event event) {
+                if (event instanceof LevelCompleteEvent) {
+                    nextLevel();
+                    return true;
+                }
+                return false;
+            }
+        });
+    }
+
+    public void nextLevel() {
+        this.levelManager.nextLevel();
+        Level level = levelManager.getCurrentLevel();
+        setStage(level);
     }
 
 }

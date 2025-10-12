@@ -12,10 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.entities.cpu.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
+import com.gabo.tbdemo.entities.objects.ExitDoor;
+import com.gabo.tbdemo.entities.objects.Wall;
 import com.gabo.tbdemo.entities.player.Archer;
 import com.gabo.tbdemo.entities.player.Knight;
 import com.gabo.tbdemo.entities.player.Wizard;
-import com.gabo.tbdemo.entities.wall.Wall;
 import com.gabo.tbdemo.stages.worlds.Level;
 
 public class MapBuilder {
@@ -34,7 +35,9 @@ public class MapBuilder {
         mapLoader = new TmxMapLoader();
         map = mapLoader.load(mapUrl);
 
-        stage.objetive = map.getProperties().get("objetive", String.class);
+        // map properties
+        stage.setObjetive(map.getProperties().get("objetive", String.class));
+        stage.welcomeMessage = (map.getProperties().get("welcome_message", String.class));
 
         addObjectsToStage();
     }
@@ -70,7 +73,17 @@ public class MapBuilder {
             });
         }
 
-        // Friends
+        // Exit
+        layer = getLayer(EXIT_GROUP);
+        if (layer != null) {
+            layer.getObjects().forEach(object -> {
+                Vector2 pos = getObjectPosition(object);
+                ExitDoor exitDoor = new ExitDoor(pos.x, pos.y);
+                stage.addActor(exitDoor);
+            });
+        }
+
+        // Allies
         layer = getLayer(ALLY_GROUP);
         if (layer != null) {
             layer.getObjects().forEach(object -> {

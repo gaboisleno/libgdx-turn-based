@@ -53,8 +53,6 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         addBanner();
         addActionsWindow();
         addSettings();
-
-        addWindowExample();
     }
 
     @Override
@@ -212,16 +210,16 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         updateMenu(unit);
     }
 
-    public void addWindowExample() {
+    public void showMessage(String message) {
         int margin = 40;
         Window window = new Window("", this.skin);
         window.setSize(this.getViewport().getWorldWidth() - margin, this.getViewport().getWorldHeight() / 3);
         window.setPosition(margin / 2, margin / 2);
         window.setMovable(false);
-
         Label text = new Label(
-                "* Click the blue units to select them and issue commands.\n* Green cells indicate valid movement areas.\n* You can also drag the camera to move around the map.\n\n-Click to close this dialog-",
+                message,
                 this.skin);
+
         text.setWrap(true);
         text.setAlignment(Align.topLeft);
 

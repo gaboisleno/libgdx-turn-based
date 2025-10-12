@@ -17,19 +17,25 @@ import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
-    public CellManager cellManager;
-    public Unit currentUnit;
-    public GameState gameState;
-    public List<UnitListener> unitChangelisteners;
-    public List<PhaseListener> listeners;
-    private Action pendingAction;
-
     public static enum GameState {
         PLAYER_TURN,
         ENEMY_TURN,
         GAME_WIN,
         GAME_LOSE
     }
+
+    public static enum Objetive {
+        KILL_ALL,
+        REACH_EXIT
+    }
+
+    public CellManager cellManager;
+    public Unit currentUnit;
+    public GameState gameState;
+    public List<UnitListener> unitChangelisteners;
+    public List<PhaseListener> listeners;
+    private Action pendingAction;
+    private Objetive objetive;
 
     private static GameManager instance;
     private Stage stage;
@@ -80,13 +86,13 @@ public class GameManager {
     }
 
     public void notifyUnitListeners() {
-        for (UnitListener listener : unitChangelisteners) {
+        for (UnitListener listener : new ArrayList<>(unitChangelisteners)) {
             listener.onUnitChange(currentUnit);
         }
     }
 
     public void notifyPhaseListeners() {
-        for (PhaseListener listener : listeners) {
+        for (PhaseListener listener : new ArrayList<>(listeners)) {
             listener.onPhaseChange(gameState.toString());
         }
     }
@@ -143,6 +149,26 @@ public class GameManager {
     public void unitTurnEnd() {
         setFocusedUnit(null);
 
+        switch (objetive) {
+            case KILL_ALL:
+                if (emptyUnits(MapBuilder.ENEMY_GROUP)) {
+                    makeAllUnitsWait(MapBuilder.ALLY_GROUP);
+                    setGameState(GameState.GAME_WIN);
+                    return;
+                } else if (emptyUnits(MapBuilder.ALLY_GROUP)) {
+                    makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
+                    setGameState(GameState.GAME_LOSE);
+                    return;
+                }
+                break;
+
+            case REACH_EXIT:
+                break;
+
+            default:
+                break;
+        }
+
         if (gameState == GameState.PLAYER_TURN) {
             if (allUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
@@ -196,7 +222,7 @@ public class GameManager {
      * 
      * @param groupName Name of the group to check.
      */
-    private void makeAllUnitsWait(String groupName) {
+    public void makeAllUnitsWait(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         if (units != null) {
             for (Actor actor : units.getChildren()) {
@@ -230,7 +256,7 @@ public class GameManager {
      * @param groupName Name of the group to check.
      * @return {@code true} if the group has no children, {@code false} otherwise.
      */
-    private boolean emptyUnits(String groupName) {
+    public boolean emptyUnits(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
         return units.getChildren().size == 0;
     }
@@ -317,5 +343,13 @@ public class GameManager {
 
     public void clearPendingAction() {
         pendingAction = null;
+    }
+
+    public void setObjetive(Objetive obj) {
+        this.objetive = obj;
+    }
+
+    public Objetive getObjetive() {
+        return this.objetive;
     }
 }

@@ -11,17 +11,18 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.interfaces.PhaseListener;
-import com.gabo.tbdemo.interfaces.UnitListener;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.gui.GuiService;
 import com.gabo.tbdemo.utils.MapBuilder;
 
-public class Level extends Stage implements PhaseListener, UnitListener {
+public class Level extends Stage {
     public MapBuilder mapBuilder;
     private MapRenderer mapRenderer;
     private GameManager gameManager;
     public String mapPath;
+
     public String objetive;
+    public String welcomeMessage;
 
     Texture lifePoint = new Texture(Gdx.files.internal("hud/life_point.png"));
     Texture hurtPoint = new Texture(Gdx.files.internal("hud/hurt_point.png"));
@@ -32,13 +33,9 @@ public class Level extends Stage implements PhaseListener, UnitListener {
         this.mapPath = mapPath;
 
         gameManager = GameManager.getInstance();
-
         // Since gamemanager is a singleton, make sure to reset the occupied cells
         // before generate the new map
         gameManager.cellManager.clear();
-
-        gameManager.addPhaseListener(this);
-        gameManager.addUnitListener(this);
 
         setViewport(new FitViewport(Core.VWIDTH, Core.VHEIGHT));
         mapBuilder = new MapBuilder(this.mapPath, this);
@@ -49,6 +46,23 @@ public class Level extends Stage implements PhaseListener, UnitListener {
                 mapBuilder.getMapHeight() / 2,
                 0);
         getCamera().update();
+
+        welcomeMessage();
+    }
+
+    public void setObjetive(String obj) {
+        this.objetive = obj;
+        switch (obj) {
+            case "kill_all":
+                gameManager.setObjetive(GameManager.Objetive.KILL_ALL);
+                break;
+            case "reach_exit":
+                gameManager.setObjetive(GameManager.Objetive.REACH_EXIT);
+                break;
+            default:
+                gameManager.setObjetive(null);
+                break;
+        }
     }
 
     @Override
@@ -93,23 +107,9 @@ public class Level extends Stage implements PhaseListener, UnitListener {
         }
     }
 
-    @Override
-    public void onUnitChange(Unit unit) {
-
-    }
-
-    @Override
-    public void onPhaseChange(String phase) {
-        /*
-         * if (emptyUnits(MapBuilder.ENEMY_GROUP)) {
-         * makeAllUnitsWait(MapBuilder.ALLY_GROUP);
-         * setGameState(GameState.GAME_WIN);
-         * return;
-         * } else if (emptyUnits(MapBuilder.ALLY_GROUP)) {
-         * makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
-         * setGameState(GameState.GAME_LOSE);
-         * return;
-         * }
-         */
+    public void welcomeMessage() {
+        if (welcomeMessage != null) {
+            GuiService.getInstance().showMessage(welcomeMessage);
+        }
     }
 }

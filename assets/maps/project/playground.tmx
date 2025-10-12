@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="49">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="20" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="50">
+ <properties>
+  <property name="objetive" value="kill_all"/>
+  <property name="welcome_message" value="Defeat all enemy units"/>
+ </properties>
  <tileset firstgid="1" source="tileset.tsx"/>
  <layer id="1" name="tiles" width="20" height="10">
   <data encoding="csv">
@@ -16,7 +20,7 @@
 </data>
  </layer>
  <objectgroup color="#00ff00" id="2" name="allies">
-  <object id="43" type="Knight" x="192" y="112" width="16" height="16"/>
+  <object id="49" type="Knight" x="192" y="112" width="16" height="16"/>
  </objectgroup>
  <objectgroup color="#ffff00" id="3" name="walls">
   <object id="3" x="80" y="0" width="16" height="16"/>

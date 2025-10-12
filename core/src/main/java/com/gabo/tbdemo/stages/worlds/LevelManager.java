@@ -4,12 +4,12 @@ import com.badlogic.gdx.utils.Array;
 
 public class LevelManager {
     private Array<String> levels;
-    private int currentLevelIndex = 1;
+    private int currentLevelIndex = 0;
 
     public LevelManager() {
         levels = new Array<>();
-        levels.add("maps/project/playground.tmx");
         levels.add("maps/project/tutorial.tmx");
+        levels.add("maps/project/playground.tmx");
     }
 
     public Level getCurrentLevel() {

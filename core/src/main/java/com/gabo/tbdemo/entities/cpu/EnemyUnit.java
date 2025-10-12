@@ -163,7 +163,7 @@ public class EnemyUnit extends Unit {
         setPosition(newX, newY);
 
         // remove previous occupied position
-        gameManager.cellManager.unoccupyCell(new Vector2(myCell));
+        gameManager.cellManager.unoccupyCell(new Vector2(myCell), this);
         // now the actor is occuping this new position
         gameManager.cellManager.occupyCell(new Vector2((myCell.x + direction.x), (myCell.y + direction.y)), this);
 
