@@ -19,7 +19,7 @@ public class Core extends Game {
     public static final int VHEIGHT = 180;
     public static final int CELL_WIDTH = 16;
     public static final int CELL_HEIGHT = 16;
-    public static final boolean DEBUG = true;
+    public static final boolean DEBUG = false;
 
     @Override
     public void create() {

@@ -11,7 +11,6 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
@@ -19,10 +18,8 @@ import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.UnitStates;
 import com.gabo.tbdemo.entities.actions.Action;
 import com.gabo.tbdemo.entities.actions.EndTurnAction;
-import com.gabo.tbdemo.entities.objects.ExitDoor;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
-import com.gabo.tbdemo.stages.events.LevelCompleteEvent;
 import com.gabo.tbdemo.utils.Pathfinder;
 
 public abstract class PlayerUnit extends Unit {
@@ -68,18 +65,6 @@ public abstract class PlayerUnit extends Unit {
     }
 
     public void onPhaseChange(String phase) {
-        List<Actor> list = gameManager.cellManager
-                .getElementAtCell(new Vector2(getGridPosition().x, getGridPosition().y));
-
-        if (list != null && list.size() > 1) {
-            for (Actor actor : list) {
-                if (actor instanceof ExitDoor) {
-                    fire(new LevelCompleteEvent(this));
-                    return;
-                }
-            }
-        }
-
         // Refresh the unit to act again
         if (phase.equals(GameManager.GameState.PLAYER_TURN.toString())) {
             enableAllActions();

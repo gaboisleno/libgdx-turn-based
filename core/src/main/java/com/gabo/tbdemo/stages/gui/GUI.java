@@ -27,20 +27,21 @@ import com.gabo.tbdemo.screens.GameScreen;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public class GUI extends Stage implements PhaseListener, UnitListener {
-    Skin skin;
     GameManager gameManager;
     GameScreen gameScreen;
-
+    
+    Skin skin;
     Table banner;
     Label textBanner;
 
     Window options;
 
     ShapeRenderer shapeRenderer;
+    int zoom = 2;
 
     public GUI(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
-        setViewport(new FitViewport(Core.VWIDTH * 2, Core.VHEIGHT * 2));
+        setViewport(new FitViewport(Core.VWIDTH * zoom, Core.VHEIGHT * zoom));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);
         getCamera().update();
         skin = new Skin(Gdx.files.internal("skin/uiskin.json"));
