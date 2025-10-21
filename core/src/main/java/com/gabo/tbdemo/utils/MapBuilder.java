@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.gabo.tbdemo.entities.cpu.Slime;
 import com.gabo.tbdemo.entities.cpu.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.objects.ExitDoor;
@@ -57,9 +58,25 @@ public class MapBuilder {
         layer = getLayer(ENEMY_GROUP);
         if (layer != null) {
             layer.getObjects().forEach(object -> {
-                Vector2 pos = getObjectPosition(object);
-                Thief enemy = new Thief(pos.x, pos.y);
-                foes.addActor(enemy);
+                String type = object.getProperties().get("type", String.class);
+                if (type != null) {
+                    Vector2 pos = getObjectPosition(object);
+                    Actor foe = null;
+                    switch (type) {
+                        case "Slime":
+                            foe = new Slime(pos.x, pos.y);
+                            break;
+
+                        case "Thief":
+                            foe = new Thief(pos.x, pos.y);
+                            break;
+                        default:
+                            break;
+                    }
+                    if (foe != null) {
+                        foes.addActor(foe);
+                    }
+                }
             });
         }
 
