@@ -1,6 +1,6 @@
-package com.gabo.tbdemo.entities.actions;
+package com.gabo.tbdemo.actions;
 
-import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.units.Unit;
 
 public class EndTurnAction extends BaseAction {
 

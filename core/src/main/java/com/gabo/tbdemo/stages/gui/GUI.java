@@ -16,20 +16,20 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.actions.Action;
-import com.gabo.tbdemo.entities.actions.BaseAction;
-import com.gabo.tbdemo.entities.cpu.EnemyUnit;
-import com.gabo.tbdemo.entities.player.PlayerUnit;
-import com.gabo.tbdemo.interfaces.PhaseListener;
-import com.gabo.tbdemo.interfaces.UnitListener;
+import com.gabo.tbdemo.actions.Action;
+import com.gabo.tbdemo.actions.BaseAction;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.allies.PlayerUnit;
+import com.gabo.tbdemo.entities.units.foes.EnemyUnit;
 import com.gabo.tbdemo.screens.GameScreen;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.core.interfaces.PhaseListener;
+import com.gabo.tbdemo.stages.core.interfaces.UnitListener;
 
 public class GUI extends Stage implements PhaseListener, UnitListener {
     GameManager gameManager;
     GameScreen gameScreen;
-    
+
     Skin skin;
     Table banner;
     Label textBanner;
@@ -211,14 +211,14 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
         updateMenu(unit);
     }
 
-    public void showMessage(String message) {
+    public void showMessage(String message, Runnable onComplete) {
         int margin = 40;
         Window window = new Window("", this.skin);
         window.setSize(this.getViewport().getWorldWidth() - margin, this.getViewport().getWorldHeight() / 3);
         window.setPosition(margin / 2, margin / 2);
         window.setMovable(false);
         Label text = new Label(
-                message,
+                message + "\n\n" + "Click here to close...",
                 this.skin);
 
         text.setWrap(true);
@@ -231,6 +231,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 super.clicked(event, x, y);
+                onComplete.run();
                 window.remove();
             }
         });

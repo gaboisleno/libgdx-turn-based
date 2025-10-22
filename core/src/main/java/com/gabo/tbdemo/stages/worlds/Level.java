@@ -10,7 +10,8 @@ import com.badlogic.gdx.maps.MapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.allies.PlayerUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.gui.GuiService;
 import com.gabo.tbdemo.utils.MapBuilder;
@@ -26,6 +27,7 @@ public class Level extends Stage {
 
     Texture lifePoint = new Texture(Gdx.files.internal("hud/life_point.png"));
     Texture hurtPoint = new Texture(Gdx.files.internal("hud/hurt_point.png"));
+    Texture emptyPoint = new Texture(Gdx.files.internal("hud/empty_point.png"));
 
     public Level(String mapPath) {
         setDebugAll(Core.DEBUG);
@@ -46,8 +48,6 @@ public class Level extends Stage {
                 mapBuilder.getMapHeight() / 2,
                 0);
         getCamera().update();
-
-        welcomeMessage();
     }
 
     public void setObjetive(String obj) {
@@ -98,7 +98,8 @@ public class Level extends Stage {
             float startX = unitCenterX - (unit.MAX_HP * 4) / 2f;
 
             for (int i = 0; i < unit.MAX_HP; i++) {
-                batch.draw(unit.hp > i ? lifePoint : hurtPoint,
+                batch.draw(unit.hp > i ? (unit instanceof PlayerUnit ? lifePoint : hurtPoint) : emptyPoint,
+
                         startX + (i * (lifePoint.getWidth() - 1)),
                         unitTopY,
                         lifePoint.getWidth(),

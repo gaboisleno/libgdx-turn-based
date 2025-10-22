@@ -4,6 +4,8 @@ public class GuiService {
     private static GuiService instance;
     private GUI gui;
 
+    public boolean isMessageShowing = false;
+
     public static GuiService getInstance() {
         if (instance == null) {
             instance = new GuiService();
@@ -16,6 +18,9 @@ public class GuiService {
     }
 
     public void showMessage(String message) {
-        this.gui.showMessage(message);
+        isMessageShowing = true;
+        this.gui.showMessage(message, () -> {
+            isMessageShowing = false;
+        });
     }
 }

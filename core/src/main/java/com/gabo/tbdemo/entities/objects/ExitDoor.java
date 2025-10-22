@@ -10,17 +10,17 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.player.PlayerUnit;
-import com.gabo.tbdemo.interfaces.PhaseListener;
+import com.gabo.tbdemo.entities.units.allies.PlayerUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
-import com.gabo.tbdemo.stages.events.LevelCompleteEvent;
+import com.gabo.tbdemo.stages.core.interfaces.PhaseListener;
+import com.gabo.tbdemo.stages.worlds.events.LevelCompleteEvent;
 
 public class ExitDoor extends Actor implements PhaseListener {
     int cellX, cellY;
     GameManager gameManager;
     ShapeRenderer shape;
     Sprite sprite;
-    
+
     float blinkInterval = 0.4f;
     float blinkTimer = 0f;
     boolean visible = true;

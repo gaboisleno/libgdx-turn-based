@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities;
+package com.gabo.tbdemo.entities.units;
 
 public enum UnitStates {
     IDLE, // Default state

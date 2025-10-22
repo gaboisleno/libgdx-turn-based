@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities;
+package com.gabo.tbdemo.entities.units;
 
 import java.util.ArrayList;
 import java.util.List;

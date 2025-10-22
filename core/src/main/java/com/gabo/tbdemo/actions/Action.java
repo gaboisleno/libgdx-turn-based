@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities.actions;
+package com.gabo.tbdemo.actions;
 
 public interface Action {
     public String getName();

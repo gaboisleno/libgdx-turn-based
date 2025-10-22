@@ -4,6 +4,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.gabo.tbdemo.stages.gui.GuiService;
 import com.gabo.tbdemo.stages.worlds.Level;
 
 public class DragCameraControl extends InputAdapter {
@@ -21,6 +22,9 @@ public class DragCameraControl extends InputAdapter {
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        if (GuiService.getInstance().isMessageShowing) {
+            return false;
+        }
         lastX = screenX;
         lastY = screenY;
         dragging = true;

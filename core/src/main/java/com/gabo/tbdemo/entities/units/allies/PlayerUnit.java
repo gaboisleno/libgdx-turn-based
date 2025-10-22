@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities.player;
+package com.gabo.tbdemo.entities.units.allies;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,10 +14,10 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
-import com.gabo.tbdemo.entities.actions.Action;
-import com.gabo.tbdemo.entities.actions.EndTurnAction;
+import com.gabo.tbdemo.actions.Action;
+import com.gabo.tbdemo.actions.EndTurnAction;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.GameManager.GameState;
 import com.gabo.tbdemo.utils.Pathfinder;

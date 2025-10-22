@@ -1,10 +1,10 @@
-package com.gabo.tbdemo.entities.actions;
+package com.gabo.tbdemo.actions;
 
 import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.math.Vector2;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
-import com.gabo.tbdemo.entities.player.PlayerUnit;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
+import com.gabo.tbdemo.entities.units.allies.PlayerUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public class AimAction extends BaseAction {

@@ -5,10 +5,10 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
-import com.gabo.tbdemo.interfaces.UnitListener;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.core.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
 /*
@@ -58,6 +58,9 @@ public class Cursor extends Actor implements UnitListener {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         super.draw(batch, parentAlpha);
+        if (unit == null) {
+            return;
+        }
         if (unit.state == UnitStates.AIMING) {
             return;
         }

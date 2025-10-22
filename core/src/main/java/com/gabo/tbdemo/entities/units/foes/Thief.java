@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities.cpu;
+package com.gabo.tbdemo.entities.units.foes;
 
 import com.gabo.tbdemo.utils.AnimatedSprite;
 

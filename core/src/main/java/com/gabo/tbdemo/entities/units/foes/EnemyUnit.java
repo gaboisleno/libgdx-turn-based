@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities.cpu;
+package com.gabo.tbdemo.entities.units.foes;
 
 import java.util.List;
 
@@ -8,8 +8,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.Pathfinder;
 

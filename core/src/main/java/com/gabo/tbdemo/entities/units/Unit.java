@@ -1,4 +1,4 @@
-package com.gabo.tbdemo.entities;
+package com.gabo.tbdemo.entities.units;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,14 +16,11 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.gabo.tbdemo.Core;
-import com.gabo.tbdemo.entities.actions.Action;
-import com.gabo.tbdemo.interfaces.PhaseListener;
-import com.gabo.tbdemo.particles.CriticParticle;
-import com.gabo.tbdemo.particles.HealParticle;
-import com.gabo.tbdemo.particles.HitParticle;
-import com.gabo.tbdemo.particles.MissParticle;
+import com.gabo.tbdemo.actions.Action;
 import com.gabo.tbdemo.particles.ParticleActor;
+import com.gabo.tbdemo.particles.ParticleType;
 import com.gabo.tbdemo.stages.core.GameManager;
+import com.gabo.tbdemo.stages.core.interfaces.PhaseListener;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 import com.gabo.tbdemo.utils.Pathfinder;
 
@@ -90,14 +87,14 @@ public abstract class Unit extends Actor implements PhaseListener {
 
         if (dice == 20) {
             damage *= 2;
-            particle = new CriticParticle().emit(x, y);
+            particle = new ParticleActor(ParticleType.CRITIC).emit(x, y);
             getStage().addActor(particle);
         } else if (dice == 1) {
             damage = 0;
-            particle = new MissParticle().emit(x, y);
+            particle = new ParticleActor(ParticleType.MISS).emit(x, y);
             getStage().addActor(particle);
         } else {
-            particle = new HitParticle().emit(x, y);
+            particle = new ParticleActor(ParticleType.HIT).emit(x, y);
             getStage().addActor(particle);
         }
         hp -= damage;
@@ -112,7 +109,7 @@ public abstract class Unit extends Actor implements PhaseListener {
         ParticleActor particle;
         float x = getX() + Core.CELL_WIDTH / 2;
         float y = getY() + Core.CELL_HEIGHT / 2;
-        particle = new HealParticle().emit(x, y);
+        particle = new ParticleActor(ParticleType.HEAL).emit(x, y);
         getStage().addActor(particle);
     }
 

@@ -11,10 +11,10 @@ public class ParticleActor extends Actor {
 
     private boolean emitting = false;
 
-    public ParticleActor(String file) {
+    public ParticleActor(ParticleType type) {
         super();
         effect = new ParticleEffect();
-        effect.load(Gdx.files.internal(file), Gdx.files.internal(FOLDER));
+        effect.load(Gdx.files.internal(type.getPath()), Gdx.files.internal(FOLDER));
     }
 
     @Override

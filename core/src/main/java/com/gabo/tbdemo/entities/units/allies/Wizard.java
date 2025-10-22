@@ -1,25 +1,25 @@
-package com.gabo.tbdemo.entities.player;
+package com.gabo.tbdemo.entities.units.allies;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.gabo.tbdemo.entities.actions.AimAction;
+import com.gabo.tbdemo.actions.HealAction;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
-public class Archer extends PlayerUnit {
-    static final String ATLAS = "atlases/archer.atlas";
+public class Wizard extends PlayerUnit {
+    static final String ATLAS = "atlases/wizard.atlas";
 
-    public Archer(float x, float y) {
+    public Wizard(float x, float y) {
         super(x, y);
-        setName("Archer");
+        setName("Wizard");
 
-        actions.add(0, new AimAction(this));
+        actions.add(0, new HealAction(this));
 
         animation = new AnimatedSprite(ATLAS);
         animation.setAnimation("idle");
 
-        // Replace Base Stats
-        attackRange.crossAttackRange();
+        // Replace Base Stats //
+        attackRange.circleAttackRange(2);
         MAX_MOVEMENT_CELLS = 2;
-        MAX_HP = 2;
+        MAX_HP = 1;
         hp = MAX_HP;
     }
 
@@ -33,10 +33,6 @@ public class Archer extends PlayerUnit {
                 } else {
                     moveTo();
                 }
-                break;
-
-            case ATTACKING:
-                endTurn();
                 break;
 
             default:

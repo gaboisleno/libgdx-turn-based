@@ -10,14 +10,14 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.gabo.tbdemo.entities.cpu.Slime;
-import com.gabo.tbdemo.entities.cpu.Thief;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.objects.ExitDoor;
 import com.gabo.tbdemo.entities.objects.Wall;
-import com.gabo.tbdemo.entities.player.Archer;
-import com.gabo.tbdemo.entities.player.Knight;
-import com.gabo.tbdemo.entities.player.Wizard;
+import com.gabo.tbdemo.entities.units.allies.Archer;
+import com.gabo.tbdemo.entities.units.allies.Knight;
+import com.gabo.tbdemo.entities.units.allies.Wizard;
+import com.gabo.tbdemo.entities.units.foes.Slime;
+import com.gabo.tbdemo.entities.units.foes.Thief;
 import com.gabo.tbdemo.stages.worlds.Level;
 
 public class MapBuilder {

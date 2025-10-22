@@ -9,11 +9,11 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
-import com.gabo.tbdemo.stages.events.LevelCompleteEvent;
 import com.gabo.tbdemo.stages.gui.GUI;
 import com.gabo.tbdemo.stages.gui.GuiService;
 import com.gabo.tbdemo.stages.worlds.Level;
 import com.gabo.tbdemo.stages.worlds.LevelManager;
+import com.gabo.tbdemo.stages.worlds.events.LevelCompleteEvent;
 import com.gabo.tbdemo.utils.DragCameraControl;
 
 public class GameScreen implements Screen {
@@ -33,9 +33,9 @@ public class GameScreen implements Screen {
 
     @Override
     public void show() {
-        this.levelManager = new LevelManager();
-
+        levelManager = new LevelManager();
         gui = new GUI(this);
+
         GuiService.getInstance().setGui(gui);
 
         setStage(levelManager.getCurrentLevel());
@@ -44,7 +44,9 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         ScreenUtils.clear(0f, 0f, 0f, 1f);
-        stage.act(delta);
+        if (!GuiService.getInstance().isMessageShowing) {
+            stage.act(delta);
+        }
         stage.draw();
 
         gui.act(delta);
@@ -87,14 +89,15 @@ public class GameScreen implements Screen {
         }
         this.stage = newStage;
         stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), false);
-        GameManager.getInstance().setStage(stage);
 
+        GameManager.getInstance().setStage(stage);
         dragCameraControl = new DragCameraControl(stage);
 
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
         inputMultiplexer.addProcessor(gui);
         inputMultiplexer.addProcessor(stage);
         inputMultiplexer.addProcessor(dragCameraControl);
+
         Gdx.input.setInputProcessor(inputMultiplexer);
 
         stage.addListener(new EventListener() {
@@ -107,6 +110,9 @@ public class GameScreen implements Screen {
                 return false;
             }
         });
+
+        Level level = (Level) stage;
+        level.welcomeMessage();
     }
 
     public void nextLevel() {

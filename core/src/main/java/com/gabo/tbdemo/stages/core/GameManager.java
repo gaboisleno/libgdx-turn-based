@@ -8,12 +8,12 @@ import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
-import com.gabo.tbdemo.entities.actions.Action;
-import com.gabo.tbdemo.entities.cpu.EnemyUnit;
-import com.gabo.tbdemo.interfaces.PhaseListener;
-import com.gabo.tbdemo.interfaces.UnitListener;
+import com.gabo.tbdemo.actions.Action;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
+import com.gabo.tbdemo.entities.units.foes.EnemyUnit;
+import com.gabo.tbdemo.stages.core.interfaces.PhaseListener;
+import com.gabo.tbdemo.stages.core.interfaces.UnitListener;
 import com.gabo.tbdemo.utils.MapBuilder;
 
 public class GameManager {
@@ -170,7 +170,7 @@ public class GameManager {
         }
 
         if (gameState == GameState.PLAYER_TURN) {
-            if (allUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {
+            if (hasUnitsInGroupFinished(MapBuilder.ALLY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ALLY_GROUP);
                 makeAllUnitsActive(MapBuilder.ENEMY_GROUP);
                 setGameState(GameState.ENEMY_TURN);
@@ -182,7 +182,7 @@ public class GameManager {
             }
         } else if (gameState == GameState.ENEMY_TURN) {
 
-            if (allUnitsInGroupFinished(MapBuilder.ENEMY_GROUP)) {
+            if (hasUnitsInGroupFinished(MapBuilder.ENEMY_GROUP)) {
                 makeAllUnitsWait(MapBuilder.ENEMY_GROUP);
                 makeAllUnitsActive(MapBuilder.ALLY_GROUP);
                 setGameState(GameState.PLAYER_TURN);
@@ -200,7 +200,7 @@ public class GameManager {
      * @return {@code true} if all units have finished their actions, {@code false}
      *         otherwise.
      */
-    private boolean allUnitsInGroupFinished(String groupName) {
+    private boolean hasUnitsInGroupFinished(String groupName) {
         Group units = stage.getRoot().findActor(groupName);
 
         if (units != null) {

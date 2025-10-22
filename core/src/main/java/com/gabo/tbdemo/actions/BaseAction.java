@@ -1,7 +1,7 @@
-package com.gabo.tbdemo.entities.actions;
+package com.gabo.tbdemo.actions;
 
-import com.gabo.tbdemo.entities.Unit;
-import com.gabo.tbdemo.entities.UnitStates;
+import com.gabo.tbdemo.entities.units.Unit;
+import com.gabo.tbdemo.entities.units.UnitStates;
 import com.gabo.tbdemo.stages.core.GameManager;
 
 public abstract class BaseAction implements Action {

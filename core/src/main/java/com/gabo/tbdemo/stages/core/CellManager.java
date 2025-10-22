@@ -7,8 +7,8 @@ import java.util.Map;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.gabo.tbdemo.entities.Unit;
 import com.gabo.tbdemo.entities.objects.Wall;
+import com.gabo.tbdemo.entities.units.Unit;
 
 public class CellManager {
     private Map<Vector2, List<Actor>> occupiedCells;
