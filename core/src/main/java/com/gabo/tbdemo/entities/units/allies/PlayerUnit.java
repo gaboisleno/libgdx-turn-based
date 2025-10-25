@@ -134,7 +134,7 @@ public abstract class PlayerUnit extends Unit {
         float startX = getX();
         float startY = getY();
 
-        for (Vector2 cell : attackRange.cells) {
+        for (Vector2 cell : attackRange.getCells()) {
             int cellX = (int) (startX + cell.x * Core.CELL_WIDTH);
             int cellY = (int) (startY + cell.y * Core.CELL_HEIGHT);
             shapeRenderer.rect(cellX + 1, cellY + 1, Core.CELL_WIDTH - 2, Core.CELL_HEIGHT - 2);

@@ -12,7 +12,7 @@ import com.badlogic.gdx.math.Vector2;
  * 19 July 2025
  */
 public class AttackRange {
-    public List<Vector2> cells; // optional convert to "boolean grid" for performance boolean[][]
+    private List<Vector2> cells; // optional convert to "boolean grid" for performance boolean[][]
 
     /*
      * Attack Melee:
@@ -83,5 +83,9 @@ public class AttackRange {
         // Diagonal top-left
         this.cells.add(new Vector2(-1, 1));
         this.cells.add(new Vector2(-2, 2));
+    }
+
+    public List<Vector2> getCells() {
+        return this.cells;
     }
 }

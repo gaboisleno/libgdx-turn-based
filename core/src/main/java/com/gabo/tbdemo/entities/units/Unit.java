@@ -51,6 +51,7 @@ public abstract class Unit extends Actor implements PhaseListener {
         shapeRenderer = new ShapeRenderer();
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
+        
         attackRange = new AttackRange();
         attackRange.meleeAttackRange();
 

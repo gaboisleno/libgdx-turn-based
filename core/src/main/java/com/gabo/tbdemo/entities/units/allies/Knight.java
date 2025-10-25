@@ -10,7 +10,6 @@ public class Knight extends PlayerUnit {
     public Knight(float x, float y) {
         super(x, y);
         setName("Knight");
-        hp = 1;
 
         actions.add(0, new AimAction(this));
 

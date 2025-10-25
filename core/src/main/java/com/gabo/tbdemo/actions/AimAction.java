@@ -35,7 +35,7 @@ public class AimAction extends BaseAction {
         Vector2 targetCell = ((Unit) target).getGridPosition();
         Vector2 unitCell = unit.getGridPosition();
 
-        for (Vector2 offset : unit.attackRange.cells) {
+        for (Vector2 offset : unit.attackRange.getCells()) {
             Vector2 cell = new Vector2(
                     (int) (unitCell.x + offset.x),
                     (int) (unitCell.y + offset.y));

@@ -4,7 +4,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class LevelManager {
     private Array<String> levels;
-    private int currentLevelIndex = 0;
+    private int currentLevelIndex = 1;
 
     public LevelManager() {
         levels = new Array<>();

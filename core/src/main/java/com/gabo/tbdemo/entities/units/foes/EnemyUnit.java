@@ -6,10 +6,12 @@ import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.utils.Timer;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.entities.units.Unit;
 import com.gabo.tbdemo.entities.units.UnitStates;
+import com.gabo.tbdemo.entities.units.allies.PlayerUnit;
 import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.utils.Pathfinder;
 
@@ -44,6 +46,7 @@ public class EnemyUnit extends Unit {
             case MOVING:
                 if (!position.epsilonEquals(targetPosition, 0.5f)) {
                     position.lerp(targetPosition, SPEED * delta);
+
                 } else {
                     moveTo();
                 }
@@ -71,7 +74,8 @@ public class EnemyUnit extends Unit {
     }
 
     public void attack(Unit target) {
-        // TODO
+        target.receiveDamage(1);
+        endTurn();
     }
 
     @Override
@@ -82,7 +86,6 @@ public class EnemyUnit extends Unit {
     @Override
     public void move() {
         // TODO
-
     }
 
     // doSomething is triggered on player enemy turn
@@ -92,9 +95,16 @@ public class EnemyUnit extends Unit {
             public void run() {
 
                 List<Unit> units = gameManager.getPlayerUnits();
+
                 Unit objetive = null;
                 Vector2 destiny = null;
                 float distMin = Float.MAX_VALUE;
+
+                Unit target = getEnemyOnTarget();
+                if (target != null) {
+                    attack(target);
+                    return;
+                }
 
                 for (Unit unit : units) {
                     // First I search the most closet player unit, and check the four adjacent cells
@@ -119,10 +129,11 @@ public class EnemyUnit extends Unit {
                         }
                     }
                 }
+
                 path.clear();
+                Vector2 unitCell = getGridPosition();
 
                 if (objetive != null) {
-                    Vector2 unitCell = getGridPosition();
                     path = pathfinder.getPath(unitCell.x, unitCell.y, (int) destiny.x, (int) destiny.y);
                     // Limit the movement
 
@@ -134,7 +145,6 @@ public class EnemyUnit extends Unit {
                 state = UnitStates.MOVING;
             }
         }, 1);
-
     }
 
     protected void moveTo() {
@@ -152,6 +162,11 @@ public class EnemyUnit extends Unit {
             if (path.isEmpty()) { // If the path is empty, we have reached the target cell
                 alreadyMoved = true;
                 // this should be replaced by a logic that checks if the unit can attack
+                Unit target = getEnemyOnTarget();
+                if (target != null) {
+                    attack(target);
+                    return;
+                }
                 endTurn();
             }
             return;
@@ -185,4 +200,25 @@ public class EnemyUnit extends Unit {
         // TODO Auto-generated method stub
 
     }
+
+    public PlayerUnit getEnemyOnTarget() {
+        Vector2 unitCell = getGridPosition();
+
+        for (Vector2 offset : attackRange.getCells()) {
+            Vector2 cell = new Vector2(
+                    (int) (unitCell.x + offset.x),
+                    (int) (unitCell.y + offset.y));
+
+            List<Actor> actors = gameManager.cellManager.getElementAtCell(cell);
+            if (actors != null) {
+                for (Actor u : actors) {
+                    if (u instanceof PlayerUnit) {
+                        return ((PlayerUnit) u);
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
 }
