@@ -16,7 +16,7 @@ import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.gui.GuiService;
 import com.gabo.tbdemo.utils.MapBuilder;
 
-public class Level extends Stage {
+public class LevelStage extends Stage {
     public MapBuilder mapBuilder;
     private MapRenderer mapRenderer;
     private GameManager gameManager;
@@ -29,7 +29,7 @@ public class Level extends Stage {
     Texture hurtPoint = new Texture(Gdx.files.internal("hud/hurt_point.png"));
     Texture emptyPoint = new Texture(Gdx.files.internal("hud/empty_point.png"));
 
-    public Level(String mapPath) {
+    public LevelStage(String mapPath) {
         setDebugAll(Core.DEBUG);
 
         this.mapPath = mapPath;

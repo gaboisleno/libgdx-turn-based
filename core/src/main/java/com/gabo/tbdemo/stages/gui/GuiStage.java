@@ -26,7 +26,7 @@ import com.gabo.tbdemo.stages.core.GameManager;
 import com.gabo.tbdemo.stages.core.interfaces.PhaseListener;
 import com.gabo.tbdemo.stages.core.interfaces.UnitListener;
 
-public class GUI extends Stage implements PhaseListener, UnitListener {
+public class GuiStage extends Stage implements PhaseListener, UnitListener {
     GameManager gameManager;
     GameScreen gameScreen;
 
@@ -39,7 +39,7 @@ public class GUI extends Stage implements PhaseListener, UnitListener {
     ShapeRenderer shapeRenderer;
     int zoom = 2;
 
-    public GUI(GameScreen gameScreen) {
+    public GuiStage(GameScreen gameScreen) {
         this.gameScreen = gameScreen;
         setViewport(new FitViewport(Core.VWIDTH * zoom, Core.VHEIGHT * zoom));
         getCamera().position.set(Core.VWIDTH, Core.VHEIGHT, 0);

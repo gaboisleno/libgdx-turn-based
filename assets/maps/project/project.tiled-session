@@ -10,15 +10,15 @@
     "fileStates": {
         "playground.tmx": {
             "expandedObjectLayers": [
+                2,
                 4,
-                3,
-                2
+                3
             ],
             "scale": 3,
-            "selectedLayer": 0,
+            "selectedLayer": 3,
             "viewCenter": {
-                "x": 160,
-                "y": 79.66666666666666
+                "x": 167.83333333333331,
+                "y": 85.66666666666667
             }
         },
         "tileset.tsx": {
@@ -27,9 +27,9 @@
         },
         "tutorial.tmx": {
             "expandedObjectLayers": [
-                5,
+                2,
                 4,
-                2
+                5
             ],
             "scale": 2,
             "selectedLayer": 0,

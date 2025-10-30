@@ -1,11 +1,12 @@
 package com.gabo.tbdemo.entities.units.allies;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.actions.AimAction;
+import com.gabo.tbdemo.assets.Atlases;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Archer extends PlayerUnit {
-    static final String ATLAS = "atlases/archer.atlas";
 
     public Archer(float x, float y) {
         super(x, y);
@@ -13,13 +14,13 @@ public class Archer extends PlayerUnit {
 
         actions.add(0, new AimAction(this));
 
-        animation = new AnimatedSprite(ATLAS);
+        animation = new AnimatedSprite(Core.assets.get(Atlases.archer));
         animation.setAnimation("idle");
 
         // Replace Base Stats
         attackRange.crossAttackRange();
         MAX_MOVEMENT_CELLS = 2;
-        MAX_HP = 2;
+        MAX_HP = 3;
         hp = MAX_HP;
     }
 

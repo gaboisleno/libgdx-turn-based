@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.gabo.tbdemo.assets.Assets;
 import com.gabo.tbdemo.entities.cursor.Cursor;
 import com.gabo.tbdemo.entities.objects.ExitDoor;
 import com.gabo.tbdemo.entities.objects.Wall;
@@ -18,7 +19,7 @@ import com.gabo.tbdemo.entities.units.allies.Knight;
 import com.gabo.tbdemo.entities.units.allies.Wizard;
 import com.gabo.tbdemo.entities.units.foes.Slime;
 import com.gabo.tbdemo.entities.units.foes.Thief;
-import com.gabo.tbdemo.stages.worlds.Level;
+import com.gabo.tbdemo.stages.worlds.LevelStage;
 
 public class MapBuilder {
 
@@ -27,14 +28,18 @@ public class MapBuilder {
     public static final String ENEMY_GROUP = "foes";
     public static final String EXIT_GROUP = "exit";
 
-    Level stage;
+    Assets assets = new Assets();
+
+    LevelStage stage;
     TmxMapLoader mapLoader;
     public TiledMap map;
 
-    public MapBuilder(String mapUrl, Level stage) {
+    public MapBuilder(String mapUrl, LevelStage stage) {
         this.stage = stage;
         mapLoader = new TmxMapLoader();
         map = mapLoader.load(mapUrl);
+
+        assets.loadAllImages();
 
         // map properties
         stage.setObjetive(map.getProperties().get("objetive", String.class));

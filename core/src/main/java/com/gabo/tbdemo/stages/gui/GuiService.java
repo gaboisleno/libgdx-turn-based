@@ -2,7 +2,7 @@ package com.gabo.tbdemo.stages.gui;
 
 public class GuiService {
     private static GuiService instance;
-    private GUI gui;
+    private GuiStage gui;
 
     public boolean isMessageShowing = false;
 
@@ -13,7 +13,7 @@ public class GuiService {
         return instance;
     }
 
-    public void setGui(GUI gui) {
+    public void setGui(GuiStage gui) {
         this.gui = gui;
     }
 

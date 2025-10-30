@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Pixmap;
+import com.gabo.tbdemo.assets.Assets;
 import com.gabo.tbdemo.screens.MainMenuScreen;
 
 /**
@@ -21,8 +22,14 @@ public class Core extends Game {
     public static final int CELL_HEIGHT = 16;
     public static final boolean DEBUG = false;
 
+    public static Assets assets;
+
     @Override
     public void create() {
+        assets = new Assets();
+        assets.loadAllImages();
+        assets.finishLoading();
+
         setCustomPointer();
         setScreen(new MainMenuScreen(this));
     }
@@ -31,5 +38,11 @@ public class Core extends Game {
         Pixmap pixmap = new Pixmap(Gdx.files.internal("hud/pointer.png"));
         Cursor cursor = Gdx.graphics.newCursor(pixmap, 0, 0);
         Gdx.graphics.setCursor(cursor);
+    }
+
+    @Override
+    public void dispose() {
+        super.dispose();
+        assets.dispose();
     }
 }

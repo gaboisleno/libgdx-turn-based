@@ -94,17 +94,17 @@ public class EnemyUnit extends Unit {
             @Override
             public void run() {
 
-                List<Unit> units = gameManager.getPlayerUnits();
-
-                Unit objetive = null;
-                Vector2 destiny = null;
-                float distMin = Float.MAX_VALUE;
-
                 Unit target = getEnemyOnTarget();
                 if (target != null) {
                     attack(target);
                     return;
                 }
+
+                // TODO move all this to a function getClosestTarget()
+                List<Unit> units = gameManager.getPlayerUnits();
+                Unit objetive = null;
+                Vector2 destiny = null;
+                float distMin = Float.MAX_VALUE;
 
                 for (Unit unit : units) {
                     // First I search the most closet player unit, and check the four adjacent cells

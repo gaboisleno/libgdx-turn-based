@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.gabo.tbdemo.stages.gui.GuiService;
-import com.gabo.tbdemo.stages.worlds.Level;
+import com.gabo.tbdemo.stages.worlds.LevelStage;
 
 public class DragCameraControl extends InputAdapter {
     private boolean dragging;
@@ -16,8 +16,8 @@ public class DragCameraControl extends InputAdapter {
 
     public DragCameraControl(Stage stage) {
         this.camera = stage.getCamera();
-        worldWidth = ((Level) stage).mapBuilder.getMapWidth();
-        worldHeight = ((Level) stage).mapBuilder.getMapHeight();
+        worldWidth = ((LevelStage) stage).mapBuilder.getMapWidth();
+        worldHeight = ((LevelStage) stage).mapBuilder.getMapHeight();
     }
 
     @Override

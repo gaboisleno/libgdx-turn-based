@@ -8,12 +8,12 @@ public class LevelManager {
 
     public LevelManager() {
         levels = new Array<>();
-        levels.add("maps/project/tutorial.tmx");
-        levels.add("maps/project/playground.tmx");
+        levels.add("maps/project/room_0.tmx");
+        levels.add("maps/project/room_1.tmx");
     }
 
-    public Level getCurrentLevel() {
-        return new Level(levels.get(currentLevelIndex));
+    public LevelStage getCurrentLevel() {
+        return new LevelStage(levels.get(currentLevelIndex));
     }
 
     public boolean nextLevel() {

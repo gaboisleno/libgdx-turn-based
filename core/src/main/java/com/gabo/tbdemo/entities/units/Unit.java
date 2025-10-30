@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Set;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.math.MathUtils;
@@ -39,19 +39,18 @@ public abstract class Unit extends Actor implements PhaseListener {
     public Vector2 position, targetPosition;
     public AnimatedSprite animation;
     public AttackRange attackRange;
+    public AssetManager assetManager;
 
-    protected Sprite sprite;
     protected GameManager gameManager;
     protected List<Vector2> path;
     protected Pathfinder pathfinder;
-    protected ShapeRenderer shapeRenderer;
+    protected ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     public Unit(float x, float y) {
         path = new ArrayList<>();
-        shapeRenderer = new ShapeRenderer();
         position = new Vector2(x, y);
         targetPosition = new Vector2(x, y);
-        
+
         attackRange = new AttackRange();
         attackRange.meleeAttackRange();
 

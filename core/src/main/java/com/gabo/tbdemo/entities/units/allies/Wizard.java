@@ -1,11 +1,12 @@
 package com.gabo.tbdemo.entities.units.allies;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.actions.HealAction;
+import com.gabo.tbdemo.assets.Atlases;
 import com.gabo.tbdemo.utils.AnimatedSprite;
 
 public class Wizard extends PlayerUnit {
-    static final String ATLAS = "atlases/wizard.atlas";
 
     public Wizard(float x, float y) {
         super(x, y);
@@ -13,7 +14,7 @@ public class Wizard extends PlayerUnit {
 
         actions.add(0, new HealAction(this));
 
-        animation = new AnimatedSprite(ATLAS);
+        animation = new AnimatedSprite(Core.assets.get(Atlases.wizard));
         animation.setAnimation("idle");
 
         // Replace Base Stats //

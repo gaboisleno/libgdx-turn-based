@@ -9,9 +9,9 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.gabo.tbdemo.Core;
 import com.gabo.tbdemo.stages.core.GameManager;
-import com.gabo.tbdemo.stages.gui.GUI;
+import com.gabo.tbdemo.stages.gui.GuiStage;
 import com.gabo.tbdemo.stages.gui.GuiService;
-import com.gabo.tbdemo.stages.worlds.Level;
+import com.gabo.tbdemo.stages.worlds.LevelStage;
 import com.gabo.tbdemo.stages.worlds.LevelManager;
 import com.gabo.tbdemo.stages.worlds.events.LevelCompleteEvent;
 import com.gabo.tbdemo.utils.DragCameraControl;
@@ -21,7 +21,7 @@ public class GameScreen implements Screen {
     Core core;
 
     Stage stage;
-    GUI gui;
+    GuiStage gui;
 
     LevelManager levelManager;
     DragCameraControl dragCameraControl;
@@ -34,7 +34,7 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
         levelManager = new LevelManager();
-        gui = new GUI(this);
+        gui = new GuiStage(this);
 
         GuiService.getInstance().setGui(gui);
 
@@ -111,13 +111,13 @@ public class GameScreen implements Screen {
             }
         });
 
-        Level level = (Level) stage;
+        LevelStage level = (LevelStage) stage;
         level.welcomeMessage();
     }
 
     public void nextLevel() {
         this.levelManager.nextLevel();
-        Level level = levelManager.getCurrentLevel();
+        LevelStage level = levelManager.getCurrentLevel();
         setStage(level);
     }
 
